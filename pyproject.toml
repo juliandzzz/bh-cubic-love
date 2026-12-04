@@ -1,0 +1,34 @@
+[project]
+name = "bh-cubic-love"
+version = "0.1.0"
+description = "Exact symbolic derivations and verification suite for Schwarzschild nonlinear electric-magnetic tidal Love numbers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "symrs",
+    "sympy>=1.12",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "PLW", "EXE"]
+ignore = ["E402", "E501", "E701", "E702", "E731", "E741", "B905", "PLW3301"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "cartesian_stf",
+    "ernst_perturb",
+    "general_multipole",
+    "metric_4d_12pn",
+    "multipole_families",
+    "quartic_d5",
+    "solver",
+    "toda_mhv",
+    "sec4_toda_mhv_hessian",
+    "sec5_catalog_mixed",
+    "sec5_infinite_families",
+    "sec7_quartic_d5_audit",
+]
