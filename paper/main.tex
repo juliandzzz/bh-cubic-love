@@ -1,28 +1,37 @@
 \documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
 \usepackage[margin=2.2cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
 \usepackage{booktabs,array}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{xcolor}
 \definecolor{darkblue}{rgb}{0.12,0.28,0.58}
 \usepackage[colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue]{hyperref}
 
-\newtheorem{theorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\STF}{\operatorname{STF}}
 \newcommand{\Wr}{\operatorname{Wr}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\av}[1]{\langle #1\rangle}
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\cW}{\mathcal{W}}
 \newcommand{\bW}{\bar{\mathcal{W}}}
 \newcommand{\vol}{\operatorname{vol}}
 
-\title{\bfseries Self-Dual Toda Integrability, the Transverse\\MHV Hessian, and Nonlinear Electric--Magnetic\\Love Numbers of Schwarzschild Black Holes}
+\title{\bfseries Chiral Bidegree, Self-Dual Toda Integrability,\\and the Nonlinear Tidal Response of Schwarzschild Black Holes}
 \author{Theoretical Physics Research Report\\\small Code and verification suite: \url{https://github.com/juliandzzz/bh-cubic-love}}
 \date{\today}
 
@@ -30,315 +39,600 @@
 \maketitle
 
 \begin{abstract}
-We establish a unified geometric framework for the stationary nonlinear tidal response of four-dimensional Schwarzschild black holes across both electric and magnetic sectors, organized around three core theoretical pillars. \textbf{(I)~All-orders self-dual Toda vanishing and exact cubic $SO(2)$ duality:} Working in complexified Poincar\'e-disk Ernst variables $(w,t)$, we prove that purely self-dual stationary perturbations ($\delta w^{(1)}=0$, $\delta t^{(1)}\neq 0$) admit an exact all-orders consistent truncation $w=-1/x$, $\gamma/M^2=dx^2+F(x,\Omega)\Omega_{AB}d\theta^Ad\theta^B$, $t=2F/F_x-x$ governed by the three-dimensional Boyer--Finley--Pleba\'nski dispersionless Toda equation $F_{xx}+\Delta\log F=2$, preserving the exact Schwarzschild Petrov type~D eigenvalues $(-2,1,1)/(M^2(x+1)^3)$ in $E-iB$. Discretizing via finite $A_{N-1}$ Veronese Gram tau-determinants on $S^2$ and taking the coefficientwise continuum limit $h=2/N\to 0$ proves that every self-dual obstruction $I_\ell^{\rm SD}(r)$ vanishes identically for all $r\ge 2$ and $\ell\ge 1$, eliminating all $(d,0)$ and $(d-1,1)$ worldline vertices for every $d=n+1\ge 2$, isolating the unique balanced $(2,2)$ sector $\cW^2\bW^2$ at cubic order ($d=4$), and proving exact continuous $SO(2)$ duality ($\kappa^{(B^4)}=\kappa^{(E^4)}$) for all multipoles. \textbf{(II)~Transverse Toda MHV Hessian and universal structural theorems:} Perturbing an arbitrary Toda background $F$ by one opposite-chirality tide in the $u=-1/w=x$ conformal-sphere ADM gauge yields a triangular linear system whose off-shell quadratic Hessian $Q_F$ is strictly \emph{affine in $F$}. Its three-diagram Green pairing generates all balanced couplings $K_J$, proves closed-form infinite families $(2,2;\ell,\ell)$, $(2,2;\ell,\ell+2)$, and $(2,3;\ell,\ell+1)$, and yields two universal all-rank theorems: (a)~\emph{all-rank monopole/dipole orthogonality}, $K_0(aa|cc)=-\frac{L_a(2a+1)}{16}N_a^2\delta_{ac}$ and $K_1(a,a+1|c,c+1)=-\frac{a(a+2)(2a+1)(2a+3)}{8(a+1)}N_aN_{a+1}\delta_{ac}$ for all $a,c\ge 2$, driven by interlacing even/odd Casimir Jacobi chains and the unique shearless $n=1$ radial dipole mode; and (b)~\emph{all-orders coaxial electromagnetic Ernst polynomiality} (via triangular Breitenlohner--Maison loop dressing, with zero NUT flux and zero Komar spin) together with \emph{direct all-rank coaxial Toda vanishing} $\cL_{2,2}(\cW(\theta),\bW(\theta))\equiv 0$, which unifies the $m=0$ null modes of both electric and mixed Hessians and extends stretched vanishing ($d=a+b+c$) to every labeled magnetic, mixed, and balanced chiral pairing. \textbf{(III)~All-multipole zero fourth-order ($d=5$) running:} At quartic order ($n=4$) we prove that the weighted scalar residual $T_\ell R\in\mathbb{C}[x]$ is purely polynomial for arbitrary ranks $\ell_i\ge 2$ and arbitrary independent cubic Love coefficients, forcing every decaying logarithm $[D_\ell\log x]=0$ and establishing vanishing operator-level fourth-order RG mixing $\beta^{(5)}_A|_{C^{(4)}}=0$; we also derive the exact $p=3$ Toda boundary feedback identity $[W(b_0,Z_3)]_{-1}^{+1}=-[W(b_1,Z_2)]_{-1}^{+1}$ ($\mp 782336/5775$), show 100\% cubic exhaustion of audited $x^{-\ell-1}$ metric tails, and pinpoint via reciprocity failure and cubic-free rank analysis the regulated $D$-dimensional subtraction needed for finite $d=5$ matching. Physically, these structures predict a new leading \textbf{12PN} mixed quadrupolar coupling $\cL^{(2,2;2,2)}_{\rm tidal}=M^9[-\frac{64}{6075}V_a^2+\frac{128}{2835}(\cM^{(3)}_{abc})^2]$ entering ordinary circular binary dynamics directly ($\delta E_{12\rm PN}(x)=+\frac{1472}{1575}M\nu^4(1-5\nu+5\nu^2)x^{13}$), and an all-$\ell$ axisymmetric spectral theorem showing strict positivity on all $m\neq 0$ modes of physical $E_2^2B_\ell^2$ ($\ell\ge 2$) and $E_2^2E_\ell^2$ ($\ell\ge 3$) via an exact post-radial two-square angular norm---even though the isolated chiral block $(22|\ell\ell)$ itself is indefinite.
+Decomposing the stationary tidal Weyl tensor of a four-dimensional Schwarzschild black hole into chiral components $\cW=E+iB$ and $\bW=E-iB$ grades the local worldline effective action by chiral bidegree $(p,q)$. In complexified Poincar\'e-disk Ernst variables $(w,t)$, single-chirality perturbations ($\bW=0$) obey an exact all-orders truncation governed by the dispersionless Toda equation $F_{xx}+\Delta\log F=2$, while holding $E-iB$ fixed at the Schwarzschild Petrov type-D eigenvalues $(-2,1,1)/[M^2(x+1)^3]$. Discretizing on $S^2$ via finite $A_{N-1}$ Veronese Gram $\tau$-determinants and taking the algebraic limit $h=2/N\to 0$ proves that every horizon-regular formal Toda coefficient is a polynomial in radius. Under four-dimensional no-contact matching on $\Phi=RK$, every $(d,0)$ and $(d-1,1)$ Love vertex vanishes for all $d\ge 2$, unifying linear and quadratic vanishing and enforcing exact continuous $SO(2)$ electric--magnetic duality on the entire cubic ($d=4$) tidal action. Perturbing an arbitrary Toda background by one opposite-chirality tide in conformal-sphere ADM gauge yields an off-shell quadratic Hessian $Q_F$ strictly affine in $F$, generating all balanced cubic couplings without a primitive bulk four-field contact. From this single structure we prove all-rank monopole and dipole orthogonality ($J=0,1$), all-orders coaxial electromagnetic vanishing with universal stretched vanishing, and the absence of fourth-order ($d=5$) decaying logarithms and cubic-to-quartic physical scalar RG mixing. In quasicircular binaries, coaxial vanishing eliminates pure-electric cubic couplings at nominal post-Newtonian order, leaving the minimal mixed coupling $E_2^2B_2^2$ to enter binding energy directly at 12PN ($\delta E_{12\rm PN}=+\frac{1472}{1575}M\nu^4(1-5\nu+5\nu^2)x^{13}$) inside a positive two-square axisymmetric spectral cone. Finally, an elliptic Dirichlet reduction establishes exact small-amplitude Toda black holes on any finite slab $1\le x\le X$, whereas positivity with $\av{F}=x^2-1$ forbids literal growing anisotropic harmonics on the unbounded exterior.
 \end{abstract}
 
 \tableofcontents
 \bigskip
 
-\section{Introduction}
-The static tidal Love numbers of four-dimensional Schwarzschild black holes vanish at linear~\cite{Fang:2005qq,Damour:2009vw,Binnington:2009bb,Kol:2011vg,Hui:2020xxx} and quadratic~\cite{Riva:2023rcm,Iteanu:2024dvx} order, and for arbitrary axisymmetric tides to all orders~\cite{Gurlebeck:2015xpa,Poisson:2021yau,Combaluzier-Szteinsznaider:2024sgb,Kehagias:2024rtz}. An off-shell $SL(2,\mathbb{R})$ symmetry of stationary four-dimensional vacuum General Relativity (GR)---and in particular its discrete spurionic subgroup $\mathbb{Z}_2^S$ combining $w\mapsto -w$ with $M\mapsto -M$---explains the naturalness and absence of renormalization-group (RG) running of these zeros~\cite{Parra-Martinez:2025bcu}. Recently, explicit non-axisymmetric calculations uncovered nonzero electric cubic Love numbers: first in the 15PN octupolar ($\ell=3$) sector~\cite{Bucciotti:2026ydb}, then in the 13PN quadrupole--octupole $(2,2,3,3)$ sector~\cite{Zhang:2026uuv}, and subsequently in closed form for arbitrary electric multipoles via an interior obstruction integral~\cite{Parra-Martinez:2026cub}. As shown in Ref.~\cite{Parra-Martinez:2026cub}, horizon regularity preserves $\mathbb{Z}_2^S$ but introduces $\sgn(M)$ and $\log(R/|M|)$ non-analyticity at cubic order, allowing finite, non-running cubic Love numbers of natural size $R_{\rm nat}\sim M$.
+\section{Introduction}\label{sec:intro}
+Linear~\cite{Fang:2005qq,Damour:2009vw,Binnington:2009bb,Kol:2011vg,Hui:2020xxx}, quadratic~\cite{Riva:2023rcm,Iteanu:2024dvx}, and all-orders axisymmetric~\cite{Gurlebeck:2015xpa,Poisson:2021yau,Combaluzier-Szteinsznaider:2024sgb,Kehagias:2024rtz} static tidal Love numbers of four-dimensional Schwarzschild black holes vanish. An off-shell $SL(2,\mathbb{R})$ symmetry of stationary vacuum General Relativity (GR), together with its discrete spurionic subgroup $\mathbb{Z}_2^S$ reversing mass and Ernst potential, accounts for the naturalness and zero renormalization-group (RG) running of these zeros~\cite{Parra-Martinez:2025bcu}. Explicit non-axisymmetric computations nevertheless uncovered nonzero electric cubic Love numbers: first in the 15PN octupolar sector~\cite{Bucciotti:2026ydb}, next in the 13PN quadrupole--octupole sector~\cite{Zhang:2026uuv}, and then for general electric multipoles via an interior obstruction integral~\cite{Parra-Martinez:2026cub}. Horizon regularity preserves $\mathbb{Z}_2^S$ while introducing $\sgn(M)$ and $\log(R/|M|)$ non-analyticity at cubic order, allowing finite, non-running cubic Love numbers of natural scale $R_{\rm nat}\sim M$. Those electric calculations left open what governs the magnetic and mixed sectors, whether an exact electric--magnetic duality survives nonlinearly, and whether a single geometric mechanism controls both the vanishing and nonvanishing couplings.
 
-This discovery left open four fundamental theoretical and physical questions~\cite{Bucciotti:2026ydb,Parra-Martinez:2026cub}:
-\begin{enumerate}
-\item \textbf{Magnetic and mixed tides and real binary dynamics:} What are the stationary magnetic and mixed electric--magnetic cubic Love numbers? Because Newtonian electric tides of a single companion are coaxial and axisymmetric, all pure-electric cubic Love numbers vanish at their nominal PN order in ordinary binaries~\cite{Parra-Martinez:2026cub}. Does the magnetic sector activate a lower-order mixed coupling already in quasicircular binary black-hole inspirals?
-\item \textbf{Nonlinear electric--magnetic duality:} Static linear perturbations of Schwarzschild enjoy an off-shell Chandrasekhar $SO(2)$ rotation mixing even and odd spin-2 master fields~\cite{Berens:2025gsv}. Does an exact $SO(2)$ duality survive in the \emph{nonvanishing nonlinear} tidal action, why does it hold, and at what degree $d$ can it first break?
-\item \textbf{Unified integrability mechanism for zeros and nonzeros:} Local equivalence between one-sided Petrov type~D Ricci-flat metrics and the $SU(\infty)$ dispersionless Toda equation is classical in Riemannian signature~\cite{Przanowski:1987lb,Tod:2020td}. Can self-dual Toda integrability be upgraded to a rigorous all-orders Schwarzschild horizon-regularity theorem (without assuming a second Killing vector) \emph{and} used directly to generate the nonvanishing nonlinear tidal couplings, explaining mysterious channel cancellations such as the missing $J=2$ misalignment square in pure-electric $(2,2,3,3)$~\cite{Parra-Martinez:2026cub}?
-\item \textbf{Degree-five ($n=4$) quartic tides and logarithmic running:} Do quartic ($d=5$) Love numbers undergo logarithmic RG running once cubic $\log(x+1)$ terms feed back into the fourth-order equations~\cite{Bucciotti:2026ydb}, and do they realize the first $SO(2)$-breaking chiral sector $\cW^3\bW^2+\text{c.c.}$?
-\end{enumerate}
-
-In this paper we resolve all four questions with exact rational symbolic proofs and verifications, organized around \textbf{three core theoretical pillars} followed by their physical consequences:
-\begin{itemize}
-\item \textbf{Pillar I --- All-orders self-dual Toda vanishing and exact cubic $SO(2)$ duality (Section~\ref{sec:toda}):} Using finite $A_{N-1}$ Veronese Gram tau-determinants on $S^2$ and a coefficientwise continuum limit $h=2/N\to 0$, we prove that all perturbative obstructions of $F_{xx}+\Delta\log F=2$ vanish to all orders $r\ge 2$ and all $\ell\ge 1$. This eliminates all chiral bidegrees $(d,0)$ and $(d-1,1)$ (and conjugates) for every $d=n+1\ge 2$, isolating the unique $SO(2)$-invariant $(2,2)$ sector $\cW^2\bW^2$ at cubic order ($d=4$) while permitting $(3,2)+(2,3)$ starting at $d=5$.
-\item \textbf{Pillar II --- Transverse Toda MHV Hessian and universal structural theorems (Section~\ref{sec:mhv}):} Perturbing an arbitrary exact Toda background $F(x,\Omega)$ by one opposite-chirality tide in the $u=-1/w=x$ conformal-sphere ADM gauge yields a triangular linear system whose off-shell quadratic Hessian $Q_F$ is \emph{strictly affine in $F$}. Its three-diagram Green pairing generates every balanced cubic coupling $K_J$, directly proves the infinite families $(2,2;\ell,\ell)$, $(2,2;\ell,\ell+2)$, and $(2,3;\ell,\ell+1)$, explains the orientation cancellation of the $J=2$ square in pure-electric $(2,2,3,3)$, and yields two all-rank structural theorems: (i)~\emph{all-rank monopole and dipole orthogonality} $K_0(aa|cc)\propto N_a^2\delta_{ac}$ and $K_1(a,a+1|c,c+1)\propto N_aN_{a+1}\delta_{ac}$ for all $a,c\ge 2$, emerging from interlacing even/odd Casimir Jacobi chains and the unique shearless $n=1$ radial dipole mode; and (ii)~\emph{all-orders coaxial electromagnetic Ernst polynomiality} (via triangular Breitenlohner--Maison dressing) together with \emph{direct all-rank coaxial Toda vanishing} $\cL_{2,2}(\cW(\theta),\bW(\theta))\equiv 0$, unifying the $m=0$ null space of electric and mixed Hessians and extending stretched vanishing ($d=a+b+c$) to every individually labeled magnetic, mixed, and balanced chiral pairing.
-\item \textbf{Pillar III --- All-multipole zero fourth-order ($d=5$) running and matching boundary (Section~\ref{sec:quartic}):} We prove an all-multipole theorem establishing that the weighted fourth-order scalar residual $T_\ell R$ is purely polynomial for arbitrary ranks $\ell_i\ge 2$ and arbitrary independent cubic decaying amplitudes, forcing $[D_\ell\log x]=0$ for every physical electric and magnetic output $\ell\ge 2$ and proving vanishing operator-level RG mixing $\beta^{(5)}_A|_{C^{(4)}}=\sum_B\gamma^{(5\leftarrow 4)}_{AB}C^{(4)}_B=0$ independent of Schwarzschild's specific cubic values. We further derive the exact $p=3$ Toda boundary feedback identity $[W(b_0,Z_3)]_{-1}^{+1}=-[W(b_1,Z_2)]_{-1}^{+1}$ ($\mp 782336/5775$), prove 100\% cubic-$D_k$ exhaustion of audited $x^{-\ell-1}$ metric tails, and sharpen via exact reciprocity failure and cubic-free probe ranks why finite $d=5$ Wilson matching requires a regulated $D$-dimensional subtraction.
-\item \textbf{Physical consequences --- Complete catalog through 15PN, 12PN binary dynamics, and all-$\ell$ axisymmetric spectrum (Sections~\ref{sec:catalog}--\ref{sec:binary}):} Parity and time reversal leave exactly six mixed sectors through 15PN (one at 12PN, five at 14PN). The leading \textbf{12PN} mixed quadrupolar coupling $E_2^2B_2^2$ enters ordinary quasicircular binaries directly via orthogonal Newtonian electric and gravitomagnetic tides~\cite{Taylor:2008xy}, shifting the circular binding energy by $+\frac{1472}{1575}M\nu^4(1-5\nu+5\nu^2)x^{13}$ (with all five 14PN circular contacts in closed form). On any axisymmetric quadrupolar background, our all-$\ell$ spectral theorem classifies the exact positivity and $m=0$ null space of $E_2^2B_\ell^2$ ($\ell\ge 2$) and $E_2^2E_\ell^2$ ($\ell\ge 3$), proving that while the isolated chiral block $(22|\ell\ell)$ is indefinite and bare magnetic axial exchange is strictly negative, the combined physical real blocks admit an exact post-radial two-square angular norm.
-\end{itemize}
-
-\section{Stationary Gravity in Fermi--Ernst and Poincar\'e-Disk Variables}\label{sec:setup}
-Stationary four-dimensional vacuum spacetimes with timelike Killing vector $\partial_s$ admit the Kaluza--Klein decomposition (with $G=c=1$)
-\begin{equation}\label{eq:kk}
-ds^2 = -V\,(ds - A_i\,dx^i)^2 + V^{-1}\gamma_{ij}\,dx^i dx^j, \qquad dA = V^{-2}\,*_\gamma da,
+In complexified stationary vacuum GR, combining the electric and magnetic tidal Weyl tensors $E_L$ and $B_L$ into independent chiral moments $\cW_L=(E+iB)_L$ and $\bW_L=(E-iB)_L$ grades the stationary local worldline effective action by \emph{chiral bidegree} $(p,q)$:
+\begin{equation}\label{eq:bidegree}
+\cL_{\rm tidal}(\cW,\bW) = \sum_{d\ge 2}\sum_{p+q=d} \cL_{p,q}(\cW^p,\bW^q).
 \end{equation}
-where $V=e^{2\Phi_{\rm KK}}$ and $a$ is the Ehlers twist potential~\cite{Ehlers:1959aug,Ernst:1967wx,Kol:2007bc,Parra-Martinez:2025bcu}. The three-dimensional Einstein--Hilbert action is the $SL(2,\mathbb{R})/SO(2)$ nonlinear sigma model coupled to three-dimensional gravity. We use two complementary parameterizations of the hyperbolic target space:
+Under electric--magnetic duality rotations $\cW\mapsto e^{i\alpha}\cW$, $\bW\mapsto e^{-i\alpha}\bW$, a vertex of bidegree $(p,q)$ carries charge $p-q$. A Schwarzschild tide of a single chirality ($\bW=0$) reduces to one scalar area function $F(x,\Omega)$ on the spheres of the stationary quotient, solving the dispersionless Toda equation $F_{xx}+\Delta\log F=2$ while holding the fixed Weyl half $E-iB$ at its exact Schwarzschild Petrov type-D eigenvalues. Although the Toda equation is nonlinear, every horizon-regular formal coefficient is a polynomial in radius. In four-dimensional no-contact matching, that single polynomiality property forces $\cL_{d,0}=\cL_{d-1,1}=0$ (and conjugates) for every $d\ge 2$: linear ($d=2$) and quadratic ($d=3$) Love numbers vanish as immediate corollaries, and at cubic order ($d=4$) only the neutral $(2,2)$ sector survives, enforcing exact continuous $SO(2)$ duality on the entire nonvanishing cubic tidal action (extending the linear Chandrasekhar rotation of static spin-2 master fields~\cite{Berens:2025gsv}).
+
+The same Toda area $F$ generates all nonvanishing $(2,2)$ couplings. Perturbing an arbitrary formal Toda background by one infinitesimal opposite-chirality tide in conformal-sphere ADM gauge produces an off-shell quadratic bulk Hessian $Q_F$ that is \emph{strictly affine in $F$} before solving any transverse constraint. Varying $Q_F$ gives a triangular linear system---an adjoint Toda equation, a spherical shear equation invertible modulo the six conformal Killing vectors of $S^2$, and a forced Toda Jacobi equation---paired by a Lagrange boundary identity $\mathcal{I}_F$. Strict affineness in $F$ eliminates any primitive bulk four-field contact at $(2,2)$, leaving only the quadratic Toda area and two crossed constraint exchanges.
+
+\paragraph{Main results.} Working in units $G=c=1$ at fixed mass $M>0$ in formal expansions of finitely many stationary multipoles ($\ell\ge 2$) with horizon regularity at $x=1$ and zero NUT and angular-momentum charges, we establish five main results:
 \begin{itemize}
-\item \textbf{Poincar\'e-disk variables $(w,t)$} (independent in complexified GR, with $t=\bar w$ on the real slice): writing $u_{\rm E}=V-ia=(1+w)/(1-w)$ and $\tilde u_{\rm E}=V+ia=(1+t)/(1-t)$, the target kinetic term is $2\,\gamma^{ij}\partial_i w\,\partial_j t/(1-wt)^2$ and Schwarzschild sits at $w=t=-1/x$, where $x=r_{\rm areal}/M-1$ and $\bar\gamma/M^2=dx^2+(x^2-1)\Omega_{AB}d\theta^Ad\theta^B$.
+\item \textbf{All-orders self-dual Toda vanishing and exact cubic $SO(2)$ duality (Section~\ref{sec:toda}):} Using finite $A_{N-1}$ Veronese Gram $\tau$-determinants on $S^2$ and their algebraic limit $h=2/N\to 0$, we prove $I_\ell^{\rm SD}(r)=0$ for all $r\ge 2$ and $\ell\ge 1$. Under four-dimensional no-contact matching on $\Phi=RK$, all $(d,0)$ and $(d-1,1)$ Love vertices vanish for every $d\ge 2$, forcing $\kappa^{(B^4)}=\kappa^{(E^4)}$ for all multipoles.
+\item \textbf{Affine transverse Hessian and three-diagram generation (Section~\ref{sec:mhv}):} We derive the off-shell affine-in-$F$ ADM Hessian $Q_F$, prove invertibility of $2C^\dagger FC$ modulo conformal Killing vectors via conserved Wronskians, and derive the Lagrange pairing $\mathcal{I}_F$ and its $-1/8$ auxiliary normalization at balanced cubic order.
+\item \textbf{Three all-rank structural theorems (Section~\ref{sec:theorems}):} Without evaluating catalogs, we prove (i) exact monopole and dipole rank orthogonality $K_0(aa|cc)\propto\delta_{ac}$ and $K_1(a,a+1|c,c+1)\propto\delta_{ac}$ via interlacing Casimir resolvents, the shearless $n=1$ dipole mode, and a Wronskian product-rule identity; (ii) all-orders coaxial vacuum Ernst polynomiality, direct coaxial Toda vanishing, and universal electromagnetic stretched vanishing $K_{a+b}(ab|a+b+c)=0$; and (iii) vanishing fourth-order ($d=5$) decaying logarithms and zero cubic-to-quartic physical scalar RG mixing ($\gamma^{(5\leftarrow 4)}_{AB}=0$) for arbitrary multipoles and arbitrary cubic couplings.
+\item \textbf{12PN binary activation and two-square spectral positivity (Sections~\ref{sec:binary}--\ref{sec:spectrum}):} Coaxial vanishing kills every pure-electric cubic Love number at nominal PN order in single-companion binaries, so the minimal mixed coupling $E_2^2B_2^2$ enters quasicircular binding energy directly at 12PN ($\delta E_{12\rm PN}=+\frac{1472}{1575}M\nu^4(1-5\nu+5\nu^2)x^{13}$). For every $\ell\ge 3$, the axisymmetric quadrupole action factorizes into a strictly positive two-square angular norm on all $m\neq 0$ modes, even though the isolated chiral block $(22|\ell\ell)$ is indefinite and bare magnetic axial exchange is negative.
+\item \textbf{Finite-slab nonlinear existence and global obstruction (Section~\ref{sec:generalization}):} An elliptic Dirichlet reduction on $B^4_{\sqrt{X-1}}\times S^2$ proves exact small-amplitude horizon-regular Toda solutions on every finite slab $1\le x\le X$, whereas positivity with $\av{F}=x^2-1$ bounds $|\av{FY_{\ell m}}|\le\|Y_{\ell m}\|_\infty(x^2-1)$, forbidding literal finite-amplitude growing harmonics ($\ell\ge 2$) on the unbounded exterior.
+\end{itemize}
+Appendices~\ref{app:kernels}--\ref{app:d5audit} collect the explicit three-diagram radial vertices, the Fermi--Ernst cross-checks across all 44 spin entries through 15PN, the closed-form real families, the full 4D check $R^{(4D)}_{\mu\nu}=0$, and the degree-five matching audits.
+
+\section{One Fixed Weyl Half and the Self-Dual Toda Vanishing Theorem}\label{sec:toda}
+\subsection{Stationary Ernst geometry and exact Toda reduction}\label{sec:ernst}
+With signature $(-+++)$, a stationary four-dimensional vacuum spacetime with timelike Killing vector $\partial_s$ admits the Kaluza--Klein decomposition~\cite{Ehlers:1959aug,Ernst:1967wx,Kol:2007bc,Parra-Martinez:2025bcu}
+\begin{equation}\label{eq:kk}
+g = -V(\dd s - A)^2 + V^{-1}\gamma, \qquad \dd A = V^{-2}*_{\gamma}\dd a,
+\end{equation}
+with spatial orientation $\dd x\wedge\vol_\Omega$. We use two parameterizations of the $SL(2,\mathbb{R})/SO(2)$ target space:
+\begin{itemize}
+\item \textbf{Complexified Poincar\'e-disk variables $(w,t)$:} Let $w$ and $t$ be independent complex disk coordinates (with $t=\bar w$ on the real slice) defined by $u_{\rm E}=V-ia=(1+w)/(1-w)$ and $V+ia=(1+t)/(1-t)$. Modulo surface terms, the stationary Einstein--Hilbert action is $(16\pi)^{-1}\int\dd s\,\sqrt{\gamma}[R[\gamma]-2\nabla w\cdot\nabla t/(1-wt)^2]$, yielding the vacuum equations
+\begin{equation}\label{eq:ernsteom}
+R_{ij}[\gamma]=\frac{w_i t_j+t_i w_j}{(1-wt)^2}, \qquad \nabla^2 w+\frac{2t}{1-wt}|\dd w|^2=0, \qquad \nabla^2 t+\frac{2w}{1-wt}|\dd t|^2=0,
+\end{equation}
+where all contractions are complex bilinear. Fix $M>0$, set $x=r_{\rm areal}/M-1$ on the seed, write $D=x^2-1$, and denote the round unit-sphere metric and Laplacian by $\Omega$ and $\Delta$ ($\Delta Y_{\ell m}=-L_\ell Y_{\ell m}$, $L_\ell=\ell(\ell+1)$). Schwarzschild sits at $w=t=-1/x$ and $\bar\gamma/M^2=\dd x^2+D\Omega$.
 \item \textbf{Fermi coordinates $(\phi,\beta)$} adapted to the static geodesic $a=0$:
 \begin{equation}\label{eq:fermi}
 V = \frac{e^{2\phi}}{\cosh(2\beta)}, \qquad a = -e^{2\phi}\tanh(2\beta),
 \end{equation}
-yielding the stationary vacuum action
-\begin{equation}\label{eq:fermiaction}
-S_{\rm EH} = -\frac{1}{16\pi}\int ds\,d^3x\sqrt{\gamma}\Big[-R^{(3)}[\gamma] + 2\cosh^2(2\beta)\,(\nabla\phi)^2 + 2\,(\nabla\beta)^2\Big],
-\end{equation}
-with field equations
+giving the real stationary action $S_{\rm EH}=-(16\pi)^{-1}\int\dd s\,\dd^3x\sqrt{\gamma}[-R^{(3)}[\gamma]+2\cosh^2(2\beta)(\nabla\phi)^2+2(\nabla\beta)^2]$ and field equations
 \begin{align}\label{eq:fermieom}
 \Delta_\gamma\phi + 4\tanh(2\beta)\,\nabla\beta\cdot\nabla\phi &= 0, \qquad \Delta_\gamma\beta - \sinh(4\beta)\,(\nabla\phi)^2 = 0, \nonumber\\
 R_{ij}[\gamma] - 2\cosh^2(2\beta)\,\partial_i\phi\,\partial_j\phi - 2\,\partial_i\beta\,\partial_j\beta &= 0.
 \end{align}
 \end{itemize}
-In the spatial gauge of Ref.~\cite{Parra-Martinez:2026cub},
-\begin{equation}\label{eq:gauge}
-\frac{\gamma_{ij}\,dx^i dx^j}{M^2} = (1+H_2)\,dx^2 - 2\epsilon_A{}^C\partial_C h_1\,dx\,d\theta^A + (x^2-1)(1+K)\,\Omega_{AB}\,d\theta^A d\theta^B,
-\end{equation}
-the linear magnetic perturbation $\beta^{(1)}$ decouples from $\gamma$ ($H_2^{(1)}=K^{(1)}=h_1^{(1)}=0$) and obeys the exact same Sturm--Liouville operator as $\phi^{(1)}$:
+In the spatial gauge $\gamma/M^2=(1+H_2)\dd x^2-2\epsilon_A{}^C\partial_C h_1\dd x\dd\theta^A+D(1+K)\Omega_{AB}\dd\theta^A\dd\theta^B$ of Ref.~\cite{Parra-Martinez:2026cub}, linear magnetic perturbations $\beta^{(1)}$ decouple from $\gamma$ and obey the same Sturm--Liouville operator as $\phi^{(1)}$,
 \begin{equation}\label{eq:SL}
-\mathcal{L}_\ell y := \big((x^2-1)y'\big)' - \left(L+\frac{4}{x^2-1}\right)y = S_\ell, \qquad L=\ell(\ell+1),
+\mathcal{L}_\ell y := (D y')' - \left(L_\ell + \frac{4}{D}\right)y = S_\ell,
 \end{equation}
-with monic growing polynomial $T_\ell(x)\propto (x^2-1)P_\ell''(x)=x^\ell+\cdots$, decaying solution $D_\ell(x)=(2\ell+1)^{-1}x^{-\ell-1}+\cdots$ normalized by $(x^2-1)\Wr[T_\ell,D_\ell]=-1$, and linear electric conformal mode $k_\ell'(x)=-4T_\ell(x)/(x^2-1)$. At cubic order ($n=3$), both $\phi^{(3)}_{\ell m}$ and $\beta^{(3)}_{\ell m}$ obey Eq.~\eqref{eq:SL} with polynomial lower orders, and the horizon-regular response and logarithm are determined by the interior integral~\cite{Parra-Martinez:2026cub}
-\begin{equation}\label{eq:obstruction}
-I_\ell := \int_{-1}^1 T_\ell(x)\,S_\ell(x)\,dx, \qquad (2\ell+1)k = \frac{I_\ell}{2} = \frac{\alpha_\ell}{d_\ell}.
-\end{equation}
-
-\paragraph{Parity and time-reversal selection rules.}
-Under active spatial inversion $\mathbf{x}\mapsto -\mathbf{x}$, the Cartesian STF tidal moments transform as $E_\ell\mapsto (-1)^\ell E_\ell$ and $B_\ell\mapsto (-1)^{\ell+1}B_\ell$. A fixed $SO(3)$-invariant scalar contraction therefore transforms with parity $(-1)^{\sum_i \ell_i + n_B}$: contracting odd total rank with a fixed numerical $\epsilon_{ijk}$ does \emph{not} supply an extra minus sign (under $O(3)$ the determinant occurs $n_B+n_\epsilon$ times, and full contraction forces $n_\epsilon\equiv\sum_i\ell_i\pmod 2$). Stationary time reversal $s\mapsto -s$ flips the twist ($a\mapsto -a$, $B_\ell\mapsto -B_\ell$, $E_\ell\mapsto +E_\ell$), forcing $n_B$ even. Jointly,
+whose monic polynomial growing mode is $T_\ell(x)=c_\ell D P_\ell''(x)$ ($c_\ell=2^\ell\ell!(\ell-2)!/(2\ell)!$, with norm $N_\ell=\int_{-1}^1 T_\ell^2\,\dd x=2c_\ell^2 L_\ell(L_\ell-2)/(2\ell+1)$) and whose decaying partner $D_\ell\sim x^{-\ell-1}/(2\ell+1)$ satisfies $D(T_\ell D_\ell'-T_\ell'D_\ell)=-1$. Under active spatial inversion $\mathbf{x}\mapsto -\mathbf{x}$, the Cartesian STF tidal moments transform as $E_\ell\mapsto (-1)^\ell E_\ell$ and $B_\ell\mapsto (-1)^{\ell+1}B_\ell$; full $SO(3)$ contraction uses $n_\epsilon\equiv\sum_i\ell_i\pmod 2$ orientation tensors, so an invariant has parity $(-1)^{\sum_i\ell_i+n_B}$. Stationary time reversal $s\mapsto -s$ sends $a\mapsto -a$ ($B_\ell\mapsto -B_\ell$, $E_\ell\mapsto +E_\ell$), forcing $n_B$ even. Hence every stationary vacuum scalar contact satisfies
 \begin{equation}\label{eq:parityrule}
-n_B \equiv 0 \pmod 2 \qquad\text{and}\qquad \sum_{i} \ell_i \equiv 0 \pmod 2.
+n_B \equiv 0 \pmod 2 \qquad\text{and}\qquad \sum_i \ell_i \equiv 0 \pmod 2.
 \end{equation}
-Every odd-total-rank stationary scalar contact---including $(2,2,2,3)$, $(2,2,2,5)$, $(2,2,3,4)$, and $(2,3,3,3)$---vanishes identically, ruling out any 13PN or 15PN mixed cubic couplings.
 
-\section{All-Orders Self-Dual Vanishing Theorem and Exact \texorpdfstring{$SO(2)$}{SO(2)} Duality}\label{sec:toda}
-\subsection{Exact self-dual reduction to the 3D dispersionless Toda equation}
-In complexified Poincar\'e-disk variables $(w,t)$, the vacuum equations are
-\begin{equation}\label{eq:ernsteom}
-R_{ij}[\gamma]=\frac{w_i t_j+t_i w_j}{(1-wt)^2}, \qquad \nabla^2 w+\frac{2t}{1-wt}|dw|^2=0, \qquad \nabla^2 t+\frac{2w}{1-wt}|dt|^2=0,
-\end{equation}
-with complex bilinear norm squares. On the purely self-dual ansatz ($H_2=h_1=0$, $\gamma/M^2=dx^2+F(x,\Omega)\Omega_{AB}d\theta^Ad\theta^B$)
+\begin{proposition}[Self-dual Toda reduction and fixed Weyl half]\label{prop:todared}
+In a formal neighborhood of Schwarzschild, the ansatz
 \begin{equation}\label{eq:sdansatz}
-w(x,\Omega) = -\frac{1}{x}, \qquad F(x,\Omega) = (x^2-1)\big(1+K(x,\Omega)\big), \qquad t(x,\Omega) = \frac{2F}{F_x} - x,
+w = -\frac{1}{x}, \qquad \frac{\gamma}{M^2} = \dd x^2 + F\Omega, \qquad F = D(1+K), \qquad q = \frac{F_x}{2F}, \qquad t = q^{-1} - x
 \end{equation}
-setting $q=F_x/(2F)$ gives $1-wt=1/(xq)$ and Gaussian-normal curvatures
-\begin{equation}\label{eq:riccisd}
-R_{xx} = -2(q_x+q^2), \qquad R_{xA} = -D_A q, \qquad R_{AB} = \frac{1}{2}\big(2 - F_{xx} - \Delta\log F\big)\Omega_{AB},
-\end{equation}
-where $\Delta=D^AD_A$ ($\Delta Y_{\ell m}=-\ell(\ell+1)Y_{\ell m}$). The $xx,xA$ Einstein equations and the $w$-equation hold identically for arbitrary $F$, while the $AB$ equation reduces to the three-dimensional Boyer--Finley--Pleba\'nski dispersionless Toda equation~\cite{Plebanski:1975wn,Boyer:1982mm}
+solves the complexified stationary vacuum equations~\eqref{eq:ernsteom} if and only if $F$ obeys the three-dimensional Boyer--Finley--Pleba\'nski dispersionless Toda equation~\cite{Plebanski:1975wn,Boyer:1982mm}
 \begin{equation}\label{eq:toda}
-F_{xx} + \Delta\log F = 2 \quad\Longleftrightarrow\quad \partial_x^2\big((x^2-1)K\big) + \Delta\log(1+K) = 0.
+F_{xx} + \Delta\log F = 2 \quad\Longleftrightarrow\quad \partial_x^2\big(DK\big) + \Delta\log(1+K) = 0,
 \end{equation}
-The residual of the $t$-equation equals $\partial_x(2-F_{xx}-\Delta\log F)/(2Fq^2)$, vanishing automatically on Eq.~\eqref{eq:toda}. Thus Eqs.~\eqref{eq:sdansatz}--\eqref{eq:toda} form an exact all-orders consistent truncation of complexified stationary vacuum GR.
+where $\Delta\log F$ denotes $\Delta\log(1+K)$ on the auxiliary interval. If $K$ is coefficientwise smooth at $x=1$ and $\av{F}=D$, the twist two-form has zero sphere period and the four-metric~\eqref{eq:kk} extends smoothly, coefficientwise, across $x=1$ in the ingoing chart. Moreover, the fixed chiral Weyl half $E-iB$ retains the exact Schwarzschild Petrov type-D eigenvalues $(-2,1,1)/[M^2(x+1)^3]$ to all orders.
+\end{proposition}
+\begin{proof}
+The leaf second fundamental form for $\gamma/M^2$ is $qF\Omega$. The Gaussian-normal and conformal curvature identities give
+\begin{equation}\label{eq:riccisd}
+R_{xx} = -2(q_x+q^2), \qquad R_{xA} = -D_A q, \qquad R_{AB} = \frac{1}{2}(2 - F_{xx} - \Delta\log F)\Omega_{AB}.
+\end{equation}
+Since $1-wt=1/(xq)$, the $xx$ and $xA$ Ricci equations and the $w$-equation hold identically for arbitrary $F$, while the $AB$ equation is~\eqref{eq:toda}. For the $t$-equation, $M^2\nabla^2 f=f_{xx}+2qf_x+F^{-1}\Delta f$. Substituting $t=q^{-1}-x$ cancels both squared-gradient terms; in units $M=1$, the radial and spherical residuals are $-F_{xxx}/(2Fq^2)$ and $-\Delta q/(Fq^2)$, whose sum is $\partial_x(2-F_{xx}-\Delta\log F)/(2Fq^2)=0$.
 
-In the four-dimensional lift~\eqref{eq:kk}, $u_{\rm E}=V-ia=(x-1)/(x+1)$, $V^{-1}=(x+1)^2q-(x+1)$, $a=i(u_{\rm E}-V)$ ($M=1$), and the sphere pullback of the twist two-form is
+Set $f=(x-1)/(x+1)$ and $S=(x+1)^2\partial_x\log(1+K)/2$. The disk formulas give $u_{\rm E}=f$, $V^{-1}=f^{-1}+S=(x+1)^2q-(x+1)$, and $a=i(f-V)=O((x-1)^2)$. Directly from the twist relation~\eqref{eq:kk},
 \begin{equation}\label{eq:twist2form}
-dA|_{S^2} = iM\left[\frac{(x+1)^2}{2}F_{xx} - (x+1)F_x + F\right]\vol_\Omega.
+\dd A = iM\left[\left(\tfrac{1}{2}(x+1)^2F_{xx}-(x+1)F_x+F\right)\vol_\Omega - \dd x\wedge *_{\Omega}\dd_\Omega S\right].
 \end{equation}
-Averaging Eq.~\eqref{eq:toda} over $S^2$ yields $\partial_x^2\langle F\rangle_{S^2}=2$; for polynomial $K$ (so $F(\pm 1)=0$), $\langle F\rangle_{S^2}=x^2-1$ identically, forcing $\int_{S^2}dA=0$ (zero NUT monopole to all orders). Under $ds=dv-M(x+1)dx/(x-1)$, the lifted 4D metric is smooth across the future horizon $x=1$.
+This two-form is smooth and closed; its $S^2$ period vanishes because $\av{F}=D$. Since the period is the only de~Rham obstruction on a product neighborhood of the horizon, a smooth global one-form $A$ exists there (with $A_x=0$ by gauge). Under the ingoing transformation $\dd s=\dd v-Mf^{-1}\dd x$, the $\dd x^2$ coefficient is $M^2S(2+fS)/(1+fS)$, the $(\dd v-A)\dd x$ coefficient is $2M/(1+fS)$, and the angular metric is $M^2FV^{-1}\Omega$. Every coefficient is smooth and nondegenerate at $x=1$, continuing the seed future horizon.
 
-\subsection{Fixed-chirality 4D Weyl curvature and geometric lineage}
-With signature $(-+++)$, orthonormal coframe $\theta^0=\sqrt{V}(ds-A)$, $\theta^i=V^{-1/2}e^i$, orientation $\epsilon_{0123}=+1$, and $\mathcal{R}=d\omega+\omega\wedge\omega$, Cartan's structure equations together with $\nabla^2_\gamma a=2\nabla V\cdot\nabla a/V$ yield the electric and magnetic Weyl matrices $E_{ij}=C_{i0j0}$, $B_{ij}=(*C)_{i0j0}$ in the combination
+For the four-dimensional Weyl tensor, take the orthonormal coframe $\theta^0=\sqrt{V}(\dd s-A)$, $\theta^i=V^{-1/2}e^i$ ($e^i$ a $\gamma$-orthonormal coframe), orientation $\epsilon_{0123}=+1$, and curvature $\mathcal{R}=\dd\omega+\omega\wedge\omega$. Setting $p_i=V_i/(2\sqrt{V})$ and $b_i=a_i/(2\sqrt{V})$ in the $e^i$ frame, Cartan's first equation gives $\omega^0{}_i=p_i\theta^0-\epsilon_{ijk}b_k\theta^j$ and $\omega^i{}_j=\bar\omega^i{}_j-p_j\theta^i+p_i\theta^j-\epsilon_{ijk}b_k\theta^0$. At a normal $\gamma$-frame, spatial derivatives along the physical frame are $V_{ij}/2-p_ip_j$ and $a_{ij}/2-b_ip_j$. Evaluating $E_{ij}=-\mathcal{R}^0{}_i(0,j)$ and $B_{ij}=-\epsilon_{ikl}\mathcal{R}^0{}_j(k,l)/2$ with the vacuum trace $\nabla^2_\gamma a=2\nabla V\cdot\nabla a/V$ yields $E_{ij}=\frac{1}{2}V_{ij}+p_ip_j-b_ib_j+(b^2-p^2)\delta_{ij}$ and $B_{ij}=\frac{1}{2}a_{ij}+p_ib_j+b_ip_j-2(p\cdot b)\delta_{ij}$, hence
 \begin{equation}\label{eq:chiralweyl}
-E - iB = \frac{1}{2}\operatorname{Hess}_\gamma u_{\rm E} + \frac{du_{\rm E}\otimes du_{\rm E} - |du_{\rm E}|_\gamma^2\,\gamma}{4V} = \frac{1}{M^2(x+1)^3}\,\operatorname{diag}(-2,\,1,\,1).
+E - iB = \frac{1}{2}\operatorname{Hess}_\gamma u_{\rm E} + \frac{\dd u_{\rm E}\otimes\dd u_{\rm E}-|\dd u_{\rm E}|_\gamma^2\gamma}{4V} = \frac{1}{M^2(x+1)^3}\,\operatorname{diag}(-2,\,1,\,1),
 \end{equation}
-Thus the fixed-chirality Weyl half preserves the exact Schwarzschild Petrov type~D eigenvalues to all nonlinear orders (on the $+i$ Hodge block $A_i+iS_i$, the literal two-form endomorphism $\frac{1}{2}C_{ab}{}^{cd}$ is $-(E-iB)$).
+since the radial entry is $f_{xx}/(2M^2)$ and each angular entry is $(qf_x/2-f_x^2/(4V))/M^2$. Thus this Weyl half is diagonal with nonzero Schwarzschild type-D eigenvalues. On the $+i$ Hodge block $A_i+iS_i$ ($A_i=\theta^0\wedge\theta^i$, $S_i=\frac{1}{2}\epsilon_{ijk}\theta^j\wedge\theta^k$, $*A_i=-S_i$, $*S_i=A_i$), the literal two-form endomorphism $\frac{1}{2}C_{ab}{}^{cd}$ equals $-(E-iB)$.
+\end{proof}
 
-\begin{remark}[Relation to Tod and Przanowski--Bia\l{}ecki]
-Locally, the equivalence between Ricci-flat four-metrics with one type-D chiral Weyl half and the $SU(\infty)$ dispersionless Toda equation is known in real Riemannian signature: Przanowski and Bia\l{}ecki~\cite{Przanowski:1987lb} (\S 3, Eqs.~(43)--(49)) and Tod~\cite{Tod:2020td} (\S 2, Eqs.~(12)--(19)) construct the local Killing vector and Toda equation $u_{XX}+u_{YY}+(e^u)_{ZZ}=0$. In isothermal $S^2$ coordinates $g_{S^2}=e^\sigma(dX^2+dY^2)$ with $\Delta_0\sigma=-2e^\sigma$, setting $u=\log F+\sigma$ and $Z=x$ converts $F_{xx}+\Delta\log F=2$ into the same local PDE. Crucially, however, Ward's linearization of Toda to an axisymmetric flat Laplace equation (Tod~\cite{Tod:2020td}, \S\S 3--4) requires a \emph{second commuting Killing vector}, which generic non-axisymmetric tides break. Our contribution is the global $S^2$ all-orders Schwarzschild horizon-regularity theorem below (requiring no second isometry), together with its EFT selection rules and transverse MHV Hessian.
+\begin{remark}[Local Toda form]\label{rem:localtoda}
+In isothermal coordinates $\Omega=e^\sigma(\dd X^2+\dd Y^2)$ with $\Delta_0\sigma=-2e^\sigma$, setting $U=\log F+\sigma$ converts~\eqref{eq:toda} into $\Delta_0 U+(e^U)_{xx}=0$, recovering the local one-sided type-D equation of Przanowski--Bia\l{}ecki~\cite{Przanowski:1987lb} and Tod~\cite{Tod:2020td}. Ward's linearization of that local PDE to a flat axisymmetric Laplace equation requires a second commuting Killing vector, which generic non-axisymmetric tides break.
 \end{remark}
 
-\subsection{Proof of all-orders self-dual obstruction vanishing via Veronese Gram determinants}
-Expanding $K=\sum_{r\ge 1}\varepsilon^r K_r$ with linear horizon-regular data $K_1=\sum_{\ell\ge 1,m} c_{\ell m} P_\ell'(x) Y_{\ell m}(\Omega)$, Eq.~\eqref{eq:toda} at order $r\ge 2$ reads
+\subsection{All-orders polynomiality via Veronese Gram determinants}\label{sec:gram}
+Expanding $K=\sum_{r\ge 1}\varepsilon^r K_r$ with linear horizon-regular data $K_1=\sum_{1\le\ell\le L,m}c_{\ell m}P_\ell'(x)Y_{\ell m}$, Eq.~\eqref{eq:toda} at order $r\ge 2$ reads
 \begin{equation}\label{eq:todaorder}
-\partial_x^2\big((x^2-1)K_{r;\ell m}\big) - \ell(\ell+1)K_{r;\ell m} = \ell(\ell+1)\,Q_{r;\ell m}, \qquad Q_r := [\log(1+K)-K]_{\varepsilon^r}.
+\partial_x^2(DK_{r;\ell m}) - L_\ell K_{r;\ell m} = L_\ell Q_{r;\ell m}, \qquad Q_r := [\log(1+K)-K]_{\varepsilon^r}.
 \end{equation}
-A polynomial solution $K_{r;\ell m}(x)$ exists if and only if the self-dual obstruction integral vanishes:
+Because $V_\ell=DP_\ell'$ solves the homogeneous equation and $\{P_j'\}_{j\ge 1}$ is orthogonal with weight $1-x^2$, a polynomial solution $K_{r;\ell m}$ exists if and only if the self-dual obstruction integral vanishes:
 \begin{equation}\label{eq:Isd}
-I_\ell^{\rm SD}(r) := \int_{-1}^1 (x^2-1)P_\ell'(x)\,Q_{r;\ell m}(x)\,dx = 0.
+I_\ell^{\rm SD}(r) := \int_{-1}^1 V_\ell(x)\,Q_{r;\ell m}(x)\,\dd x = 0.
 \end{equation}
 
 \begin{theorem}[All-Orders Self-Dual Vanishing]\label{thm:toda}
-For arbitrary finite-multipole linear data $K_1=\sum_{\ell=1}^L\sum_{m=-\ell}^\ell c_{\ell m}P_\ell'(x)Y_{\ell m}(\Omega)$ (real or complex), Eq.~\eqref{eq:toda} admits a formal perturbative solution $K=\sum_{r\ge 1}\varepsilon^r K_r$ in which every $K_{r;\ell m}(x)$ is a polynomial in $x$ of degree at most $r(L-1)$ (unique once higher-order kernel components along $P_\ell' Y_{\ell m}$ are fixed to zero). In particular, $I_\ell^{\rm SD}(r)=0$ identically for all $r\ge 2$ and all $\ell\ge 1,m$.
+For arbitrary finite-multipole linear data $K_1=\sum_{1\le\ell\le L,m}c_{\ell m}P_\ell'(x)Y_{\ell m}$ (real or complex), the Toda equation~\eqref{eq:toda} admits a formal solution $K=\sum_{r\ge 1}\varepsilon^r K_r$ in which each $K_r$ is polynomial in $x$ of radial degree at most $r(L-1)$ and angular degree at most $rL$. Fixing all higher-order homogeneous polynomial coordinates along $P_\ell' Y_{\ell m}$ to zero determines the solution uniquely in the polynomial class (and uniquely among horizon-regular formal solutions). In each polarized monomial of input ranks $\ell_1,\ldots,\ell_r$, the radial degree is at most $\sum_i(\ell_i-1)$. In particular, $I_\ell^{\rm SD}(r)=0$ identically for all $r\ge 2$ and all $\ell\ge 1,m$, and $\av{F}=D$ to all orders.
 \end{theorem}
-
 \begin{proof}
-We prove the theorem for real data via a coefficientwise continuum limit of smooth finite-dimensional $A_{N-1}$ Toda solutions on $S^2$, then extend to complex data by polynomial identity.
+We construct smooth finite-dimensional $A_{N-1}$ Toda solutions on $S^2$ for real data, pass algebraically to the continuum $h=2/N\to 0$ with no limit interchange, and extend to complex data by polynomial identity.
 
-\emph{Step 1: Smooth finite $A_{N-1}$ Veronese Gram solutions on $S^2$.}
-In stereographic coordinate $z=s_1+is_2$, the round metric is $4|dz|^2/(1+|z|^2)^2$, so $\Delta=(1+|z|^2)^2\partial_z\partial_{\bar z}$ and $\Delta\log(1+|z|^2)=1$. For $N\ge 2$, define $v:\mathbb{C}\to\mathbb{C}^N$ by $v_r(z)=\sqrt{\binom{N-1}{r}}z^r$ ($0\le r<N$). For positive-definite Hermitian $H\in GL(N,\mathbb{C})$, set $U_j=v\wedge v'\wedge\cdots\wedge v^{(j-1)}$, $\tau_j=\|U_j\|_H^2>0$ ($1\le j\le N$, $\tau_0=1$), and $a_j=\tau_{j-1}\tau_{j+1}/\tau_j^2$ for $1\le j<N$ ($a_0=a_N=0$). Differentiating $\log\|U_j\|_H^2$ and decomposing $U_j'=v\wedge\cdots\wedge v^{(j-2)}\wedge v^{(j)}$ orthogonally along the first $j$ jets gives $\partial_z\partial_{\bar z}\log\tau_j=a_j$ (also at $j=N$ where $\tau_N$ is constant). Putting $f_j=(1+|z|^2)^2 a_j$ and $\delta^2 b_j=b_{j-1}-2b_j+b_{j+1}$ yields
+\emph{Step 1: Finite $A_{N-1}$ Veronese Gram solutions on $S^2$.} In stereographic coordinate $z$ with sphere metric $4|\dd z|^2/(1+|z|^2)^2$, we have $\Delta=(1+|z|^2)^2\partial_z\partial_{\bar z}$ and $\Delta\log(1+|z|^2)=1$. For $N\ge 2$, define $v:\mathbb{C}\to\mathbb{C}^N$ by $v_a(z)=\binom{N-1}{a}^{1/2}z^a$ ($0\le a<N$). For a positive-definite Hermitian form $H$ on $\mathbb{C}^N$, set $U_j=v\wedge v'\wedge\cdots\wedge v^{(j-1)}$, $\tau_j=\|U_j\|_H^2$ ($1\le j\le N$), and $\tau_0=1$. The monomial-jet matrix is triangular with nonzero constant diagonal, so each $U_j$ is nowhere vanishing.
+
+For any holomorphic vector $U$, direct differentiation gives $\partial_z\partial_{\bar z}\log\|U\|^2=\|(U')_{\perp U}\|^2/\|U\|^2$. Only the derivative of the last factor survives in $U_j'$. Decomposing $v^{(j)}$ orthogonally along the first $j$ jets, the tangential part yields a multiple of $U_j$, while the orthogonal component has squared norm $\tau_{j+1}/\tau_j$, so its wedge with the first $j-1$ jets has squared norm $\tau_{j-1}\tau_{j+1}/\tau_j$ (including $j=1$ via the empty wedge; at $j=N$, $\tau_N$ is constant). Putting $a_j=\tau_{j-1}\tau_{j+1}/\tau_j^2$ ($1\le j<N$, $a_0=a_N=0$) gives $\partial_z\partial_{\bar z}\log\tau_j=a_j$, whence $f_j=(1+|z|^2)^2 a_j$ satisfies the discrete Toda system
 \begin{equation}\label{eq:disctoda}
-\Delta\log f_j = \delta^2 f_j + 2 \qquad (1\le j<N), \qquad f_0 = f_N = 0.
+\Delta\log f_j = f_{j-1} - 2f_j + f_{j+1} + 2 \qquad (1\le j<N), \qquad f_0 = f_N = 0.
 \end{equation}
-Under $\zeta=1/z$, component reversal $v(z)=z^{N-1}Jv(\zeta)$ implies $U_j(z)=(-1)^{j(j-1)/2}z^{j(N-j)}\allowbreak(\wedge^j J)U_j(\zeta)$, so $a_j(z;H)=|z|^{-4}a_j(\zeta;J^*HJ)$ and every $f_j$ is smooth and positive at $z=\infty$. At $H=I$, $\tau_1=(1+|z|^2)^{N-1}$ gives $f_1=N-1$, and Eq.~\eqref{eq:disctoda} recursively forces $f_j=q_j:=j(N-j)$. With $h=2/N$, $x_j=-1+jh$, and $K_j=f_j/q_j-1$ ($q_j=(1-x_j^2)/h^2$), Eq.~\eqref{eq:disctoda} becomes
-\begin{equation}\label{eq:gridtoda}
-\delta_h^2\big[(1-x^2)K\big] - \Delta\log(1+K) = 0, \qquad \big((1-x^2)K\big)_0 = \big((1-x^2)K\big)_N = 0.
-\end{equation}
+Under $\zeta=1/z$, component reversal $J$ satisfies $v(z)=z^{N-1}Jv(\zeta)$. The triangular derivative transformation in the wedge contributes $(\dd\zeta/\dd z)^{j(j-1)/2}$ and $z^{j(N-1)}$, giving $U_j(z)=(-1)^{j(j-1)/2}\allowbreak z^{j(N-j)}(\wedge^j J)U_j(\zeta)$ and hence $a_j(z;H)=|z|^{-4}a_j(\zeta;J^*HJ)$. Thus every $f_j$ is smooth and strictly positive on all of $S^2$. At $H=I$, $\tau_1=(1+|z|^2)^{N-1}$ gives $f_1=N-1$, and~\eqref{eq:disctoda} recursively forces $f_j=q_j:=j(N-j)$.
 
-\emph{Step 2: Discrete radial spectrum and surjectivity of the Gram differential.}
-Interior grid values identify with polynomials $p(x)$ of degree $d\le N-2$, on which $A_h p:=\delta_h^2[(1-x^2)p]$ agrees with the grid operator. By centered Taylor expansion, $A_h$ is upper triangular in the monomial basis with entries polynomial in $h^2$ and distinct eigenvalues $-(d+1)(d+2)$ ($0\le d\le N-2$). Its unique monic eigenpolynomials $p_{d,h}(x)$ have coefficients polynomial in $h^2$ and satisfy $p_{d,0}(x)\propto P'_{d+1}(x)$. Including $d=0$, $\dim\ker(A_h-\Delta)=\sum_{\ell=1}^{N-1}(2\ell+1)=N^2-1$. The differential $d\Phi_I$ of $H\mapsto K$ at $H=I$ maps Hermitian matrices into $\ker(A_h-\Delta)$. If $d\Phi_I(A)=0$, then $\delta f_1=0$, so $\Delta[(v^*Av)/(v^*v)]=0$ on compact $S^2$, forcing $v^*Av=c\,v^*v$ and hence $A=cI$ by linear independence of $\bar z^r z^s$. Thus $d\Phi_I$ is an isomorphism from traceless Hermitian matrices onto $\ker(A_h-\Delta)$. Expanding $H(\varepsilon)=I+\sum_{r=1}^n\varepsilon^r A_r$ recursively prescribes arbitrary real linear data and sets all higher kernel components ($2\le r\le n$) to zero, with $H(\varepsilon)>0$ for small real $\varepsilon$.
+\emph{Step 2: Discrete spectrum and surjectivity of the Gram differential.} Set $h=2/N$, $x_j=-1+jh$, and $K_j=f_j/q_j-1$ on interior nodes ($q_j=(1-x_j^2)/h^2$). Equation~\eqref{eq:disctoda} becomes $A_h K=\Delta\log(1+K)$, where $A_h p:=\delta_h^2[(1-x^2)p]$ and $\delta_h^2 g(x)=[g(x+h)-2g(x)+g(x-h)]/h^2$. Interior evaluation is an isomorphism on polynomials of degree at most $N-2$, and vanishing of $1-x^2$ at $x=\pm 1$ identifies the grid operator with $A_h$ on polynomials. By centered Taylor expansion, $A_h$ is upper triangular in the monomial basis with entries polynomial in $h^2$ and distinct eigenvalues $-(d+1)(d+2)$ ($0\le d\le N-2$). Descending elimination produces unique monic eigenpolynomials $p_{d,h}\in\mathbb{R}[h^2][x]$ with $p_{d,0}$ a monic multiple of $P_{d+1}'$. Including $d=0$, the real kernel of $A_h-\Delta$ has dimension $\sum_{\ell=1}^{N-1}(2\ell+1)=N^2-1$.
 
-\emph{Step 3: Coefficientwise continuum limit $h\to 0$ and vanishing obstructions.}
-Fix input cutoff $L\ge 1$, target order $n\ge 2$, and any integer $N>nL$. Inductively for $r\le n$, $Q_r$ has angular degree $\le rL<N$ and radial degree $\le r(L-1)\le N-2$. In the basis $p_{d,h}Y_{\ell m}$, Eq.~\eqref{eq:gridtoda} reads
+The differential $d\Phi_I$ of the Gram map $H\mapsto K$ at $H=I$ maps Hermitian matrices into $\ker(A_h-\Delta)$. If $d\Phi_I(A)=0$, the $j=1$ equation yields $\Delta(v^*Av/v^*v)=0$ on compact $S^2$, forcing $v^*Av=c\,v^*v$ and hence $A=cI$ by linear independence of $\bar z^a z^b$. Thus $d\Phi_I$ restricts to an isomorphism from traceless Hermitian matrices onto $\ker(A_h-\Delta)$. Because the order-$r$ perturbation of $H$ enters the real-analytic Gram map at order $r$ solely through $d\Phi_I$, for any fixed target order $n$ and $N>nL$ there exists a unique matrix polynomial $H(\varepsilon)=I+\sum_{r=1}^n\varepsilon^r A_r$ (positive for sufficiently small real $\varepsilon$ at fixed $N,n$) matching arbitrary real linear kernel coordinates and setting all higher kernel coordinates ($2\le r\le n$) to zero.
+
+\emph{Step 3: Algebraic passage to $h=0$ and uniqueness.} Fix $n$ and let $N>nL$. Replace each input radial factor by the monic $p_{\ell-1,h}$ with the same coefficient in monic normalization. At order $r\le n$, $Q_r=[\log(1+K)-K]_r$ depends only on lower orders; inductively its radial degree is at most $r(L-1)\le N-2$, avoiding interpolation aliasing. In the $p_{d,h}Y_{\ell m}$ basis,
 \begin{equation}\label{eq:gridmode}
-\big(\ell(\ell+1)-(d+1)(d+2)\big)\,K_{r;d,\ell m}(h^2) = -\ell(\ell+1)\,Q_{r;d,\ell m}(h^2).
+\big(L_\ell - (d+1)(d+2)\big)\,K_{r;d,\ell m}(h^2) = -L_\ell\,Q_{r;d,\ell m}(h^2).
 \end{equation}
-Existence of the smooth Gram solution forces every resonant coefficient ($d=\ell-1$) of $Q_r$ to vanish at every $N>nL$, while nonresonant modes divide only by fixed nonzero integers $\ell(\ell+1)-(d+1)(d+2)$ (and $\ell=0$ vanishes since $A_h$ is invertible). Treating $h^2$ as an indeterminate, every canonical coefficient and resonant projection is a polynomial in $h^2$; vanishing at infinitely many $h^2=4/N^2$ forces the resonant polynomials to vanish identically, in particular at $h=0$. Setting $h=0$ yields the exact continuum polynomial solution $K_r$ of Eq.~\eqref{eq:todaorder}, and integrating against $V_\ell=(x^2-1)P_\ell'$ gives $\ell(\ell+1)I_\ell^{\rm SD}(r)=[V_\ell U'-V_\ell' U]_{-1}^1=0$. Polynomiality in the linear amplitudes extends the identity to complex data.
+Off resonance ($d\neq\ell-1$), Eq.~\eqref{eq:gridmode} divides by a fixed nonzero integer (including $\ell=0$, whose solution is $0$); at resonance we set the kernel coordinate to zero. Since both basis changes between monomials and $\{p_{d,h}\}$ are unit triangular over $\mathbb{R}[h^2]$, all lower coefficients and resonant projections $Q_{r;\ell-1,\ell m}(h^2)$ are polynomials in $h^2$. By uniqueness in the chosen normalization, they coincide with the smooth Gram coefficients at every $h^2=4/N^2$ ($N>nL$), where every resonant projection vanishes. A polynomial in $h^2$ vanishing at infinitely many points vanishes identically, in particular at $h=0$. Evaluating at $h=0$ yields the continuum polynomial solution and proves $I_\ell^{\rm SD}(r)=0$ via $L_\ell I_\ell^{\rm SD}(r)=[V_\ell U'-V_\ell'U]_{-1}^1=0$ ($U=DK_{r;\ell m}$). For $\ell=0$, $U''=0$ with $U(\pm 1)=0$ forces $\av{F}=D$. Applying the same induction to each polarized monomial gives the degree bound $\sum_i(\ell_i-1)$, and polynomiality in the linear amplitudes extends the identities to $\mathbb{C}$. Finally, the second radial homogeneous solution on $x>1$ is $U_{\rm d}=V_\ell(x)\int_x^\infty V_\ell(s)^{-2}\dd s$; since the roots of $P_\ell'$ lie in $(-1,1)$ and $V_\ell$ has a simple zero at $x=1$ with $V_\ell\sim c x^{\ell+1}$, the decaying branch $K_{\rm d}=U_{\rm d}/D\sim x^{-\ell-2}$ has a simple pole at $x=1$, making the polynomial solution the unique horizon-regular formal solution once growing data are fixed.
 \end{proof}
 
-\subsection{Worldline EFT matching, no-contact subtraction, and exact \texorpdfstring{$SO(2)$}{SO(2)} duality}\label{sec:eft}
-Mapping polynomiality of $K$ to worldline Wilson coefficients requires care: the nonlinear reconstruction
-\begin{equation}\label{eq:trecon}
-t = -\frac{1}{x} - \frac{(x^2-1)^2}{2x^2}\,\frac{\partial_x K}{1 + K + (x^2-1)\partial_x K/(2x)}
-\end{equation}
-generates forced inverse powers at \emph{even} tidal orders even without a homogeneous decaying branch (e.g., $K_1=xP_2$ yields $K_{2;2}=\frac{2}{7}(-\frac{1}{2}x^2+\frac{1}{4})P_2$ and a raw $\varepsilon^2 x^{-3}P_2$ coefficient of $-1/14$ in $t$, belonging to the universal point-mass EFT~\cite{Parra-Martinez:2025bcu}). At \emph{odd} tidal orders $n$, radial parity forbids any raw tail in $t$ ($t_n$ has parity $(-1)^{\sum\ell_i-n+1}$ opposite to $x^{-\ell_{\rm out}-1}$). To formulate an explicit four-dimensional subtraction for all orders, set $\Phi=RK$ ($R=Mx$) in Eq.~\eqref{eq:toda}:
+As a concrete illustration that recurs through Sections~\ref{sec:lowspin} and~\ref{sec:binary}, an axisymmetric quadrupolar linear tide $K_1=xP_2(\cos\theta)$ gives $Q_2=-\frac{1}{2}K_1^2$ and integrates polynomially with $I_2^{\rm SD}(2)=0$ to $K_{2;2}=\frac{2}{7}(-\frac{1}{2}x^2+\frac{1}{4})P_2(\cos\theta)$ (plus a nonresonant $\ell=4$ polynomial).
+
+\subsection{Four-dimensional no-contact matching and exact cubic \texorpdfstring{$SO(2)$}{SO(2)} duality}\label{sec:eft}
+Mapping polynomiality of $K$ to vanishing worldline Wilson coefficients requires separating homogeneous decaying Love multipoles from forced nonlinear post-Minkowskian tails.
+
+\begin{definition}[Four-dimensional no-contact matching]\label{def:matching}
+Work at fixed mass $M>0$ in formal stationary tidal and post-Minkowskian series in $R=Mx$ with flat Cartesian coordinates $X^i=Rn^i$. On the chiral branch, define the minimal (no-contact) particular solution through the master field $\Phi=RK$ by inverting its flat Poisson equation coefficient by coefficient as an equality of distributions on $\mathbb{R}^3$ with no point-supported source in the tidal sector and with the prescribed regular growing data held fixed. Reconstruct the Ernst fields $(w,t)$ from this solution before counting homogeneous decaying responses, holding fixed the seed mass and global NUT, center-of-mass, and spin charges. Stationary local on-shell STF vertices are matched modulo redundant operators with lower-order iterations subtracted in this same prescription.
+\end{definition}
+
+\begin{lemma}[Absence of homogeneous multipoles on the Toda branch]\label{lem:nocontact}
+Under Definition~\ref{def:matching}, no homogeneous decaying Love multipole is present in either $w$ or $t$ on the purely chiral Toda branch.
+\end{lemma}
+\begin{proof}
+In terms of $\Phi=RK$, the Toda equation~\eqref{eq:toda} reads
 \begin{equation}\label{eq:flatPM}
 \Delta_{\mathbb{R}^3}\Phi = \frac{M^2\partial_R^2 K - \Delta Q}{R}, \qquad Q = \log(1+K)-K.
 \end{equation}
-With physical growing amplitudes fixed, $d\le\sum_i(\ell_i-1)$ ensures positive powers of $M$, locally integrable source ($O(R^{-1})$), and $\Phi=O(R),\partial_R\Phi=O(1)$, so $\Delta_{\mathbb{R}^3}\Phi$ contains no $\delta^{(3)}(\mathbf{x})$ derivatives---unlike a genuine decaying multipole $\Phi_{\rm d}\propto R^{-\ell-1}Y_{\ell m}$. In this four-dimensional no-contact post-Minkowskian prescription, both homogeneous responses $w_{\rm Love}$ and $t_{\rm Love}$ vanish on the purely self-dual branch to all orders.
+With physical growing STF amplitudes held fixed, each rank-$\ell$ mode contributes a factor $M^\ell$ to dimensionless tidal variables, so the polarized degree bound $d\le\sum_i(\ell_i-1)$ of Theorem~\ref{thm:toda} gives each $x^d$ term in $K$ mass-radius scaling $M^{\sum_i\ell_i-d}R^d$ with positive power of $M$. Because $\partial_R^2$ annihilates constant and linear terms, the right-hand side of~\eqref{eq:flatPM} has at worst an integrable $R^{-1}$ singularity at each mass and tidal order. Since $\Phi=O(R)$ and $\partial_R\Phi=O(1)$, both inner-sphere boundary integrals in Green's formula against any test function vanish as $R\to 0$, so $\Delta_{\mathbb{R}^3}\Phi$ carries no point-supported distribution. At each mass order, the difference of two particular solutions with identical growing data is distributionally harmonic on all of $\mathbb{R}^3$ and cannot contain a singular multipole at the origin. By contrast, a genuine decaying multipole $\Phi_{\rm d}\propto R^{-\ell-1}Y_{\ell m}$ extends as an STF derivative of $1/R$, whose distributional Laplacian is a nonzero rank-$\ell$ derivative of $-4\pi\delta^{(3)}(\mathbf{X})$.
 
-Let $\cW_L$ and $\bW_L$ denote the independent STF moments of $E+iB$ and $E-iB$. Because the flat stationary quadratic action is cross-diagonal ($\propto\nabla w\cdot\nabla t$), varying $\cL_{\rm tidal}=\sum_{p+q=d}\cL_{p,q}(\cW^p,\bW^q)$ ($d=n+1$) at $\bW=0$ gives
-\begin{equation}\label{eq:chiralvar}
-w_{\rm Love} \propto \left.\frac{\partial\cL_{\rm tidal}}{\partial\cW_L}\right|_{\bW=0} = \frac{\partial\cL_{d,0}}{\partial\cW_L} = 0, \qquad t_{\rm Love} \propto \left.\frac{\partial\cL_{\rm tidal}}{\partial\bW_L}\right|_{\bW=0} = \left.\frac{\partial\cL_{d-1,1}}{\partial\bW_L}\right|_{\bW=0} = 0.
+The fixed field $w=-1/x$ carries no tidal response. For $t$, the exact reconstruction from~\eqref{eq:sdansatz} is
+\begin{equation}\label{eq:trecon}
+t = -\frac{1}{x} - \frac{D^2}{2x^2}\,\frac{K_x}{1+K+DK_x/(2x)}.
 \end{equation}
-\begin{corollary}[All-Orders Helicity Selection Rule and Exact Cubic $SO(2)$ Duality]\label{cor:so2}
-In four-dimensional no-contact matching, all stationary Love vertices of chiral bidegrees $(d,0)$, $(d-1,1)$, $(1,d-1)$, and $(0,d)$ vanish identically for every degree $d=n+1\ge 2$ and all multipoles. Consequently:
-\begin{itemize}
+At first appearance of a local multipole, Eq.~\eqref{eq:trecon} is linear and nondegenerate for all $\ell\ge 2$: a growing $K\sim x^{\ell-1}$ maps to $-\frac{1}{2}(\ell-1)x^\ell$, and a decaying $K\sim x^{-\ell-2}$ maps to $+\frac{1}{2}(\ell+2)x^{-\ell-1}$ (the $\ell=1$ growing mode is not a Weyl STF tide). Nonlinear terms in~\eqref{eq:trecon} generate forced inverse powers at even tidal orders even on the polynomial branch---for example, $K_1=xP_2(\cos\theta)$ yields $K_{2;2}=\frac{2}{7}(-\frac{1}{2}x^2+\frac{1}{4})P_2$ and a raw $-\frac{1}{14}x^{-3}P_2$ in $t_2$---which belong to the reconstructed minimal solution rather than to a homogeneous Love multipole. (At odd tidal order $r$, radial parity $(-1)^{\sum_i\ell_i-r+1}$ of $t_r$ forbids any raw $x^{-\ell-1}$ tail altogether.)
+\end{proof}
+
+\begin{proposition}[Chiral bidegree selection rule and exact cubic $SO(2)$ duality]\label{cor:so2}
+In the prescription of Definition~\ref{def:matching}, all stationary local tidal vertices of chiral bidegrees $(d,0)$, $(d-1,1)$, $(1,d-1)$, and $(0,d)$ vanish identically for every degree $d\ge 2$ and all multipoles. Consequently:
+\begin{enumerate}
 \item At $d=2,3$ (linear and quadratic tides), every stationary Love number vanishes.
-\item At $d=4$ (cubic tides), only the balanced $(2,2)$ sector $\cW^2\bW^2$ survives. Under $\cW\mapsto e^{i\alpha}\cW$, bidegree $(p,q)$ carries charge $p-q$, so the entire stationary cubic tidal action enjoys \textbf{exact continuous $SO(2)$ electric--magnetic duality} for all multipoles ($\kappa^{(B^4)}=\kappa^{(E^4)}$ identically). Unlike the linear Chandrasekhar rotation of static spin-2 master fields~\cite{Berens:2025gsv}, this is a selection rule governing the \emph{nonvanishing nonlinear} finite-size action.
-\item At $d=5$ (quartic tides), the first charged pair $\{(3,2),(2,3)\}$ (charges $\pm 1$) is allowed by chiral selection, $P$, and $T$; at $d=6$, $\{(4,2),(3,3),(2,4)\}$ (charges $0,\pm 2$) survive.
-\end{itemize}
-\end{corollary}
+\item At $d=4$ (cubic tides), only the neutral balanced bidegree $(2,2)$ ($\cW^2\bW^2$) survives. The entire stationary cubic tidal action is therefore invariant under continuous electric--magnetic $SO(2)$ rotations $\cW\mapsto e^{i\alpha}\cW$, $\bW\mapsto e^{-i\alpha}\bW$ for all multipoles; in particular, pure magnetic and pure electric quartic Wilson coefficients coincide identically ($\kappa^{(B^4)}=\kappa^{(E^4)}$).
+\item At $d=5$ (quartic tides), the first charged pair $(3,2)+(2,3)$ (charges $\pm 1$) is permitted by chiral selection, $P$, and $T$; at $d=6$, $(4,2),(3,3),(2,4)$ (charges $0,\pm 2$) survive.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At leading flat order, $E+iB=\operatorname{Hess}t$ and $E-iB=\operatorname{Hess}w$, so an applied rank-$\ell$ STF moment $\cW_L$ corresponds to the growing harmonic $\cW_L X^{\langle L\rangle}/\ell!$. The stationary quadratic bulk action is $-(8\pi)^{-1}\int\nabla w\cdot\nabla t\,\dd^3 X$. Varying a local vertex $\cL_{\rm tidal}$ with respect to $t$ and $w$ gives
+\begin{equation}\label{eq:chiralvar}
+\Delta w = -8\pi\sum_L(-1)^{|L|}\frac{\partial\cL_{\rm tidal}}{\partial\cW_L}\partial_L\delta^{(3)}, \qquad \Delta t = -8\pi\sum_L(-1)^{|L|}\frac{\partial\cL_{\rm tidal}}{\partial\bW_L}\partial_L\delta^{(3)}.
+\end{equation}
+On the purely self-dual Toda slice ($\bW=0$, arbitrary $\cW$), Lemma~\ref{lem:nocontact} establishes zero homogeneous response in both equations. Proceeding inductively in degree $d\ge 2$, lower vertices with at least two legs of each chirality have vanishing first derivatives on $\bW=0$ and generate no local source there, so at response order $d-1$ we obtain $\partial_{\cW}\cL_{d,0}=0$ and $\partial_{\bW}\cL_{d-1,1}|_{\bW=0}=0$. Euler homogeneity implies $\cL_{d,0}=0$, and linearity in $\bW$ implies $\cL_{d-1,1}=0$. Complex conjugation (swapping $w\leftrightarrow t$) eliminates $(0,d)$ and $(1,d-1)$. Items 1--3 follow immediately from the allowed bidegrees at $d=2,3,4,5,6$.
+\end{proof}
 
-\section{Transverse Toda Hessian: Generating Nonzero MHV Couplings}\label{sec:mhv}
-We now show that the same self-dual Toda structure that forces $(d,0)$ and $(d-1,1)$ couplings to vanish also \emph{generates} all nonvanishing balanced couplings directly, without splitting into separate electric and magnetic quartic kernels.
+\begin{remark}[Scheme independence at cubic order $d=4$]\label{rem:d4scheme}
+At odd tidal order $n=3$ ($d=4$), the $\mathbb{Z}_2^S$ parity ($M\mapsto -M$, $w\mapsto -w$) forbids any analytic minimal point-mass counterterm from contributing to the decaying $x^{-\ell-1}$ tail, and cubic Love couplings exhibit no logarithmic running~\cite{Parra-Martinez:2025bcu,Parra-Martinez:2026cub}. Both the vanishing of $(4,0),(3,1)$ and the values of the balanced couplings $K_J$ are therefore scheme-independent across any $\mathbb{Z}_2^S$-respecting regulator, including dimensional regularization (as confirmed term by term against Ref.~\cite{Parra-Martinez:2026cub} in Appendix~\ref{app:catalog}). Finite subtraction choices enter only at even tidal orders ($n=2$ forced tails and $n=4$ quartic matching).
+\end{remark}
 
-Our use of ``MHV'' refers to a bilinear in perturbations of one chirality on a background built from tidal data of the other. In graviton scattering, Mason and Skinner~\cite{Mason:2008jy} use a fully anti-self-dual vacuum background to generate flat-space tree-level MHV amplitudes, while Adamo, Bogna, Mason and Sharma~\cite{Adamo:2025fqt} compute tree-level MHV amplitudes at arbitrary multiplicity on exact self-dual Taub--NUT. Our ``self-dual'' label applies to the tidal data, not to the full four-dimensional curvature: the fixed Weyl half $E-iB$ retains the nonzero Schwarzschild Petrov type-D eigenvalues $(-2,1,1)/[M^2(x+1)^3]$ (Eq.~\eqref{eq:chiralweyl}). The background obeys the three-dimensional dispersionless Toda equation $F_{xx}+\Delta\log F=2$; the exact off-shell transverse ADM Hessian $Q_F$ is affine in $F$ (Eqs.~\eqref{eq:toda} and \eqref{eq:QF}). Its Green pairing generates the balanced cubic Love couplings (Eqs.~\eqref{eq:IF} and \eqref{eq:KJfromToda}), which are static, horizon-regular finite-size responses matched to local worldline EFT operators, not on-shell graviton scattering amplitudes.
+\section{The Affine Transverse Hessian and Generating Pairing}\label{sec:mhv}
+The same self-dual Toda structure that annihilates all $(d,0)$ and $(d-1,1)$ couplings directly generates the nonvanishing balanced $(2,2)$ couplings through a quadratic transverse functional that is strictly affine in the exact Toda area $F$.
 
-\subsection{Conformal-sphere ADM gauge and the affine-in-\texorpdfstring{$F$}{F} quadratic Hessian}
-Set $u=-1/w$ and $P=(u+t)^{-1}$ ($M=1$). In the reduced 3D Einstein--Ernst action $R-2\partial w\cdot\partial t/(1-wt)^2$, the matter term becomes $2\,du\cdot dP+2P^2|du|^2$; eliminating $P=\nabla^2 u/(2|du|^2)$ leaves the purely geometric local action $R[\gamma]-(\nabla^2 u)^2/(2|du|^2)$. Adopting the radial gauge $u=x$ and using sphere diffeomorphisms to write
+\subsection{Conformal-sphere ADM gauge and off-shell affineness in \texorpdfstring{$F$}{F}}\label{sec:adm}
+Set $M=1$, $u=-1/w$, and $P=(u+t)^{-1}$. In the reduced three-dimensional action $R[\gamma]-2\nabla w\cdot\nabla t/(1-wt)^2$, the matter term becomes $2\nabla u\cdot\nabla P+2P^2|\dd u|^2$. After a total divergence it is algebraic in $P$; eliminating $P=\nabla^2 u/(2|\dd u|^2)$ leaves the local geometric action $R[\gamma]-(\nabla^2 u)^2/(2|\dd u|^2)$. Imposing the radial gauge $u=x$ and using sphere diffeomorphisms order by order to place the angular metric in conformal gauge,
 \begin{equation}\label{eq:adm}
-\gamma = N^2 dx^2 + H\,\Omega_{AB}(dy^A+B^A dx)(dy^B+B^B dx), \qquad (CB)_{AB}=D_{(A}B_{B)}-\tfrac{1}{2}\Omega_{AB}D_C B^C,
+\gamma = N^2\dd x^2 + H\Omega_{AB}(\dd y^A+B^A\dd x)(\dd y^B+B^B\dd x), \qquad (CB)_{AB} = D_{(A}B_{B)} - \tfrac{1}{2}\Omega_{AB}\Div B,
 \end{equation}
-the $k^2$ trace-squared kinetic term cancels identically upon eliminating $P$. Setting $m=\log N$ and $D_x=\partial_x-B\cdot d$, the exact bulk Lagrangian density (in units of $\sqrt{\Omega}$, modulo surface terms) is
+let $n=(\partial_x-B)/N$, $m=\log N$, $D_x=\partial_x-B\cdot\dd$, and $k_{AB}=(h_{AB,x}-\mathcal{L}_B h_{AB})/(2N)$ with $h=H\Omega$. The Gauss--Codazzi decomposition $R[\gamma]=R[h]+k^2-|k_{AB}|^2-2\nabla\cdot(kn-a)$ ($k=\operatorname{tr}_h k_{AB}$, $a=\nabla_n n=-d_h m$) combines with $\nabla^2 u=(k-D_x m/N)/N$ and $|\dd u|^2=N^{-2}$ so that the trace-squared kinetic term $k^2/2$ cancels identically against the eliminated matter term. Modulo the bare radial surface bracket $[\int(-2Hk+2HP/N)\dd\Omega]$ (where the radial Gibbons--Hawking--York term cancels the Einstein piece for induced-metric boundary data, independently of the $P$ ensemble), the exact bulk Lagrangian density in units of $\sqrt{\Omega}$ is
 \begin{equation}\label{eq:exactadm}
-\cL_{\rm ADM} = N(2-\Delta\log H) + N^{-1}\Big\{[H_x-\mathrm{div}(HB)]D_x m - \tfrac{1}{2}H(D_x m)^2 - H|CB|^2\Big\}.
+\cL_{\rm ADM} = N(2-\Delta\log H) + N^{-1}\Big\{[H_x-\Div(HB)]D_x m - \tfrac{1}{2}H(D_x m)^2 - H|CB|^2\Big\}.
 \end{equation}
-Now perturb an arbitrary exact self-dual Toda background ($H=F$, $N=1$, $B=0$, $F_{xx}+\Delta\log F=2$) by one infinitesimal opposite-chirality tide: $H=F e^{\eta\psi}$, $N=e^{\eta\lambda}$, $B=\eta b$. Integrating by parts and applying $F_{xx}+\Delta\log F=2$, the coefficient of $\eta^2$ collapses to a quadratic functional \textbf{strictly affine in the exact Toda area $F$}:
+
+\begin{proposition}[Off-shell affineness on the Toda locus]\label{prop:affine}
+Perturb an arbitrary formal Toda background ($H=F$, $N=1$, $B=0$, $F_{xx}+\Delta\log F=2$) by an infinitesimal opposite-chirality tide: $H=Fe^{\eta\psi}$, $N=e^{\eta\lambda}$, $B=\eta b$. Modulo explicit surface divergences, the coefficient of $\eta^2$ in~\eqref{eq:exactadm} is a quadratic functional strictly affine in $F$,
 \begin{equation}\label{eq:QF}
-Q_F[\lambda,b,\psi] = \int dx\,d\Omega\Big[F_{xx}\lambda^2 - \tfrac{1}{2}F\lambda_x^2 - F|Cb|^2 + b\cdot(Fd\lambda_x - F_x d\lambda) - \psi\,(F\lambda_{xx}+\Delta\lambda)\Big].
+Q_F[\lambda,b,\psi] = \int\dd x\,\dd\Omega\Big[F_{xx}\lambda^2 - \tfrac{1}{2}F\lambda_x^2 - F|Cb|^2 + b\cdot(F\dd\lambda_x-F_x\dd\lambda) - \psi(F\lambda_{xx}+\Delta\lambda)\Big],
 \end{equation}
-Varying Eq.~\eqref{eq:QF} with $Z=F\psi$ and $j(b)=\mathrm{div}(Fb)$ produces a strictly triangular linear system on an arbitrary all-orders Toda background $F(x,\Omega)$:
+without imposing any transverse field equations.
+\end{proposition}
+\begin{proof}
+At first order in $\eta$, the bulk density is $\partial_x(F_x\lambda)-\Delta\psi$ on Toda. At second order, integrating by parts removes the radial divergence $\partial_x(F\psi\lambda_x-\frac{1}{2}F_x\lambda^2)$ and the angular divergence $\Div(\psi\dd\lambda-\lambda\dd\psi-Fb\lambda_x)$. Prior to invoking the background equation, the difference between the expanded density and the integrand of~\eqref{eq:QF} plus these divergences is identically $(2-\Delta\log F-F_{xx})\lambda^2/2$, which vanishes on the Toda locus.
+\end{proof}
+
+\subsection{Triangular constraints, conformal Killing compatibility, and Lagrange pairing}\label{sec:lagrange}
+Setting $Z=F\psi$ and $j(b)=\Div(Fb)$, varying~\eqref{eq:QF} yields a strictly triangular linear system on an arbitrary all-orders Toda background $F(x,\Omega)$:
 \begin{align}\label{eq:triang}
 F\lambda_{xx} + \Delta\lambda &= 0, \nonumber\\
-2 C^\dagger F C b &= F d\lambda_x - F_x d\lambda, \\
-Z_{xx} + \Delta(Z/F) &= R_F[\lambda,b] := 2F_{xx}\lambda + (F\lambda_x)_x + \partial_x j(b) + \mathrm{div}(F_x b). \nonumber
+2 C^\dagger(FCb) &= F\dd\lambda_x - F_x\dd\lambda, \\ 
+Z_{xx} + \Delta(Z/F) &= R_F[\lambda,b] := 2F_{xx}\lambda + (F\lambda_x)_x + \partial_x j(b) + \Div(F_x b), \nonumber
 \end{align}
-Here $C^\dagger s = -D^A s_{AB}$ is invertible modulo the six conformal Killing vectors of $S^2$ (whose compatibility integrals vanish at the horizon when $\lambda$ is angularly constant there), and no separate TT sphere equation exists. Crucially, the first equation is the exact formal adjoint of the linearized Toda Jacobi equation: setting $U=\Delta\lambda$ yields $U_{xx}+\Delta(U/F)=0$, so $\lambda$ is simply the $\Delta$-primitive of a polynomial Toda tangent $\delta F$! Thus $\lambda$ is purely polynomial to all orders in the self-dual tides (zero transverse $\delta w$ obstruction), while all nonvanishing MHV responses live in the conjugate variable $Z=F\psi$ (encoding $\delta t = -(\psi_x - F^{-1}\mathrm{div}(Fb)-\lambda_x)/(2q^2)$).
+with radial boundary variation $[\int((Z_x-F\lambda_x-j(b))\delta\lambda-Z\delta\lambda_x)\dd\Omega]$ and $(C^\dagger s)_B=-D^A s_{AB}$ on tracefree symmetric sphere tensors. No transverse field equation is lost by conformal sphere gauge: by angular diffeomorphism invariance, the omitted tracefree angular residual is divergence-free at linear order once~\eqref{eq:triang} holds, defining a holomorphic quadratic differential on $S^2$ (entire in $z$ with $O(|z|^{-4})$ decay at infinity), which vanishes identically; the radial Noether identity then supplies the $u$-equation. In this gauge $\delta w=0$ is a radial coordinate choice; the physical opposite-chirality tide is carried by the lapse $\lambda$, with $\delta t=-(\psi_x-j(b)/F-\lambda_x)/(2q^2)$.
 
-For a second opposite-chirality solution $(\beta,b_\beta)$ of the first two equations of~\eqref{eq:triang}, the Lagrange identity for the third equation gives the exact master MHV generating pairing:
+The triangular system~\eqref{eq:triang} is solved in three steps on any formal Toda background:
+\begin{enumerate}
+\item \emph{Lapse via the Toda tangent:} Putting $U=\Delta\lambda$ transforms the first equation into the Toda Jacobi equation $U_{xx}+\Delta(U/F)=0$. Differentiating the formal polynomial solution of Theorem~\ref{thm:toda} with respect to prescribed growing data supplies the polynomial $U$ (divisible by $D$ with zero angular mean). The mean-free part is $\Delta^{-1}U$, while the sphere mean satisfies $\av{\lambda}_{xx}=-\av{U/F}$; fixing the affine integration constants by $\lambda(\pm 1)=0$ inserts no independent low multipole. On the Schwarzschild seed, a unit opposite rank-$\ell$ tide has lapse $-(DT_\ell)'$.
+\item \emph{Shift modulo conformal Killing vectors:} Dividing the second equation of~\eqref{eq:triang} by $D$, the leading operator $2C^\dagger C$ is nonnegative with kernel the six-dimensional space of conformal Killing vectors (CKVs) on $S^2$. We invert $2C^\dagger FC$ formally on the orthogonal complement of the CKVs. For any CKV $X$, let $s_X=\Div X$ and $J_X=\Div(FX)$; the sphere identities $[\Delta,X\cdot\dd]=s_X\Delta$ and $\Delta s_X=-2s_X$ imply the Toda Jacobi equation $J_{X,xx}+\Delta(J_X/F)=0$. The Fredholm compatibility integral against $X$ is therefore the conserved Wronskian $-\int(J_X\lambda_x-J_{X,x}\lambda)\dd\Omega$, which vanishes at the horizon. Since $F$ and $\lambda$ are divisible by $D$, the undivided source $F\dd\lambda_x-F_x\dd\lambda$ is divisible by $D^2$, and the unique CKV-orthogonal shift $b$ is polynomial and divisible by $D$.
+\item \emph{Lagrange pairing:} For any second solution $(\beta,b_\beta)$ of the first two equations of~\eqref{eq:triang}, angular self-adjointness and integration by parts on the third equation yield the exact master pairing identity
 \begin{align}\label{eq:IF}
-\Big[\int d\Omega\big\{\beta Z_x - \beta_x Z - \beta F\lambda_x - \beta j(b)\big\}\Big]_{-1}^1
+\Big[\int\dd\Omega\big\{\beta Z_x - \beta_x Z - \beta F\lambda_x - \beta j(b)\big\}\Big]_{-1}^1
   &= \mathcal{I}_F(\lambda,\beta) \nonumber\\
-  &:= \int_{-1}^1 dx\int d\Omega\Big[2F_{xx}\lambda\beta - F\lambda_x\beta_x + 2F\,Cb:Cb_\beta\Big].
+  &:= \int_{-1}^1\dd x\int\dd\Omega\Big[2F_{xx}\lambda\beta - F\lambda_x\beta_x + 2F\,Cb:Cb_\beta\Big].
 \end{align}
-In the auxiliary interior matching prescription, the entire $(p,2)$ MHV tower is encoded by the single generating functional $\Gamma_{[2]}^{\rm aux}[\cW,\bW]=\frac{1}{2}\sum_{ij}\bW_i\mathcal{K}_{ij}[\cW]\bW_j$ with $\mathcal{K}_{ij}[\cW]=-\mathcal{I}_{F[\cW]}(s_i,s_j)/8$ (in the angular-average normalization $Q_J=\Pi_J/(4\pi)$). Because $Q_F$ is affine in $F$, its second derivative in $\cW$ ($p=2$, cubic Love numbers) has \textbf{only three diagrams} and zero primitive four-field contact: one direct quadratic Toda area $A_{ab,j}$ (solving $P_j A_{ab,j}=-L_j D k_a k_b/4$ with $P_j=D\partial_x^2-L_j$, $D=x^2-1$, whose monopole $A_{ab,0}\equiv 0$) and two crossed first-order constraint exchanges $(ac|bd)$ and $(bc|ad)$!
+\end{enumerate}
 
-Explicitly, with linear background variation $A_a=Dk_a/2$, free opposite-chirality triple $(u_c,b_c,s_c)=(-(DT_c)',-T_c,k_c/2-2xT_c)$, $W(A,u)=Au'-A'u$, $g_{ij|k}=(L_i+L_j-L_k)/2$, and $h_{ij|k}=g_{ij|k}(g_{ij|k}-1)-L_iL_j/2$, the direct polar bracket ($I^{(0)}_j$) and crossed brackets ($I^{(1,2)}_j$) are
-\begin{align}\label{eq:todavertices}
-I^{(0)}_j &= \int_{-1}^1\Big[2A''u_cu_d - Au_c'u_d' - 2h_{cd|j}Ab_cb_d \nonumber\\
-  &\qquad\qquad + g_{cd|j}\big(b_cW(A,u_d)+b_dW(A,u_c)\big) - A(s_cu_d''+s_du_c'')\Big]dx, \nonumber\\
-I^{(1)}_j &= \int_{-1}^1\Big\{DL_j(L_j-2)e_{ac}e_{bd} + \mathbf{1}_{\rm pol}\big[M_{ac}(v_{bd})+M_{bd}(v_{ac})+2D''v_{ac}v_{bd}-Dv_{ac}'v_{bd}'\big]\Big\}dx,
-\end{align}
-where $A=A_{ab,j}$ in $I^{(0)}_j$, while in $I^{(1)}_j$ ($A=A_a$) we set $v_{ac}=P_j^{-1}(-Au_c'')$ (polar) or $0$ (axial), $e_{ac}=[L_jW(D,v_{ac})+gW(A,u_c)-2Ab_c h]/(DL_j(L_j-2))$ (zero at $j=0,1$), and $M_{ac}(z)=2A''u_cz-Au_c'z'+gb_cW(A,z)-s_cAz''$ (with $(g,h)=(g_{cj|a},h_{cj|a})$ for polar and $(1,g_{cj|a}-1)$ for axial). Crossing into $(ab|cd)$ gives every balanced cubic coupling directly:
-\begin{equation}\label{eq:KJfromToda}
-K_J = -\frac{1}{8\prod_{(\mathrm{chirality},\ell)} m_\ell!}\sum_{p=0}^2\sum_j X^{(p)}_{jJ}\,I^{(p)}_j.
+Because $Q_F$ in~\eqref{eq:QF} is strictly affine in $F$, the second derivative of the induced pairing $\mathcal{I}_F$ with respect to $\cW$ ($p=2$, cubic tides) contains \emph{no primitive bulk four-field contact}: it decomposes into exactly three diagrams---one direct exchange through the quadratic Toda area $F^{(2)}$ and two crossed exchanges of the first-order transverse fields $(\lambda^{(1)},b^{(1)})$. To extract the balanced cubic Wilson coefficient in the auxiliary interior prescription, normalize $Y_{\ell m}$ to unit angular average and take $\beta_0=-(DT_\ell)'$. At $p=2$, the lower fields $Z_0,Z_1,\beta_i$ are polynomials divisible by $D$, so all lower boundary terms vanish and $\mathcal{I}_2=[W(\beta_0,Z_2)]_{-1}^1$. For each allowed contraction, $\beta_0 R_2$ is an even polynomial with odd primitive $A(x)=\int_0^x\beta_0 R_2\,\dd s$; horizon regularity fixes $W=A(x)-A(1)$ with constant part $-\mathcal{I}_2/2$. The odd term in $W/\beta_0^2$ cannot generate the opposite-parity decaying power $x^{-\ell}$ in $Z_2$, nor do forced lower-order terms in $t$. A decaying branch $Z_2=c_Z x^{-\ell}+\cdots$ reconstructs to $c_t=(\ell+2)c_Z/2$ in $t$ with constant Wronskian $2(2\ell+1)c_t$, while the flat kinetic action $-(8\pi)^{-1}\int\nabla w\cdot\nabla t$ yields the local coupling $(2\ell+1)c_t/2$. Hence the balanced cubic coupling of $M^{\sum\ell_i+1}Q_J(\cW_a\cW_b|\bW_c\bW_d)$ (in the angular-average normalization $Q_J=\Pi_J/(4\pi)$) is
+\begin{equation}\label{eq:KJnorm}
+K_J = -\frac{1}{8\prod_{(\mathrm{chirality},\ell)} m_\ell!}\,[\mathcal{I}_F]_{2,J},
 \end{equation}
-Equation~\eqref{eq:KJfromToda} matches all 44/44 individual spin entries $K_J$ across all ten tested ordered sectors ($22|22$ through $33|33$, plus the four-distinct-rank control $23|45$ in Table~\ref{tab:complex}).
+where $m_\ell$ counts repeated ranks within the same chirality. Component-level radial expressions for the three Toda diagrams, along with independent real Fermi--Ernst kernels and their verification across all 44 spin entries through $|\vec\ell|\le 12$ plus $23|45$, are recorded in Appendix~\ref{app:kernels}. (At higher order $p\ge 3$, lower-response boundary terms such as $[W(\beta_1,Z_2)]_{-1}^1$ no longer vanish; see Appendix~\ref{app:d5audit}.)
 
-\subsection{Mechanisms behind structural zeros, numerator collapse, and pure \texorpdfstring{$2233$}{2233}}\label{sec:zeros}
-For two background quadrupoles ($A_2=-2xD$), the crossed Toda source multiplies $DP_\ell'$ by $x$, populating only a \emph{finite band} of radial Legendre modes $\ell\pm 1$. Recoupling the complete Toda Hessian into the crossed axial invariant basis $K_J/N_{\ell+\delta}=2\sum_n X^{(1)}_{nJ} c_n$ explains every structural miracle observed in the catalog:
-\begin{itemize}
-\item \textbf{Diagonal family $(2,2;\ell,\ell)$ ($\ell\ge 3$, $L=\ell(\ell+1)$, $d_L=(4L-15)(4L-3)$):} Only two effective crossed-axial weights survive, $c_{\ell-1}=35(\ell+2)/(2d_L)$ and $c_{\ell+1}=-35(\ell-1)/(2d_L)$. Their $J=0$ singlet crossings are $3\ell(\ell+1)(\ell-1)/(2\ell+1)$ and $3\ell(\ell+1)(\ell+2)/(2\ell+1)$, whose products \emph{cancel identically}, proving $K_0\equiv 0$ for all $\ell\ge 3$! (Note that vanishing of the direct monopole $A_{22,0}=0$ alone is insufficient: $22|22$ also has $A_{22,0}=0$, yet its crossed polar $+4096/105$ and axial $-512/105$ projections fail to cancel, giving $K_0=-32/15$.) The $J=2,4$ projections immediately yield Eq.~\eqref{eq:introfam_body} below.
-\item \textbf{Separated family $(2,2;\ell,\ell+2)$ ($\ell\ge 2$, $y=\ell(\ell+3)$):} Only a single common crossed-axial spin $n=\ell+1$ exists, with effective weight $35/[y(4y-7)]$ and crossings $(3y,-(4y-7))$, canceling one denominator factor in each channel to produce the pure constant numerators $K_2/N_{\ell+2}=210/(4y-7)$ and $K_4/N_{\ell+2}=-70/y$.
-\item \textbf{Other isolated zeros ($22|26$ and $23|34$ $J=1$):} Neither is diagramwise zero: in $22|26$ ($J=4$), the three Toda channels give $(262144,-131072,-131072)/297297=0$ (leaving an integrand orthogonal to $T_6/D$); in $23|34$ ($J=1$), net polar $+2154$ cancels net axial $-2154$ (in units $512/1576575$).
-\item \textbf{Why pure-electric $2233$ misses $J=2$ while mixed $22|33$ restores it:} In the crossed misalignment-square basis $2\sum_n X^{(1)}_{nJ}c_n$ (without dividing by $N_3$), the balanced $22|33$ sector carries nonzero spin-$(2,4)$ weights $(+8/891,-16/4455)$, while the distinct $23|23$ ordering contributes $(-16/891,+944/22275)$. Setting $B=0$ adds two copies of $22|33$ (from $W_2^2\bar W_3^2+\bar W_2^2 W_3^2$) to $23|23$, canceling the spin-2 square identically ($8/891+8/891-16/891=0$) and leaving pure spin-4 ($784/22275$). In the mixed $E_2^2B_3^2$ sector, the two magnetic legs in a single charge pair flip the sign of $22|33$ relative to $23|23$, restoring a nonzero negative $J=2$ misalignment square!
-\end{itemize}
+\section{Universal All-Rank Structural Theorems}\label{sec:theorems}
+The Toda equation~\eqref{eq:toda} and the affine pairing~\eqref{eq:IF} yield three all-rank theorems: monopole and dipole rank orthogonality ($J=0,1$), coaxial electromagnetic vanishing with stretched vanishing, and the absence of fourth-order decaying logarithms.
 
-At $p=3$ ($\cW^3\bW^2$), every term of the auxiliary integrand~\eqref{eq:IF} has radial parity $(-1)^{\sum\ell_i-(p+2)}$ and antipodal parity $(-1)^{\sum\ell_i}$, so for odd $p$ (including $p=3$) the auxiliary pairing vanishes identically; however, once $Z_2$ acquires a lower-order cubic response, boundary Wronskians and lower-order iterations enter and must be audited directly (Section~\ref{sec:quartic}).
+\subsection{Monopole and dipole rank orthogonality (\texorpdfstring{$J=0,1$}{J=0,1})}\label{sec:lowspin}
+Put $D=x^2-1$, $L_j=j(j+1)$, $f_j=P_j'$, and $e_j=Df_j$ ($P_j(1)=1$). All radial integrals in this subsection are over $[-1,1]$. We use $(Df_j)'=L_jP_j$, $(D^2f_j')'=(L_j-2)Df_j$, and $De_j''=L_je_j$, and strip $c_j$ from each external slot until the final step.
 
-\subsection{All-rank low-spin orthogonality, coaxial Ernst vanishing, and stretched rule}\label{sec:rules}
-An exhaustive survey of the Toda kernel across all 210 ordered sectors $(a,b)\in\{22,23,24,33,34,44\}$, $c=\ell\in\{2,\dots,8\}$, $d=\ell+\delta$ ($0\le\delta\le 4$) yields 532 parity-allowed entries with 171 zeros. Beyond Bose exchange symmetry on equal-rank pairs, every additional zero belongs to two universal all-rank structural laws that we now prove in full generality.
+\begin{lemma}[The two angular measures]\label{lem:measures}
+For a pair of ranks $(u,v)$, let $A=L_u$, $C=L_v$, $s=A+C$, $d=C-A$, and set
+\[
+E=\{|u-v|,|u-v|+2,\ldots,u+v\}, \qquad O=\{|u-v|+1,|u-v|+3,\ldots,u+v-1\}.
+\]
+Define $G_j,H_n,\omega_n$ by $P_uP_v=\sum_{j\in E}G_jP_j$, $f_uf_v=\sum_{n\in O}H_nf_n$, and $\omega_n=L_nH_n$. Then
+\begin{equation}\label{eq:FOmega}
+F(z) = \sum_{j\in E}\frac{G_j}{z-L_j} = \frac{\prod_{n\in O}(z-L_n)}{\prod_{j\in E}(z-L_j)}, \qquad \Omega(z) = \sum_{n\in O}\frac{\omega_n}{z-L_n} = \frac{z-s-1/F(z)}{4}.
+\end{equation}
+In particular, $F(L_n)=0$ and $F'(L_n)=-1/(4\omega_n)$ for $n\in O$ (here a prime on a resolvent denotes $\dd/\dd z$).
+\end{lemma}
+\begin{proof}
+In the magnetic chain $|u,m;v,-m\rangle$, the total Casimir has diagonal $s-2m^2$ and off-diagonal links $\sqrt{[A-m(m+1)][C-m(m+1)]}$. Reflection $m\mapsto -m$ splits the chain; a rotation by $\pi$ about the $y$-axis acts as $(-1)^{u+v}$ times reflection on the chain and as $(-1)^j$ on the coupled $|j,0\rangle$ state, so the even and odd blocks have spectra $L_E$ and $L_O$. Deleting the central site of the folded even block produces the odd block, with squared link $2AC$ to the first folded site.
 
-\begin{theorem}[All-Rank Monopole and Dipole Orthogonality]\label{thm:lowspin}
-For all integers $a,c\ge 2$, with $L_j=j(j+1)$ and $N_i=\int_{-1}^1 T_i(x)^2\,dx=\frac{2^{2i+1}(i!)^2(i-2)!(i+2)!}{(2i+1)[(2i)!]^2}$,
-\begin{align}\label{eq:lowspin}
-K_0(aa\mid cc) &= -\frac{L_a(2a+1)}{16}N_a^2\,\delta_{ac}, \nonumber\\
-K_1(a,a+1\mid c,c+1) &= -\frac{a(a+2)(2a+1)(2a+3)}{8(a+1)}N_a N_{a+1}\,\delta_{ac}.
-\end{align}
-These exhaust all Bose-admissible balanced $J=0$ and $J=1$ channels.
+Using harmonics orthonormal in $\dd\Omega/(4\pi)$, the tensor product of evaluation vectors at the north pole lies along $m=0$, with rotated overlap $(2u+1)(2v+1)P_u(t)P_v(t)$ ($t=n\cdot m$). For the axial measure, contract the tensor product of tangential gradients with the oriented area tensor; at the north pole, since $Y_{u,\pm 1}\approx\mp\sqrt{(2u+1)A}(\xi\pm i\eta)/2$ in tangent coordinates, it lies along the unit odd state $(|1,-1\rangle-|-1,1\rangle)/\sqrt{2}$ with squared norm $(2u+1)(2v+1)AC/2$. In parallel tangent frames the mixed derivatives of $P_u(t)$ are diagonal with entries $D_tf_u'+tf_u$ and $f_u$ ($D_t=t^2-1$), so the double area contraction equals $(D_tf_uf_v)'$, whose spin-$n$ coefficient is $\omega_n$. Hence the odd-site spectral measure is $2\omega_n/(AC)$, establishing the supports of both expansions. No eigenvector of either folded Jacobi chain can vanish at its first site. The central-site resolvent yields $F(z)$; its determinant minor gives the product in~\eqref{eq:FOmega}, and its Schur complement gives $1/F=z-s-4\Omega$.
+\end{proof}
+
+\begin{lemma}[Crossed weights]\label{lem:weights}
+The singlet ($J=0$) uses $p=q=\eta=1$ in either crossing. In the dipole ($J=1$) let $r=a+1$, $k=c+1$, $h_0=a+c$, $g_0=c-a$, and $\eta=2rk$. The ordered crossings have
+\[
+\begin{array}{c|cc}
+i\mid k_{\rm pair} & p(z) & q(z) \\ \hline
+(a,c)\mid(a+1,c+1) & L_{h_0+1}-z & L_{h_0+2}-z \\
+(a+1,c)\mid(a,c+1) & z-L_{g_0-1} & z-L_{g_0}
+\end{array}
+\]
+where $L_j=j(j+1)$ also for negative $j$. The polar and axial weights are $p(L_j)G_j/\eta$ and $q(L_j)\omega_j/\eta$ using the left pair's measure, and $pF_i=qF_{k_{\rm pair}}$ in every crossing.
+\end{lemma}
+\begin{proof}
+The singlet contracts the two scalar or two axial overlaps of Lemma~\ref{lem:measures}. For the dipole, the vector addition kernel between ranks $a,a+1$ is $V_a(n,m)=f_{a+1}(t)m-f_a(t)n$ (verified by applying $-\Delta_m(mR)=m(D_tR''+4tR'+2R)-2nR'$ and $-\Delta_m(nS)=n(D_tS')'$ to $(2a+1)mP_a(t)=V_a(n,m)+[f_a(t)n-f_{a-1}(t)m]$). Since $V_a(n,n)=rn$, the three Cartesian coupling tensors have Gram matrix $r\mathbf{1}/3$; the direct dipole invariant is three times their contraction, with squared norm $3rk$, leaving divisor $rk$.
+
+The scalar dot products of vector kernels are $rkP_aP_c-D_tf_af_c$ and $rkP_{a+1}P_c+D_tf_{a+1}f_c$, reduced via $(D_t(P_uP_v)')'=sP_uP_v+2D_tf_uf_v$. For the axial contractions of $Rm+Sn$ and $\widetilde Rm+\widetilde Sn$, let $b=\sqrt{1-t^2}$ and take parallel meridian tangent frames $e_\alpha,E_\alpha$ ($e_1\cdot m=b$, $E_1\cdot n=-b$, $e_2=E_2$); with $L=R'm+S'n$, the mixed derivatives are $(D_t(R''m+S''n)+tL+b(R'E_1-S'e_1),L,bR'e_2,-bS'e_2)$, so the double oriented contraction is $(D_tL\cdot\widetilde L)'$. The braces reduce to $(r+1)(k+1)f_af_c-D_tf_a'f_c'$ and $(r-1)(k+1)f_{a+1}f_c+D_tf_{a+1}'f_c'$, and $\mathcal{B}(f_uf_v)=(s-2)f_uf_v+2D_tf_u'f_v'$ ($\mathcal{B}=D_t\partial_t^2+4t\partial_t+2$, $\mathcal{B}f_n=L_nf_n$) yields the table with factor $1/2$ and divisor $rk$. Comparing upper or lower endpoints in the product~\eqref{eq:FOmega} gives $F_{k_{\rm pair}}/F_i=p/q$ (with $p=q=z$ at $g_0=0$).
+\end{proof}
+
+For a native crossed pair $(u,v)$, set $U=-2Df_u$, $l=-(C-2)Df_v$, $b=-Df_v'$, $t=-2f_v+2xb$, $B=Ub$, $w=W(U,l)$, and $W(y,z)=yz'-y'z$ (radial primes denote $\dd/\dd x$). The stripped lapse and shift currents in the crossed Toda Hessian are
+\begin{equation}\label{eq:radialcurrents}
+v(z)=2C(C-2)D\sum_{n\in O}\frac{H_nf_n}{z-L_n}, \quad J_A=w-(z+d-2)B, \quad 2J_P=(z-s)J_A+2CJ_A(0)+2zW(D,v),
+\end{equation}
+with crossed integrands $E_A=J_{A,i}J_{A,k_{\rm pair}}/[Dz(z-2)]$ and $E_P=J_{P,i}J_{P,k_{\rm pair}}/[Dz(z-2)]+M_i(v_{k_{\rm pair}})+M_{k_{\rm pair}}(v_i)+4v_iv_{k_{\rm pair}}-Dv_i'v_{k_{\rm pair}}'$, where $M_i(y)=2U_i''l_iy-U_il_i'y'+\frac{1}{2}(z+d_i)b_iW(U_i,y)-t_iU_iy''$ (with the shift term set to zero at physical $j=0,1$). The direct monopole vanishes identically because its quadratic Toda area source is zero.
+
+\begin{lemma}[Radial residues]\label{lem:residues}
+Let $R$ denote the local part of a crossing after subtracting its fixed residues at $z=0,2$, before division by $\eta$. Then
+\begin{equation}\label{eq:Rcompact}
+R = [z^{-1}]_\infty\!\left(pF_i E_P - \frac{q}{4F_i}E_A\right).
+\end{equation}
+The sole additional contribution to the integrated angular sum is the negative of the $n=1$ double-pole residue when both lapse profiles carry a rank-one pole.
+\end{lemma}
+\begin{proof}
+The angular sum times $\eta$ equals the sum of angular residues of $pF_i\int E_P+q\Omega_i\int E_A$, which is its $[z^{-1}]_\infty$ coefficient minus all non-angular finite residues. Since $pF_i=qF_{k_{\rm pair}}$ vanishes at every odd node of either profile, all simple lapse poles away from $z=0,2$ cancel. At a shared odd node $z=L_n>2$, the double-pole coefficient after removing the two lapse residues is
+\[
+B_n = \int_{-1}^1\left(4e_n^2 - D(e_n')^2 + \frac{z}{z-2}\frac{W(D,e_n)^2}{D}\right)\dd x.
+\]
+Using $De_n''=ze_n$, multiplying by $z-2$ and subtracting $(2De_ne_n'-2(z+1)xe_n^2)'$ (whose integral vanishes) leaves $(8z-6+4z/D)e_n^2$. Since $e_n=z(P_{n+1}-P_{n-1})/(2n+1)$, we have $\int e_n^2=4z^2/[(2n+1)(4z-3)]$ and $\int e_n^2/D=-2z/(2n+1)$, proving $B_n=0$ for all $n\ge 2$. At $n=1$, however, $e_1=D$ gives $W(D,D)=0$ (no compensating shear), leaving the unique anomaly $B_1=\int(4D^2-DD'^2)=16/3$.
+
+At the fixed nodes, $J_P(0)=dJ_A(0)/2$; at $z=2$ with $d\neq 0$, the Legendre Green identity $(D^2W(f_u,f_v))'=dDf_uf_v$ gives $W(D,v(2))=-Cw/d$, hence $J_P(2)=\rho J_A(2)/(2d)$ where $\rho=d^2-2s=(m^2-1)((u+v+1)^2-1)$ ($m=|u-v|$). For $d=0$, $J_A(2)=0$ and the $n=1$ pole of $v$ drops out of $W(D,v)$. By telescoping the product~\eqref{eq:FOmega}, $F(0)=-1/|d|$ ($m>0$) and $F(2)=-|d|/\rho$ ($m>1$), so $J_P=-\sgn(d)J_A/(2F)$ at every regular fixed node; whenever the signs of $d$ match, the fixed residues of $pF_i E_P$ and $-qE_A/(4F_i)$ cancel. For exceptional gaps: at $z=0$ a gap-zero pair has $J_P(0)=0$; at $z=2$ a gap-one pair has $J_P(2)=0$ (making the polar shift regular and $q/F_i=p/F_{k_{\rm pair}}=0$), while a gap-zero pair has $J_A(2)=0$, $pF_i(2)=0$, and $W(D,v)$ regular (leaving only the $B_1$ lapse--lapse double pole when both pairs have gap zero). Gap zero never meets gap one: the gaps are equal in the first crossing and $(|g_0-1|,|g_0+1|)$ in the second (namely $(1,1)$ at $g_0=0$, $(0,2)$/$(2,0)$ at $|g_0|=1$, $(1,3)$/$(3,1)$ at $|g_0|=2$). Opposite nonzero signs of $d$ occur only at $g_0=0$, where $p=q=z$ cancels the $z=0$ pole and the gap-one argument applies at $z=2$. Thus the remaining fixed residues are precisely those of $q(z)(z-s_i)E_A/4$; subtracting its $[z^{-1}]_\infty$ coefficient and applying~\eqref{eq:FOmega} yields~\eqref{eq:Rcompact}.
+\end{proof}
+
+\begin{lemma}[Local crossed and direct cancellation]\label{lem:localcancel}
+For the singlet, $R=0$ pointwise in each crossing. For the dipole, put $G=k^2-1$, $f=f_a$, $h=f_{a+1}$, $g=f_c$, $j=f_{c+1}$, and define the bilinears $X=gj$, $Y=(k+1)g^2+(k-1)j^2$, $T=(k+1)g^2-(k-1)j^2$, together with
+\begin{equation}\label{eq:BVZ}
+B_r=-DW(f,h), \quad V=-3xT+[2-(k^2+5)D]X, \quad Z=G\big\{x(kY+T)+[(k^2-7)D-2(k^2+1)]X\big\}.
+\end{equation}
+Then the integrated stripped direct dipole equals $\int I_D$ with $I_D=-8DfhZ$, the two crossed local terms satisfy $R_1+R_2=-8k(DB_r)'Z-8kG(DB_rV)'$, and therefore
+\begin{equation}\label{eq:dipprim}
+2rk I_D + R_1 + R_2 = -8kG\,(D B_r V)'.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\mathscr{M}=2\Omega J_A+CJ_A(0)+zW(D,v)$. Equations~\eqref{eq:FOmega} and~\eqref{eq:radialcurrents} give $J_P=J_A/(2F)+\mathscr{M}$, factoring the vector numerator of~\eqref{eq:Rcompact} into $\frac{1}{2}(pJ_{A,i}\mathscr{M}_{k_{\rm pair}}+qJ_{A,k_{\rm pair}}\mathscr{M}_i)+pF_i\mathscr{M}_i\mathscr{M}_{k_{\rm pair}}$, where the last term is too small at infinity to contribute. Expanding $v=v_1/z+v_2/z^2+\cdots$ and $\mathscr{M}=\mathscr{M}_0+\mathscr{M}_1/z+\cdots$ using the first two odd moments $AC/2$ and $AC(s-2)/2$ gives (with $X_C=C(C-2)$)
+\begin{align*}
+v_1 &= 2X_CDfg, & v_2 &= (A+C-2)v_1+4X_CD^2f'g', \\
+\mathscr{M}_0 &= X_CB, & \mathscr{M}_1 &= ACw-2AX_CB+W(D,v_2),
+\end{align*}
+since $Cw-X_CB+W(D,v_1)=X_CB$. Writing $pF_i=qF_{k_{\rm pair}}=\sigma+\eta_0/z+\cdots$ ($\sigma=0,\eta_0=1$ for the singlet; $\sigma=\mp 1,\eta_0=2rk$ for the dipole), orienting $(f,g)\to(h,j)$ with Casimirs $(A,C),(B_*,E_*)$, $\alpha=C-2$, $\beta=E_*-2$, $X_*=E_*\beta$, and labeling left/right pairs by $i,l$, extracting $[z^{-1}]_\infty$ in~\eqref{eq:Rcompact} yields $-\frac{1}{2}\eta_0 X_* b_i W(U_i,U_l)j+\sigma\Phi(f,h;g,j)$, where
+\[
+\Phi = \frac{X_*(w_i+2AB_i)B_l-B_i\mathscr{M}_{1,l}}{2D} + \tfrac{1}{2}b_iW(U_i,v_{2,l}+d_iv_{1,l}) + 2U_i''l_iv_{1,l} - U_il_i'v_{1,l}' - t_iU_iv_{1,l}''.
+\]
+For the singlet, the two pairs coincide, so $W(U_i,U_i)=0$ and $R=0$ pointwise.
+
+For the dipole, orient both crossings with $f$ on the left. Exchanging $g\leftrightarrow j$ negates the sum of the two $\eta_0$ terms, leaving $R_1+R_2=\Phi^-(f,h;j,g)-\Phi^-(f,h;g,j)$, where $\Phi^-$ antisymmetrizes in $(f,h)$ alone. With $Q=fh$, $W=W(f,h)$, and $\Delta=A-B_*$, dividing the five terms of $\Phi^-$ by $2X_*D^2$ gives the two-column decomposition multiplying $(\Delta Q, W)$:
+\[
+\begin{array}{c|ll}
+\text{Term} & \Delta Q & W \\ \hline
+1 & 4Dg'j' & D(\alpha gj'-3\beta g'j+12xg'j') \\
+2 & -4Dg'j' & 2Dg'[(C+2E_*-4)j-6xj'] \\
+3 & 4\alpha gj & 0 \\
+4 & 0 & -2\alpha(2xg+Dg')j \\
+5 & -2t_ij/D & 4t_ij'
+\end{array}
+\]
+(using $\mathscr{M}_{1,l}=2X_*D^2[(E_*+2B_*-6)hj'+3\beta h'j-12xh'j']$, the self-swap identity $\Delta_{f,h}W(Df,D^2h'j')=D^2[(B_*-A)Qj'+(Dj''-2xj')W]$, $(Df)''=Af$, and $f(Dh)'-h(Df)'=DW$). Summing the columns with $t_i=-2g-2xDg'$ yields
+\[
+\Phi^- = 8X_*D\Delta Q[(1+\alpha D)gj+xDg'j] + 2X_*D^2W[-4x\alpha gj+(D\alpha-8)gj'+D(\beta+4)g'j-8xDg'j'].
+\]
+Subtracting the opposite ordering gives $R_1+R_2=8D\Delta Q\,\mathcal{J}+2D^2W\,\mathcal{K}$ with $\mathcal{J}=(C-E_*)(\alpha\beta D+C+E_*-2)gj+Dx(X_Cgj'-X_*g'j)$ and $\mathcal{K}=-4x(\beta X_C-\alpha X_*)gj+D(X_C-X_*)(\alpha gj'+\beta g'j-8xg'j')+(8-4D)(X_*gj'-X_Cg'j)$. For adjacent ranks, $C=k(k-1)$, $E_*=k(k+1)$, and $\delta g=(k-1)j-(k+1)xg$, $\delta j=(k-1)xj-(k+1)g$ ($\delta=D\partial_x$), whence $\mathcal{J}=-k(Z+GV)$ and $D\mathcal{K}=4kG\delta V$, i.e., $\mathcal{K}=4kGV'$. Because $\Delta=-2r$ and the Legendre Green identity gives $(DB_r)'=-2rDfh$ (while $D^2W=-DB_r$), we obtain $R_1+R_2=-8k(DB_r)'Z-8kG(DB_rV)'$.
+
+Finally, writing the direct dipole area as $DH$, its Toda equation is $\mathscr{L}H=-8fh$ ($\mathscr{L}=D\partial_x^2+4x\partial_x$, $(D^2H')'=-8Dfh$, integrating directly to $H'=4B_r/(rD)$). Integrating derivatives off $DH$ in the direct bracket gives $\int DHS_0$, where $S_0=2(l_gl_j)''-l_g'l_j'-\alpha\beta b_gb_j+G[b_gl_j'+b_jl_g'+(b_gl_j+b_jl_g)']-t_gl_j''-t_jl_g''$. Substituting the adjacent-rank rules yields $S_0/G=6x[k(k^2-3)Y+2T]-4(k^2-3)(3k^2-2)X$. Meanwhile, the three bilinears close under $\delta=D\partial_x$ as $\delta X=-T-2xX$, $\delta Y=-2xY-2kxT$, $\delta T=4GX-2xT-2kxY$, which gives $\delta Z/G=8k^2xX-k(3D+4)Y-3(k^2-2)DT$ and $(\delta+2x)(\delta Z)/(DG)=S_0/G$, proving $S_0=\mathscr{L}Z$. Since $D\mathscr{L}=(D^2\partial_x)'$, Green's identity transfers $\mathscr{L}$ onto $H$ with zero boundary terms, giving $I_D=-8DfhZ$. Adding $2rkI_D=8k(DB_r)'Z$ cancels $Z$ identically and proves~\eqref{eq:dipprim}.
+\end{proof}
+
+\begin{theorem}[All-rank monopole and dipole orthogonality]\label{thm:lowspin}
+For all integers $a,c\ge 2$, in the mass-stripped angular-average convention,
+\begin{equation}\label{eq:lowspin}
+K_0(aa|cc) = -\frac{L_a(2a+1)}{16}\,N_a^2\,\delta_{ac}, \qquad K_1(a,a+1|c,c+1) = -\frac{a(a+2)(2a+1)(2a+3)}{8(a+1)}\,N_a N_{a+1}\,\delta_{ac}.
+\end{equation}
+These exhaust all independent Bose-admissible balanced couplings of spins $J=0$ and $J=1$.
 \end{theorem}
 \begin{proof}
-By the triangle bound and Bose exchange symmetry on equal same-charge slots, $aa|cc$ ($J=0$) and $a,a+1|c,c+1$ ($J=1$) are the sole admissible low-spin families. Strip $c_i=2^i i!(i-2)!/(2i)!$ from $T_i=c_i D P_i''$ ($f_i=P_i'$, $e_i=Df_i$, $N_i=2c_i^2 L_i(L_i-2)/(2i+1)$). For a crossed pair $(u,v)$ ($A=L_u$, $C=L_v$, $s=A+C$, $d=C-A$), expand $P_uP_v=\sum_{j\in E}G_jP_j$ and $f_uf_v=\sum_{n\in O}H_nf_n$ ($\omega_n=L_nH_n$) over the alternating even/odd parity sets $E,O$ of $u+v+j$. Acting with the total angular Casimir $J^2$ on the magnetic $M=0$ basis $|u,m;v,-m\rangle$ yields a tridiagonal Jacobi chain whose $m\leftrightarrow -m$ reflection-even block (containing $m=0$) has spectrum $\{L_j\}_{j\in E}$ with $m=0$ weights $G_j$, while deleting $m=0$ leaves precisely the reflection-odd block with spectrum $\{L_n\}_{n\in O}$ and $m=1$ weights $2\omega_n/(AC)$. Its diagonal resolvent and Schur complement give the exact rational identities
-\begin{equation}\label{eq:stieltjes}
-F(z) := \sum_{j\in E}\frac{G_j}{z-L_j} = \frac{\prod_{n\in O}(z-L_n)}{\prod_{j\in E}(z-L_j)}, \qquad \Omega(z) := \sum_{n\in O}\frac{\omega_n}{z-L_n} = \frac{z-s-1/F(z)}{4},
-\end{equation}
-so $F(L_n)=0$ and $F'(L_n)=-1/(4\omega_n)$ at every odd radial eigenvalue $L_n$. Because the direct $J=0,1$ contractions involve only scalar and vector addition kernels ($V_a(n,m)=P_{a+1}'(t)m-P_a'(t)n$), the crossed recoupling weights are constant ($p=q=\eta=1$ at $J=0$) or affine in $z$ ($\eta=2(a+1)(c+1)$, $(p,q)=(L_{a+c+1}-z,L_{a+c+2}-z)$ for $(a,c)|(a+1,c+1)$ and $(z-L_{c-a-1},z-L_{c-a})$ for $(a+1,c)|(a,c+1)$ at $J=1$), satisfying $pF_i=qF_k$ across every crossing. Writing the crossed polar/axial integrands as rational functions $E_P(z),E_A(z)$ with polar lapse $v(z)=2C(C-2)D\sum_{n\in O}H_nf_n/(z-L_n)$, the desired angular sum equals the residue sum of $(pF_i)\int E_P+(q\Omega_i)\int E_A$ over angular nodes, i.e., $[z^{-1}]_\infty$ minus all non-angular residues (divided by $\eta$):
-\begin{enumerate}
-\item \emph{Cancellation of simple radial poles and $n\ge 2$ double poles:} Since $pF_i=qF_k$ vanishes at every odd radial node $L_n$ of either pair, all simple radial poles drop out. At any shared double pole $L_n$, the free lapse plus compensating free shear has coefficient $B_n=\int_{-1}^1[4e_n^2-D(e_n')^2+\frac{L_n}{L_n-2}\frac{W(D,e_n)^2}{D}]\,dx=0$ identically for all $n\ge 2$ (subtracting $\partial_x[2De_ne_n'-2(L_n+1)xe_n^2]$ leaves $(8L_n-6+4L_n/D)e_n^2$, whose integral vanishes by $\int e_n^2/D=-2L_n/(2n+1)$ and $\int e_n^2=4L_n^2/[(2n+1)(4L_n-3)]$).
-\item \emph{Fixed angular poles and exact local regular-part vanishing:} At $z=0,2$, current identities $J_P(0)=\frac{d}{2}J_A(0)$ and $J_P(2)=\frac{d^2-2s}{2d}J_A(2)$ cancel the singular $1/F_i$ terms between $pF_iE_P$ and $q\Omega_iE_A$, leaving a purely local fixed-pole subtraction $R_{ik}=[z^{-1}]_\infty\{pF_iE_P+q\Omega_iE_A\}-\sum_{t=0,2}\frac{q(t)(t-s_i)}{4}\frac{J_{A,i}(t)J_{A,k}(t)}{D(2t-2)}$. For the monopole ($J=0$, zero direct diagram), $R_{ii}\equiv 0$ \emph{pointwise} before radial integration. For the dipole ($J=1$), integrating the self-adjoint direct operator $D(D\partial_x^2+4x\partial_x)y=(D^2y')'$ off the direct area $DH$ converts the direct bracket to a local integrand $I_D=-8Df_af_{a+1}Z$, and the full smooth bulk collapses identically over $\mathbb{Q}[r,k,x,p,q,u,v]$ ($r=a+1,k=c+1$) to the exact endpoint-vanishing total derivative
-\begin{equation}\label{eq:dipprim}
-2rk\,I_D + R_{(a,c),(a+1,c+1)} + R_{(a+1,c),(a,c+1)} = \partial_x\big[-8k(k-1)(k+1)\,D\,B_r\,V_k\big],
-\end{equation}
-whose integral over $[-1,1]$ vanishes by the explicit factor $D=x^2-1$ (here $B_r=r^2(r-1)P_a^2-2rxP_af_a-(r+1)Df_a^2$ and $V_k=3k^2(k-1)xP_c^2+k[k^2+7-(k^2-6k+11)x^2]P_cf_c+x[k^2-3k+4-(k^2-3k+8)x^2]f_c^2$).
-\item \emph{Unique surviving $n=1$ shearless radial dipole anomaly:} Only $n=1$ ($e_1=D$, $W(D,D)=0$) lacks a compensating shear, leaving $B_1=\int_{-1}^1(4D^2-DD'^2)\,dx=16/3\neq 0$. Its projection in $f_uf_v$ is $H_{uv,1}=\frac{3}{4}\int_{-1}^1(-D)f_uf_v\,dx=\frac{3L_u}{2(2u+1)}\delta_{uv}$---equivalently $\int_{-1}^1 T_uT_v\,dx/[c_uc_v(L_v-2)]$---which survives iff both crossed pairs have equal ranks ($a=c$, contributing in both crossings at $J=0$ and only in $(a,a)|(a+1,a+1)$ at $J=1$). Evaluating $-\frac{p(2)F_i'(2)}{\eta}\frac{16}{3}(2X_AH_a)(2X_BH_b)$ ($X_L=L(L-2)$), restoring $c_i$ factors, and dividing by $-8\prod m_\ell!$ ($-32$ for $J=0$, $-8$ for $J=1$) reproduces Eq.~\eqref{eq:lowspin} identically.
-\end{enumerate}
+Triangle bounds require equal ranks within each pair at $J=0$ and equal or adjacent ranks at $J=1$; the equal-rank spin-one invariant is antisymmetric on identical slots and vanishes, leaving only adjacent pairs. Lemmas~\ref{lem:residues} and~\ref{lem:localcancel} eliminate every local integral (the explicit factor $D$ in~\eqref{eq:dipprim} makes its integral over $[-1,1]$ vanish), leaving only the $n=1$ double-pole residue. Its projection in $f_uf_v$ is $H_{uv,1}=\frac{3}{4}\int_{-1}^1(-D)f_uf_v\,\dd x=\frac{3L_u}{2(2u+1)}\delta_{uv}$, which survives if and only if both crossed pairs have equal ranks---occurring in both singlet crossings when $a=c$, and solely in the first dipole crossing when $a=c$. With $A=L_a$, $B=L_b$ ($b=a$ for $J=0$, $b=a+1$ for $J=1$), $X_L=L(L-2)$, $H_a=3A/[2(2a+1)]$, and $F_i'(2)=-1/(8H_a)$, the subtracted residue is $-[p(2)F_i'(2)/\eta]\frac{16}{3}(2X_AH_a)(2X_BH_b)=\frac{8p(2)}{3\eta}X_AX_BH_b$, giving $4AX_A^2/(2a+1)$ per crossing for $J=0$ and $4a(a+2)X_AX_B/(a+1)$ for $J=1$ ($p(2)=2a(2a+3)$, $\eta=2(a+1)^2$). Restoring the four factors $c_j$, multiplying by the matching factor $-1/(8\prod m_\ell!)$ ($-1/32$ for $J=0$, $-1/8$ for $J=1$, counting repeated ranks only within the same chirality), and expressing in terms of $N_a,N_b$ yields~\eqref{eq:lowspin}.
 \end{proof}
-Geometrically, rank diagonality stops at $J=1$ because $D_{\langle A}D_{B\rangle}$ annihilates scalar ($J=0$) and vector ($J=1$) sphere harmonics, whereas $J\ge 2$ carries a tracefree tensor component whose recoupling insertion is no longer constant or affine (e.g., $K_2(24|35)=1024/135135\neq 0$). For the adjacent quadrupole--octupole family $(2,3|\ell,\ell+1)$ ($\ell\ge 3$, $s=\ell+1$, $U=(4s^2-25)(4s^2-9)$), finite-band reduction of Eqs.~\eqref{eq:todavertices}--\eqref{eq:KJfromToda} gives the complete closed-form row
+
+For the quadrupolar running example ($a=c=2$, where $L_2=6$, $c_2=1/3$, and $N_2=16/15$), Theorem~\ref{thm:lowspin} gives $K_0(22|22)=-\frac{6\cdot 5}{16}(16/15)^2=-\frac{32}{15}$ directly from the $n=1$ shearless dipole mode, even though pure $E_2^4$ and $B_2^4$ vanish identically; this singlet coupling enters the 12PN binary interaction of Section~\ref{sec:binary}. Geometrically, rank diagonality terminates strictly at $J=1$ because the tracefree spherical Hessian $D_{\langle A}D_{B\rangle}$ annihilates scalar ($J=0$) and vector ($J=1$) sphere harmonics, whereas $J\ge 2$ carries a tracefree tensor component whose recoupling insertion is no longer constant or affine (for instance, $K_2(24|35)=1024/135135\neq 0$).
+
+\subsection{Coaxial vacuum Ernst polynomiality, Toda vanishing, and stretched vanishing}\label{sec:coaxial}
+We next generalize pure-electric axisymmetric vanishing~\cite{Combaluzier-Szteinsznaider:2024sgb} to full stationary electromagnetic vacuum gravity and connect it directly to the matched Toda pairing.
+
+\begin{theorem}[Coaxial vacuum Ernst polynomiality and Toda vanishing]\label{thm:coaxial}
+Let the stationary vacuum tidal data be finite sums of coaxial gravitoelectric and gravitomagnetic multipoles of ranks at least two.
+\begin{enumerate}
+\item[(a)] In prolate spheroidal coordinates $(x,u)$ ($D=x^2-1$, $S=1-u^2$, $f_0=(x-1)/(x+1)$), there exists a formal solution $\mathcal{E}=f_0(H+iDR)$ of the exact axisymmetric vacuum Ernst equation with $H-1$ and $R$ polynomial in $(x,u)$ at every amplitude order, and every polynomial resonance is unobstructed. On the real slice, this branch has zero NUT flux and zero axial Komar angular momentum. With north-axis normalization, both exterior axes are free of conical singularities if and only if the rod force-balance condition $H(1,1)=H(1,-1)$ holds.
+\item[(b)] In the canonical auxiliary Toda pairing~\eqref{eq:IF}, four independently polarized coaxial legs have identically zero balanced cubic coupling: $\cL_{2,2}(\cW(\theta),\bW(\theta))\equiv 0$, i.e., $\sum_J K_J(ab|cd)\,Q_J(P_aP_b|P_cP_d)=0$ for every ordered quadruple $(a,b|c,d)$ with $a,b,c,d\ge 2$.
+\end{enumerate}
+\end{theorem}
+Parts~(a) and~(b) are complementary: part~(a) yields an all-orders coaxial Ernst geometry whose conical regularity is governed by the rod balance $H(1,1)=H(1,-1)$, whereas part~(b) operates directly on the auxiliary Toda pairing independently of rod balance or Weyl surface terms.
+\begin{proof}
+\emph{Proof of (a).} Put $z=xu$, $\rho^2=DS$, $w=z+\rho(t^{-1}-t)/2$, and $A^\#(t)=A(-1/t)^T$. For $d_\pm=1-\rho t/[(x\mp 1)(1+u)]$, the identity $w\mp 1=(x\mp 1)(1+u)d_\pm(t)d_\pm(-1/t)/2$ gives $V^\#V=\operatorname{diag}((w-1)/(w+1),(w+1)/(w-1))$ for $V=\operatorname{diag}(v,v^{-1})$, $v=\sqrt{f_0}\,d_+/d_-$. Dress this monodromy by $G=\bigl(\begin{smallmatrix}g&(w+1)^2a\\0&g^{-1}\end{smallmatrix}\bigr)$, where $g=1+O(\varepsilon)$ and $a=O(\varepsilon)$ have polynomial coefficients in $w$. The conjugate $C=VGV^{-1}$ has diagonal entries $g,g^{-1}$ and upper-right entry $A^2a$ with $A=v(w+1)=u\sqrt{D}+\frac{1}{2}\sqrt{S}[(x-1)t^{-1}-(x+1)t]$, so $C$ lies in the Laurent ring with even coefficients in $\mathbb{C}[x,u]$ and odd coefficients in $\rho\mathbb{C}[x,u]$. Formal Birkhoff splitting $C^\#C=L_-R_+$ ($L_-(\infty)=I$) by separating negative and nonnegative $t$-modes at each order obeys uniqueness and $\#$-symmetry, yielding $C^\#C=B^\#H_*B$ with $B(0)=I$, $H_*=H_*^T=R_+(0)$, and $\det H_*=1$. At $x=1$ the diagonal of $C$ is constant in $t$ while the off-diagonal entries lie in $t^2\mathbb{C}[u]$ and $t^{-2}\mathbb{C}[u]$ (reversed at $x=-1$); each subalgebra is closed under formal splitting, forcing $D\mid H_{*12}$.
+
+Set $V_b=V(0)$, $M=V_b^TH_*V_b$, and $Y=V_b^{-1}BV$, so $Y^\#MY$ is the dressed monodromy. Denote differentiation at fixed $w$ by $D_z=\partial_z+\frac{2t^2}{\rho(1+t^2)}\partial_t$, $D_\rho=\partial_\rho+\frac{t(1-t^2)}{\rho(1+t^2)}\partial_t$, and put $J_i=(D_iY)Y^{-1}$, $K_i=M^{-1}\partial_i M$. At fixed $w$, the zeros of $d_\pm$ produce no logarithmic-derivative poles (they belong to separate factors of the constant $w\mp 1$), and all formal corrections of $B,B^{-1}$ are polynomial in $t$; hence the only finite poles of $J_i$ are simple poles at $t=\pm i$ obeying $J_\rho=-tJ_z$. Combined with $J_i(0)=0$ and $J_i(\infty)=-K_i$ (from differentiating $Y^\#MY$), this forces $J_z=(tK_\rho-t^2K_z)/(1+t^2)$ and $J_\rho=(-tK_z-t^2K_\rho)/(1+t^2)$. The $t^1$ coefficient of $D_zJ_\rho-D_\rho J_z-[J_z,J_\rho]=0$ is the Ernst equation $\partial_zK_z+\rho^{-1}\partial_\rho(\rho K_\rho)=0$ for $M=\bigl(\begin{smallmatrix}f+\Omega^2/f&\Omega/f\\\Omega/f&1/f\end{smallmatrix}\bigr)$, with $f=f_0/H_{*22}$ and $\Omega/f_0=H_{*12}/H_{*22}$. On the north axis $u=1$, $H_1(x,1)=2g_1(x)$ and $R_1(x,1)=a_1(x)$; because the linear operators are diagonal on $P_k(x)P_j(u)$ and $P_k''(x)P_j(u)$ with eigenvalue $L_k-L_j$, axis traces parameterize their kernels, allowing arbitrary incoming data with all higher kernel modes set to zero.
+
+In the Weyl--Papapetrou metric $-f(\dd t-\omega\dd\varphi)^2+f^{-1}[e^{2\gamma}(\dd\rho^2+\dd z^2)+\rho^2\dd\varphi^2]$, the twist quadratures $\omega_u=D\Omega_x/f^2=(x+1)^3[2R+(x-1)R_x]/H^2$ and $\omega_x=-S(x+1)^2R_u/H^2$ are closed by the imaginary Ernst equation. Integrating $\omega_x$ from $x=-1$ with zero constant gives $\omega\in(x+1)^3S\,\mathbb{C}[x,u][[\varepsilon]]$, so both axes have zero shift and the densitized twist flux $\int_{-1}^1(D\Omega_x/f^2)\,\dd u=0$ vanishes on every section (note that the densitized quantity $D\Omega_x/f^2$, not bare $\Omega_x/f^2$, is polynomial through $x=1$). The axial Komar integrand $(2x-2Df_x/f)\omega-D\omega_x-f^2\omega^2\omega_x/S$ is polynomial and vanishes at $x=-1$; since its angular integral is radially constant on the vacuum exterior (with zero axis-cap term), the Komar angular momentum is identically zero. Finally, for $C_g=\gamma-\frac{1}{2}\log[D/(x^2-u^2)]$ and $A_0=\log H$, writing $T_{ij}=(f_if_j+\Omega_i\Omega_j)/f^2$, the wave-map equation along the characteristics $u=\pm x$ (where $S=-D$) implies $\nabla_{\partial_x\pm\partial_u}[D(\partial_x\mp\partial_u)(f,\Omega)]=0$, so its target squared norm remains at its seed value $4$ (evaluated as $x\to 1$). Both Weyl quadrature numerators for $\gamma_x,\gamma_u$ therefore agree with the seed on $u=\pm x$, making $C_g$ polynomial. Since $C_{g,x}=0$ on $u=\pm 1$ and $C_{g,u}=A_{0,u}$ on the rod $x=1$, normalizing the north axis to period $2\pi$ gives south-axis circumference-to-radius ratio $2\pi\exp[-C_g(1,-1)]$ with $C_g(1,-1)=A_0(1,-1)-A_0(1,1)$, establishing necessity and sufficiency of $H(1,1)=H(1,-1)$.
+
+\emph{Proof of (b).} Construct the coaxial self-dual Toda background in Weyl coordinates $(\rho,z)$ from a harmonic polynomial $B(\rho^2,z)$ and stream $A_\rho=\rho B_z$, $A_z=-\rho B_\rho$ via $X=\xi+A$, $h=\operatorname{artanh}\eta+B$, $y=\tanh h$, and $F=\rho^2/(1-y^2)$ (with seed prolate coordinates $\xi,\eta$, $D_0=\xi^2-1$, $S_0=1-\eta^2$). Eliminating the algebraic Ernst conjugate yields the local Weyl density $-\rho(\Delta_3U)^2/(2|\nabla U|^2)$ for $U=-1/w_{\rm disk}$. Replacing $\Delta_3$ by $\mathsf{L}=\partial_\rho^2-\rho^{-1}\partial_\rho+\partial_z^2$ changes the density locally by a total divergence, and $\mathsf{L}X=0$, $\mathsf{L}^*(\rho f)=\rho\Delta_5 f$ reduces the linearized opposite-chirality perturbation $U=X+\delta V$ to
+\begin{equation}\label{eq:weylV}
+\mathsf{L}V = |\nabla X|^2 f_*, \qquad \Delta_5 f_* = (\partial_\rho^2+3\rho^{-1}\partial_\rho+\partial_z^2)f_* = 0, \qquad f_*(0,z) = P_c(z).
+\end{equation}
+The unique polynomial harmonic lift $f_*\in\mathbb{C}[\rho^2,z]$ admits polynomial right inverses for $V$ through $O(B^2)$: (i) at $O(B^0)$, $f_*=P_c(\xi)P_c(\eta)-T(\xi)T(\eta)/[L_c(L_c-2)]$ ($T(v)=(v^2-1)P_c''(v)$) is $\Delta_5$-harmonic and yields $V_0=D_0^2P_c''(\xi)P_c(\eta)/[L_c(L_c-2)]$; (ii) at $O(B^1)$, for incoming rank $a$, $A$ has separate parity $(-1)^a$ in $(\xi,\eta)$ while $f_*$ has $(-1)^c$, so the source $2D_0A_\xi f_*$ has opposite $(\xi,\eta)$ parities and is divisible by $D_0S_0$, inverting cleanly in the basis $D_0P_i'(\xi)S_0P_j'(\eta)$ (eigenvalue $L_i-L_j\neq 0$); (iii) at $O(B^2)$, $|\nabla A|^2f_*\in\rho^2\mathbb{C}[\rho^2,z]$ inverts via $V_2=\rho^2v$ and $\mathsf{L}(\rho^2v)=\rho^2\Delta_5v$ by descending induction in $\rho^2$-degree. In Weyl gauge $e^{2k}(\dd\rho^2+\dd z^2)+\rho^2\dd\varphi^2$, the metric variation $s_*=\delta k-\delta\log|\nabla U|$ satisfies $\dd s_*=-f_*\dd X-\frac{\rho}{2}[(X_\rho f_{*,\rho}-X_zf_{*,z})\dd\rho+(X_\rho f_{*,z}+X_zf_{*,\rho})\dd z]$, which is closed by $\mathsf{L}X=0$ and $\Delta_5f_*=0$. Its polynomial primitive is constant on each wall $X=\pm 1$, and the difference of those constants is $-\int_{-1}^1P_c(z)\,\dd z=0$; fixing the common constant to zero makes $s_*$ divisible by $D_X=X^2-1$.
+
+Restoring conformal-sphere gauge via $X'=X+\delta V$, $h'=h+\delta H_c$ ($H_{c,h}=s_*+V_X$) yields $s_{*,X}=-P_c(\pm X)$ and $V_{XX}=P_c(\pm X)$ on either axis, with $s_*=V_X=0$ at rod corners, so $H_{c,y}=(s_*+V_X)/(1-y^2)$ is polynomial. The lapse is $\lambda=s_*$ (divisible by $D_X$), the shift $b^h=-H_{c,X}-V_y/F$ is smooth (as $D_X\mid V$), and the area variation $Z=-VF_X-H_c[(1-y^2)F_y-2yF]$ is divisible by $D_X$. For any second opposite-chirality lapse $\beta$ constructed identically, every term in the endpoint brackets of~\eqref{eq:IF} vanishes at $X=\pm 1$ because $Z,F,\beta\in(D_X)$ and all derivatives and shifts are smooth. Finally, under radial and angular reflections, $F_2$ at $B_aB_b$ has equal separate parities $(-1)^{a+b}$ and $\lambda_1$ at $B_af_c$ has equal separate parities $(-1)^{a+c}$, whereas nonconstant homogeneous modes $D_XP_j'(X)P_j(y)$ have opposite parities; endpoints fix affine means, CKV shifts are shear-free, and any homogeneous shift of $\lambda_2$ pairs to zero with the free lapse by~\eqref{eq:IF} at $F=D_X$. Hence the canonical pairing vanishes identically at every ordered quadruple $(a,b|c,d)$.
+\end{proof}
+
+\begin{corollary}[Universal stretched vanishing in stationary vacuum]\label{thm:stretched}
+For arbitrary integers $a,b,c\ge 2$ and $d=a+b+c$, the only admissible direct channel is polar $J=a+b=d-c$, and every individually labeled balanced chiral coupling $K_{a+b}(ab|cd)$ as well as every real electric, magnetic, and mixed cubic Love coupling vanishes identically. (For $d>a+b+c$, no rotational invariant exists.)
+\end{corollary}
+\begin{proof}
+Triangle bounds give $d-c\le J\le a+b$, leaving a unique polar rotational invariant $Q_{a+b}(ab|cd)$ at equality (and none for $d>a+b+c$). Its coaxial matrix element is strictly nonzero because $[P_{a+b}](P_aP_b)>0$ and $\langle P_{a+b}P_c,P_d\rangle>0$ by positive leading Legendre coefficients. Pure-electric axisymmetric vanishing~\cite{Combaluzier-Szteinsznaider:2024sgb} sets $\cW=\bW$ and constrains only one sum over chiral placements; Theorem~\ref{thm:coaxial}(b) varies $\cW(\theta)$ and $\bW(\theta)$ independently, forcing $K_{a+b}(ab|cd)=0$ for each labeled placement separately and hence for every real electric, magnetic, and mixed component.
+\end{proof}
+
+\subsection{All-multipole absence of fourth-order (\texorpdfstring{$d=5$}{d=5}) logarithmic running}\label{sec:d5}
+At degree five ($n=4$), cubic $\log(x+1)$ terms feed into the fourth-order Einstein--Ernst equations, raising the question of whether quartic Love numbers acquire logarithmic RG running~\cite{Bucciotti:2026ydb}. Write $p=x^2-1$, $Z=\log(x+1)$, and decompose any fourth-order scalar master source (electric $\phi^{(4)}_\ell$ or magnetic $\beta^{(4)}_\ell$, $\ell\ge 2$) as $S=S_1Z+S_0$. Solving $\mathcal{L}_\ell P=S_1$ for a polynomial $P$ and setting $R=S_0-2(x-1)P'-P$ gives the exact Wronskian diagnostic (invariant under adding homogeneous polynomials to $P$):
+\begin{equation}\label{eq:dlog}
+\big(p\,\Wr[T_\ell,y-PZ]\big)' = T_\ell R \qquad\Longrightarrow\qquad [D_\ell\log x]\,y = -[x^{-1}]\,T_\ell R.
+\end{equation}
+
+\begin{theorem}[All-multipole zero fourth-order running]\label{thm:d5norun}
+Start from any finite collection of stationary linear tides of ranks $\ell_i\ge 2$ on Schwarzschild, their canonical polynomial quadratic solutions, and the fixed-charge, zero-NUT, nonrotating cubic solution analytic at the physical horizon $x=1$ (with no analyticity assumed at $x=-1$, allowing arbitrary nonzero cubic Love obstructions $I_k^{(3)}$). Then for every physical scalar output $\ell\ge 2$ (electric or magnetic), there exists a polynomial $P$ with $\mathcal{L}_\ell P=S_1$ such that
+\begin{equation}\label{eq:TlRpoly}
+T_\ell R \in \mathbb{C}[x], \qquad\text{and hence}\qquad [D_\ell\log x]\,y = -[x^{-1}]\,T_\ell R = 0.
+\end{equation}
+Moreover, the absence of a decaying logarithm holds term by term for arbitrary independent cubic decaying insertions $c_k D_k(x)$ together with their linear electric metric partners.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: Bilinear scalar kernels and free-decayer parity (Mechanism 1).} Let $f,g$ be homogeneous radial solutions of ranks $k,a$. An electric input $f$ carries the conformal metric partner $q_f=-4(f'+2xf/p)/(L_k-2)$ with $pq_f'=-4f$ ($H_2=h_1=0$), whereas a magnetic input has no linear three-metric. Stripping scalar Gaunt factors and setting $L=L_\ell$, $H=4[(L_k-L_a)^2-L(L_k+L_a)]fg/[L(L-2)]$, $V=-(L_k-L_a-L)f'g-(L_a-L_k-L)fg'$, and $A=H'/2-xH/p+2V/L$, the exact quadratic scalar master kernels from~\eqref{eq:fermieom} are
+\begin{equation}\label{eq:bilinkernels}
+S_{EE}=A+4(fg)'-L_aq_fg-L_kq_gf, \qquad S_{BB}=A-8(fg)', \qquad S_{EB}=4eb'-L_bq_eb+8e'b.
+\end{equation}
+(In $EE$, substituting $pq_f'=-4f$ cancels $(q_fq_g)'$ between the longitudinal metric source $V_s-V=-L(q_fq_g)'/2$ and the densitized scalar source.) Every kernel in~\eqref{eq:bilinkernels} reverses the radial parity of the product of its inputs. Since $D_k(x)$ has parity $(-1)^{k+1}$ at infinity, $T_a(x)$ has parity $(-1)^a$, and scalar Gaunts force $k+a+\ell$ even, $T_\ell S[D_k,T_a]$ is an \emph{even} Laurent series at infinity, killing $[x^{-1}]T_\ell S[D_k,T_a]=0$ term by term for arbitrary independent cubic amplitudes $c_k$.
+
+\emph{Step 2: Canonical polynomial quadratic base.} For regular tides $T_k,T_a$, each kernel in~\eqref{eq:bilinkernels} lies in $(p)$ with parity opposite to $T_\ell$. Since $\{T_j\}_{j\ge 2}$ forms an eigenbasis of $(p)$ with $\mathcal{L}_\ell T_j=(L_j-L_\ell)T_j$, all canonical quadratic scalars are polynomial and divisible by $p$ (including magnetic $\ell=0,1$, where no eigenvalue collides; at $\ell=0$ equal ranks give $S=-\mathcal{L}_0(q_eb)$ and $\beta_2=-q_eb$ cancels the crossed linear twist period without a rational NUT mode). Radiative constraints give $H=O(p^2)$, polynomial $K$, and $h_1=O(p)$ (zero at axial spin one because equal-rank Wronskians vanish); the low polar constraints are polynomial as shown below.
+
+\emph{Step 3: ADM horizon estimates and Frobenius compatibility.} Write the radial ADM metric with $g_{AB}=pA\Omega_{AB}$, lapse $N$, and shift $s^A$. For analytic lower truncations with invertible $N,A$, $g_{xA}=O(p)$, and $\beta=O(p)$, the second fundamental form $k^A{}_B=p'\delta^A_B/(2Np)+O(1)$ cancels its apparent $1/p$ pole in $R_{AB}$ because $\dim S^2=2$; the mixed residual has singular part $p^{-1}[(p'/2)\dd\log N-2\dd(\phi-\bar\phi)]$ (at worst simple divergence, bounded curl); the $2/p^2$ poles cancel in $R_{xx}-2\bar\phi'^2$ leaving $p\Sigma_{xx}$ bounded; and $p\Delta f=(NA)^{-1}\{\partial_x[(pA/N)d_sf]+\Div_\Omega[N\dd f-(pA/N)s\,d_sf]\}$ makes $pG_\phi$ bounded. In $pG_\beta$, the two constant endpoint terms $p'\beta_x/N^2$ and $-4\beta_x/(p'N^2)$ cancel since $(p')^2=4$ at $x=\pm 1$, forcing $pG_\beta=O(p)$ and $\beta_3=O(p)$, while bounded curl gives $h_1^{(3)}=O(p)$ (and at axial spin one the angular Bianchi identity gives $(pG_{xA}^{\rm ax})'=0$, forcing it to vanish by boundedness). For a polar radiative channel, the indicial roots of $\mathcal{L}_k$ at $h=x-x_*$ are $\pm 1$; choosing the endpoint value $y_*$ to cancel the pole in $K'=(xH-4y)/p-2\Sigma_{xA,\mathrm{div}}/L_k$ and imposing the tracefree and mixed constraints leaves $G_{AB}=C_{\rm res}\Omega_{AB}/2$. The residual Bianchi identity $\nabla^iG_{ij}-\frac{1}{2}\partial_j\Tr G=-2G_\phi\delta_{jx}/p$ yields $G_{xx}=0$ and $C_{\rm res}'=4G_\phi$; boundedness of $C_{\rm res}$ forces $pG_\phi=O(h)$, proving Frobenius compatibility independently of the cubic obstruction $I_k^{(3)}$.
+
+\emph{Step 4: Cubic singular support and fourth-order simple-pole bound (Mechanism 2).} Reflection $x\mapsto -x$, $(\phi,\beta)\mapsto(-\phi,-\beta)$ with sign $(-1)^{a+1}$ on rank-$a$ amplitudes constructs a second local branch of the same cubic equations analytic at $x=-1$. Subtracting $\mathcal{L}_k u$ (where $u$ is the affine polynomial interpolating the two endpoint values) places $S-\mathcal{L}_k u$ in $(p)$, leaving only the resonant $T_k$ forcing. With $\mathcal{L}_k^0=(p\partial_x)'-L_k$, $\mathcal{L}_k^0(P_kZ)=2(x-1)P_k'+P_k$ differs from $(2k+1)P_k$ by degree $<k$ and is polynomially inverted by $v$; the intertwining identity $\mathcal{L}_k(p\partial_x^2)=p\partial_x^2\mathcal{L}_k^0$ yields the exact horizon-regular cubic class
+\begin{equation}\label{eq:cubicclass}
+y_k^{(3)} = \alpha_k T_k Z + B_k(x) + \frac{b_k}{x+1}, \qquad B_k\in\mathbb{C}[x] \qquad (k\ge 2),
+\end{equation}
+whose entire logarithmic metric partner is the homogeneous electric metric of $\alpha_k T_k$. For magnetic $k=0,1$, there is no polynomial resonance and the regular homogeneous modes are proportional to $(x-1)/(x+1)$ and $(x-1)(x+2)/(x+1)$, introducing at most a simple pole at $x=-1$. For polar $k=0,1$ in $K=0$ gauge, $(x^{k+2}H)'=-x^{k+1}\Sigma_{\rm tr}$ (with zero integration constant) gives polynomial $H$ (since $\Sigma_{\rm tr}$ is bounded at $\pm 1$ and has no other poles), and $4\phi'=xH'+p\Sigma_{xx}$ ($k=0$), $4\phi=xH-p\Sigma_{xA}$ ($k=1$) give polynomials with no pole at $x=0$ (any constant $k=0$ shift drops out of the field equations).
+
+At fourth order, $S_1$ is the quadratic interaction of $\alpha_k T_k$ (and its electric metric) with linear tides, so Step~2 supplies polynomial $P$ solving $\mathcal{L}_\ell P=S_1$. The rational part $S_0$ has possible poles only at $x=\pm 1$. At $x=+1$, Step~3 bounds $S_0=O(h^{-1})$. At $x=-1$, replacing the cubic fields temporarily by the reflected regular branch preserves the $O(h^{-1})$ bound, while the difference is a sum of the bilinear kernels~\eqref{eq:bilinkernels} evaluated on one regular tide $g=O(h)$ and one homogeneous difference $f=O(h^{-1})+O(h\log|h|)$ ($h=x+1$). In $q_f=-4(f'+2xf/p)/(L_k-2)$, the would-be double poles cancel because $2x/p=1/h+O(1)$, leaving $q_f=O(h^{-1})+O(\log|h|)$. Every term of~\eqref{eq:bilinkernels} therefore has rational part at worst $O(h^{-1})$ at $x=-1$ (likewise for low magnetic rational differences). Multiplying $R=S_0-2(x-1)P'-P$ by $T_\ell\in(p)$ removes all finite poles, proving $T_\ell R\in\mathbb{C}[x]$ and hence~\eqref{eq:dlog}--\eqref{eq:TlRpoly}.
+\end{proof}
+
+\begin{corollary}[Vanishing cubic-to-quartic physical scalar RG mixing]\label{cor:rgmix}
+In a four-dimensional stationary matching where independent physical scalar residues measure the beta functions of nonredundant local tidal contacts, the cubic-induced contribution to the fourth-order ($d=5$) beta functions vanishes identically for every electric and magnetic multipole $\ell\ge 2$:
+\begin{equation}\label{eq:rgmix}
+\beta_A^{(5)}\big|_{C^{(4)}} = \sum_B \gamma^{(5\leftarrow 4)}_{AB}\,C_B^{(4)} = 0 \quad \forall\, C_B^{(4)} \qquad\Longrightarrow\qquad \gamma^{(5\leftarrow 4)}_{AB} = 0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Varying any cubic Love coefficient $C_B^{(4)}$ shifts the cubic radiative response by a linear combination of unit decaying modes $D_k$ and their electric metric partners. Each induced fourth-order logarithmic residue vanishes separately by Step~1 of Theorem~\ref{thm:d5norun}, so $\gamma^{(5\leftarrow 4)}_{AB}=0$ holds independently of the numerical values of Schwarzschild's cubic Love numbers.
+\end{proof}
+
+\section{Physical Consequences and Generalization Boundaries}\label{sec:consequences}
+\subsection{Leading 12PN activation in quasicircular binary dynamics}\label{sec:binary}
+Because the Newtonian gravitoelectric tides of a single companion are coaxial, Theorem~\ref{thm:coaxial}(b) annihilates every pure-electric cubic Love coupling at its nominal post-Newtonian order~\cite{Parra-Martinez:2026cub}. Orbital motion generates a transverse gravitomagnetic tide orthogonal to the electric axis, activating the minimal balanced $(2,2)$ mixed quadrupolar coupling $E_2^2B_2^2$ directly at \textbf{12PN}.
+
+On the stationary Minkowski matching background $h_{00}=-2\phi$, $h_{ij}=-2\phi\delta_{ij}$, $h_{0i}=A_i$ with $\nabla\times\mathbf{A}=\nabla a$ and $a=-2\beta$ (from~\eqref{eq:fermi}), direct computation of the linearized Weyl tensor with $\epsilon_{0123}=+1$ gives
+\begin{equation}\label{eq:weylmatch}
+E_{ij} = C_{0i0j} = \phi_{,ij}, \qquad B^W_{ij} = (*C)_{0i0j} = \tfrac{1}{2}a_{,ij} = -\beta_{,ij} = -B^\beta_{ij},
+\end{equation}
+with no factor of two between the Weyl magnetic tensor $B^W_{ij}$ and the Fermi--Ernst Hessian $B^\beta_{ij}$ (the overall sign drops out of all $n_B$-even contacts). For a companion of mass $m_2$ at separation $\mathbf{r}=r\mathbf{n}$ ($\mathbf{n}=(\mathbf{z}_1-\mathbf{z}_2)/r$) and relative velocity $\mathbf{v}=\mathbf{v}_2-\mathbf{v}_1$ in body~1's instantaneous rest frame, Lorentz-boosting the linearized Schwarzschild Weyl tensor into the recipient's rest tetrad yields ($q=m_2/r^3$, $\mathbf{h}=\mathbf{n}\times\mathbf{v}$)
+\begin{equation}\label{eq:binaryfields}
+E_{ij} = q(\delta_{ij}-3n_in_j), \qquad B^W_{ij} = -6q\,n_{(i}h_{j)}, \qquad B^\beta_{ij} = \mathcal{B}^{\rm TP}_{ij} = +6q\,n_{(i}h_{j)},
+\end{equation}
+matching Taylor and Poisson~\cite{Taylor:2008xy} Eqs.~(3.9) and~(7.9)--(7.11) in magnitude and sign.
+
+Evaluating the exact $22|22$ balanced Toda couplings $K_{0,2,4}=(-\frac{32}{15},\frac{104}{15},-\frac{128}{135})$ (Appendix~\ref{app:catalog}) gives the unique 12PN worldline contact
+\begin{align}\label{eq:12pnlag}
+\cL^{(2,2;2,2)}_{\rm tidal} &= m_A^9\left(-\frac{64}{6075}\,V_a V_a + \frac{128}{2835}\,\cM^{(3)}_{abc}\cM^{(3)}_{abc}\right) \nonumber\\
+&= \frac{32}{42525}\,m_A^9\Big[49(E\cdot E)(B\cdot B)+8(E\cdot B)^2-114\Tr(E^2B^2)\Big],
+\end{align}
+where $V_a=[E_2B_2]_{1,a}$ and $\cM^{(3)}_{abc}=[E_2B_2]_{3,abc}$. On~\eqref{eq:binaryfields}, $(E\cdot E)(B\cdot B)=108q^4v_\perp^2$, $E\cdot B=0$, and $\Tr(E^2B^2)=45q^4v_\perp^2$ ($v_\perp^2=v^2-(\mathbf{n}\cdot\mathbf{v})^2$), so $(49\cdot 108-114\cdot 45)=162$ and $(32/42525)\cdot 162=64/525$. Summing over both black holes ($M=m_1+m_2$, $\nu=m_1m_2/M^2$, $\mu=M\nu$, $S=m_1^9m_2^4+m_2^9m_1^4=M^{13}\nu^4(1-5\nu+5\nu^2)$) gives the 12PN interaction Lagrangian and canonical Hamiltonian ($K=\frac{64}{525}S$):
+\begin{equation}\label{eq:LH12pn}
+\delta L_{12\rm PN} = \frac{64}{525}\,\frac{S}{r^{12}}\,v_\perp^2, \qquad \delta H_{12\rm PN} = -\frac{64}{525}\,\frac{S}{\mu^2 r^{12}}\,p_\perp^2.
+\end{equation}
+At fixed orbital frequency $x=(M\Omega)^{2/3}$, eliminating the shifted circular radius from $\Omega^2=(M/r^3)[1+10K/(\mu r^{12})]$ yields the gauge-invariant circular-orbit binding energy via $\delta E(\Omega)=(\Omega\partial_\Omega-1)\delta L_{\rm circ}=\frac{23}{3}\delta L_{\rm circ}$:
+\begin{equation}\label{eq:E12pn}
+E(x) = -\frac{M\nu x}{2} + \frac{1472}{1575}\,M\,\nu^4(1-5\nu+5\nu^2)\,x^{13}.
+\end{equation}
+Unlike all pure-electric cubic Love numbers, this 12PN mixed quadrupolar coupling enters directly at its nominal post-Newtonian order in ordinary quasicircular binary black-hole inspirals. The associated conservative-energy TaylorF2 phase shift, the five activated 14PN mixed circular-orbit contacts, and the full four-dimensional vacuum Einstein verification $R^{(4D)}_{\mu\nu}[g]\equiv 0$ through cubic order (including all $\log(x+1)$ terms) are recorded in Appendix~\ref{app:catalog}.
+
+\subsection{Axisymmetric quadrupole spectral positivity}\label{sec:spectrum}
+The positivity of~\eqref{eq:12pnlag} on the binary fields~\eqref{eq:binaryfields} is not an accident of $\ell=2$: on any axisymmetric quadrupolar background $E_2=q\operatorname{diag}(1,1,-2)$ (profile $-qP_2(\cos\theta)$), the fixed-rank biquadratic action $q^2M^{2\ell+5}w_S[V]$ ($S\in\{EE,EB\}$, with $B_2^2E_\ell^2$ sharing $w_{EB}$ by Proposition~\ref{cor:so2}) admits an exact post-radial two-square angular norm in the sphere norm $\dd\Omega/(4\pi)$.
+
+\begin{proposition}[Axisymmetric quadrupole spectral positivity]\label{thm:spectrum}
+For $\ell=2$, the pure-electric quadratic form vanishes identically ($w_{EE}[V]\equiv 0$), while the mixed modal eigenvalues are $w^{EB}_{2m}=\frac{64}{945}m^2(4m^2-1)$ (equivalently, in Cartesian components, $49(E\cdot E)(B\cdot B)+8(E\cdot B)^2-114\Tr(E^2B^2)=q^2[18(B_{12}^2+B_{13}^2)+90(B_{22}-B_{33})^2+360B_{23}^2]\ge 0$). For every $\ell\ge 3$, the radially integrated physical quadratic form factorizes identically as
+\begin{equation}\label{eq:twosquare}
+w_S[V] = N_\ell\Big(c_+^S\|\Pi_{\ell+1}\{P_2,V\}\|^2 + c_{\rm rot}^S\|\partial_\varphi^2 V\|^2\Big),
+\end{equation}
+where $\{P_2,V\}=\pm 3\cos\theta\,\partial_\varphi V$, $\Pi_{\ell+1}$ projects onto spin $\ell+1$, and with $L=\ell(\ell+1)$, $t=\ell+1$, $d_L=(4L-15)(4L-3)$, $H=2L(L-2)d_L(4L-3)$, $C=(\ell+2)(2\ell+3)$,
+\begin{align}\label{eq:pgweights}
+p_L &= L^3\big[(L-12)(75L+401)+2456\big] + 24\big[L(568L+513)-180\big], \nonumber\\
+g_\ell &= L^2\big[5\ell(7\ell-4)+130\big] + 2L(31\ell-86) + 180(\ell+4),
+\end{align}
+and $\mathbf{1}_{EE}=1$ for $S=EE$ ($0$ for $S=EB$), the two weights are
+\begin{align}\label{eq:cweights}
+c_+^S &= \frac{4t^2-1}{9t^2 H}\,\big[p_L + \mathbf{1}_{EE}\,2520L(L-2)(3L-1)\big], \nonumber\\
+c_{\rm rot}^S &= \frac{C}{t^2 H}\,\big[(\ell^2-9)g_\ell + (1-\mathbf{1}_{EE})\,2520L(L-2)\big].
+\end{align}
+Every factor and summand in~\eqref{eq:pgweights}--\eqref{eq:cweights} is strictly positive for $\ell\ge 3$ (except $c_{\rm rot}^{EE}(3)=0$, reducing pure-electric $2233$ to a single square). Consequently, on any axisymmetric quadrupolar background, $w^{EB}_{\ell m}>0$ iff $m\neq 0$ for all $\ell\ge 2$ and $w^{EE}_{\ell m}>0$ iff $m\neq 0$ for all $\ell\ge 3$, with the coaxial mode $m=0$ the unique zero mode and uniform asymptotic behavior $w^S_{\ell m}/N_\ell=(m^2/128)[75-5m^2/L+O(L^{-1})]$.
+\end{proposition}
+\begin{proof}
+Let $z=m^2$ and let $A_2^S,A_4^S$ be the radially integrated real brackets divided by $N_\ell$ for the diagonal family $(2,2;\ell,\ell)$ (given in closed form in Appendix~\ref{app:kernels}). Using $P_2^2=\frac{1}{5}+\frac{2}{7}P_2+\frac{18}{35}P_4$ together with the diagonal moments $\langle P_2\rangle_{\ell m}=(L-3z)/(4L-3)$ and $\langle P_4\rangle_{\ell m}=3[35z^2-5(6L-5)z+3L(L-2)]/(4d_L)$, and subtracting the $m=0$ eigenvalue (which vanishes identically by Theorem~\ref{thm:coaxial}(b)), the modal eigenvalue divided by $N_\ell$ is $B_1z+B_2z^2$ with $B_1=-\frac{3A_2^S}{28(4L-3)}-\frac{27(6L-5)A_4^S}{112d_L}$ and $B_2=\frac{27A_4^S}{16d_L}$. On a single harmonic mode, $\Pi_{\ell+1}\{P_2,V\}$ has squared-norm multiplier $9z(t^2-z)/(4t^2-1)$ while $\partial_\varphi^2 V$ has multiplier $z^2$, so $c_+^S=(4t^2-1)B_1/(9t^2)$ and $c_{\rm rot}^S=B_2+B_1/t^2$. Substituting the closed-form brackets $A_2^S,A_4^S$ yields $HB_1^{EB}=p_L$ and $t^2Hc_{\rm rot}^{EE}=C(\ell^2-9)g_\ell$, while the difference between $EE$ and $EB$ supplies the two manifestly positive shifts $2520L(L-2)(3L-1)$ and $2520CL(L-2)$. Since $t>|m|$ for all $0<|m|\le\ell$, the first square is strictly positive on every $m\neq 0$ mode. The exceptional $\ell=2$ case follows from $A^{EE}_{0,2,4}=0$ and $A^{EB}_{0,2,4}=(\frac{1024}{15},-\frac{3328}{15},\frac{4096}{135})$ divided by $8$. The same brackets give $B_1=\frac{75}{128}+O(L^{-1})$ and $B_2=-\frac{5}{128L}+O(L^{-2})$, yielding the uniform asymptotic law since $z/L\le 1$.
+\end{proof}
+
+\begin{remark}[Chiral-block indefiniteness and split-chirality dominance]\label{rem:notnative}
+The isolated same-group block $(22|\ell\ell)$ (whose Toda row is $K_0=0$, $K_2/N_\ell=945(L-2)/(2d_L)$, $K_4/N_\ell=-350/[3(4L-3)]$, Appendix~\ref{app:kernels}) has modal spectrum
+\begin{equation}\label{eq:chiralindef}
+\frac{w_{22|\ell\ell}}{N_\ell} = \frac{315z(3L-1-5z)}{d_L(4L-3)},
+\end{equation}
+which is strictly \emph{indefinite} for every $\ell\ge 3$ (positive at $|m|=1$ and negative at $|m|=\ell$, since $3L-1-5\ell^2=-(2\ell-1)(\ell-1)<0$). Defining the shared split-chirality baseline $w_{\rm split}=\frac{1}{2}(w_{EE}+w_{EB})$, the two physical sectors obey $w_{EE}=w_{\rm split}+2w_{(22|\ell\ell)}$ and $w_{EB}=w_{\rm split}-2w_{(22|\ell\ell)}$ (equivalently $w_{EE}-w_{EB}=4w_{(22|\ell\ell)}$), so simultaneous positivity of $E_2^2E_\ell^2$ and $E_2^2B_\ell^2$ is equivalent to strict split-chirality dominance $w_{\rm split}(\ell,m)>2|w_{(22|\ell\ell)}(\ell,m)|$ for all $m\neq 0$. Moreover, the bare magnetic axial exchange is strictly negative for every $\ell\ge 2$ and $m\neq 0$ (Appendix~\ref{app:kernels}), confirming that positivity emerges after combining the signed radial integrals and physical chirality placements rather than from off-shell positivity of $Q_F$. Negative $\cL$ in both $E_2^2B_\ell^2$ and indefinite pure-electric sectors such as $2244$ strictly requires a triaxial quadrupole $E_2$.
+\end{remark}
+
+\subsection{Generalization boundaries and open mathematical problems}\label{sec:generalization}
+We conclude by delimiting what extends beyond formal Schwarzschild perturbation theory and identifying the precise mathematical obstacles to broader generalizations.
+
+\begin{proposition}[Finite-slab nonlinear existence and global positivity obstruction]\label{prop:globalslab}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \emph{Small-amplitude horizon-regular Toda solutions on finite slabs:} Fix any $X>1$. Under $x-1=|y|^2$ ($y\in\mathbb{R}^4$) and $F=(x-1)G$, Eq.~\eqref{eq:toda} becomes the uniformly elliptic equation
+\begin{equation}\label{eq:elliptic6d}
+\Delta_y G + 4\Delta\log G = 8 \qquad\text{on } B^4_{\sqrt{X-1}}\times S^2.
+\end{equation}
+For any sufficiently small $C^{2,\alpha}$ Dirichlet perturbation on $\partial B^4_{\sqrt{X-1}}\times S^2$ independent of the direction of $y$, Eq.~\eqref{eq:elliptic6d} admits a unique nearby solution $G>0$; it is rotationally invariant in $y$, smooth (and analytic in the interior) across $y=0$ ($x=1$), and satisfies $\av{F}=D$ (zero NUT flux) whenever the angular mean at $x=X$ equals the seed value $X+1$.
+\item[(b)] \emph{Global positivity obstruction on the unbounded exterior:} No real globally positive solution $F>0$ of~\eqref{eq:toda} on $x>1$ with $\av{F}=D$ can possess a finite-amplitude anisotropic harmonic coefficient growing as $x^{\ell+1}$ for any $\ell\ge 2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), on a radial function $G(|y|,\Omega)$, $\Delta_y G=G_{rr}+3r^{-1}G_r=4[\partial_x((x-1)G_x)+G_x]=4\partial_x^2[(x-1)G]$, turning $F_{xx}+\Delta\log F=2$ into~\eqref{eq:elliptic6d}. At the Schwarzschild seed $G_0=2+|y|^2$, the linearization $\Delta_y+(4/G_0)\Delta$ is uniformly elliptic on $B^4_{\sqrt{X-1}}\times S^2$ with trivial zero-Dirichlet kernel by the maximum principle. By the Schauder Dirichlet isomorphism and the implicit function theorem, small $SO(4)$-invariant boundary data on $\partial B^4_{\sqrt{X-1}}\times S^2$ produce a unique nearby solution $G>0$; uniqueness implies $SO(4)$ invariance (hence smoothness in $x-1=|y|^2$), and interior elliptic regularity yields real analyticity across $y=0$. Averaging~\eqref{eq:toda} over $S^2$ gives $\av{F}_{xx}=2$ with $\av{F}(1)=0$; fixing $\av{G}(X)=X+1$ sets $\av{F}(X)=X^2-1$, forcing $\av{F}=D$.
+
+For (b), positivity $F>0$ implies immediately that for every spherical harmonic $Y_{\ell m}$,
+\begin{equation}\label{eq:posbound}
+|\av{F\,Y_{\ell m}}| \le \|Y_{\ell m}\|_\infty\,\av{F} = \|Y_{\ell m}\|_\infty\,(x^2-1) = O(x^2),
+\end{equation}
+which is strictly incompatible with $x^{\ell+1}$ growth for every $\ell\ge 2$.
+\end{proof}
+
+Proposition~\ref{prop:globalslab} separates local horizon regularity from asymptotic completion: while exact small-amplitude Toda black holes exist on every finite slab $1\le x\le X$, constructing a global exterior with distant matter sources or controlling the canonical growing series at finite radius requires far-zone data outside the bound~\eqref{eq:posbound}.
+
+Beyond Schwarzschild formal series, three concrete obstructions govern the extensions to spin, charge, and higher chiral bidegree:
+\begin{itemize}
+\item \textbf{Spin (Kerr black holes):} A Kerr analogue must control the degeneration of the stationary reduction at the ergosurface, fix mass and spin simultaneously, and formulate horizon regularity with respect to the rotating Killing generator. A stationary mode of azimuth $m$ carries horizon frequency $-m\Omega_H$, intertwining conservative and dissipative responses, while time reversal relates opposite spins rather than constraining the fixed-spin action as at Schwarzschild.
+\item \textbf{Charge (Reissner--Nordstr\"om black holes):} Extending to electrovacuum requires the $SU(2,1)$ Einstein--Maxwell coset with independent gravitational and electromagnetic tidal boundary data at fixed mass and charge. Coset transformations of our vacuum Toda branch generate only correlated electrovacuum tides and do not settle independent multi-field Love numbers; the extremal limit is separate.
+\item \textbf{Higher chiral bidegrees ($d\ge 5$) and finite $SO(2)$ breaking:} Proposition~\ref{cor:so2} permits the charge-$\pm 1$ pair $(3,2)+(2,3)$ at degree five, and Theorem~\ref{thm:d5norun} proves that it has zero logarithmic running. In the auxiliary pairing~\eqref{eq:IF} with $p$ same-chirality legs and two opposite legs, radial--angular parity forces $[\mathcal{I}_F]_p=0$ for every odd $p$; however, at $p=3$ the Lagrange identity contains nonvanishing boundary feedback $[W(\beta_1,Z_2)]_{-1}^1$ from the cubic Love response (Appendix~\ref{app:d5audit}). Settling whether finite $d=5$ Wilson coefficients vanish or break $SO(2)$ therefore requires a common regulated $D$-dimensional subtraction of minimal plus dressed cubic worldline fields (including $(D-3)$-form gravitomagnetic extensions and evanescent $O(D-4)$ numerator terms over resonance poles).
+\end{itemize}
+
+\paragraph{Relation to gravitational MHV formalisms.} Our ``self-dual'' label refers to the chiral tidal data rather than to a half-flat four-dimensional metric: the fixed Weyl half $E-iB$ retains the nonzero Schwarzschild Petrov type-D curvature~\eqref{eq:chiralweyl}. Calling the transverse bilinear~\eqref{eq:QF} ``MHV'' denotes two opposite-chirality legs on a single-chirality tidal background, in structural analogy with gravitational MHV formalisms on anti-self-dual or self-dual Taub--NUT backgrounds~\cite{Mason:2008jy,Adamo:2025fqt}; here the pairings~\eqref{eq:IF} extract static, horizon-regular worldline EFT responses rather than on-shell graviton scattering amplitudes.
+
+\paragraph{Code availability.} All exact rational symbolic kernels, catalog tables, four-dimensional vacuum Einstein checks, binary dynamics calculations, and degree-five audits accompanying this paper are publicly available in the companion repository \url{https://github.com/juliandzzz/bh-cubic-love}, built on \texttt{SymRS} (\url{https://github.com/juliandzzz/symrs}) with independent SymPy cross-checks, and reproducible via \path{verification/verify_all.py}.
+
+\appendix
+
+\section{Explicit Toda Vertices, Real Fermi--Ernst Kernels, and Closed-Form Families}\label{app:kernels}
+\subsection{Three-diagram Toda radial vertices and structural zero mechanisms}\label{sec:zeros}
+Expanding the pairing~\eqref{eq:IF} to $p=2$ in the self-dual background gives the explicit three-diagram formula behind Eq.~\eqref{eq:KJnorm}. With linear background variation $A_a=Dk_a/2$ ($k_a=-4(T_a'+2xT_a/D)/(L_a-2)$), free opposite-chirality triple $(u_c,b_c,s_c)=(-(DT_c)',-T_c,k_c/2-2xT_c)$, $W(A,u)=Au'-A'u$, $g_{ij|k}=(L_i+L_j-L_k)/2$, and $h_{ij|k}=g_{ij|k}(g_{ij|k}-1)-L_iL_j/2$, the direct polar bracket ($I^{(0)}_j$) and crossed brackets ($I^{(1,2)}_j$) are
+\begin{align}\label{eq:todavertices}
+I^{(0)}_j &= \int_{-1}^1\Big[2A''u_cu_d - Au_c'u_d' - 2h_{cd|j}Ab_cb_d \nonumber\\
+  &\qquad\qquad + g_{cd|j}\big(b_cW(A,u_d)+b_dW(A,u_c)\big) - A(s_cu_d''+s_du_c'')\Big]\dd x, \nonumber\\
+I^{(1)}_j &= \int_{-1}^1\Big\{DL_j(L_j-2)e_{ac}e_{bd} + \mathbf{1}_{\rm pol}\big[M_{ac}(v_{bd})+M_{bd}(v_{ac})+2D''v_{ac}v_{bd}-Dv_{ac}'v_{bd}'\big]\Big\}\dd x,
+\end{align}
+where $A=A_{ab,j}$ in $I^{(0)}_j$ solves $P_jA_{ab,j}=-L_jDk_ak_b/4$ ($P_j=D\partial_x^2-L_j$, $A_{ab,0}\equiv 0$), while in $I^{(1)}_j$ ($A=A_a$) we set $v_{ac}=P_j^{-1}(-Au_c'')$ (polar) or $0$ (axial), $e_{ac}=[L_jW(D,v_{ac})+gW(A,u_c)-2Ab_ch]/(DL_j(L_j-2))$ (zero at $j=0,1$), and $M_{ac}(z)=2A''u_cz-Au_c'z'+gb_cW(A,z)-s_cAz''$ (with $(g,h)=(g_{cj|a},h_{cj|a})$ for polar and $(1,g_{cj|a}-1)$ for axial). Crossing into $(ab|cd)$ gives
+\begin{equation}\label{eq:KJfromToda}
+K_J = -\frac{1}{8\prod_{(\mathrm{chirality},\ell)} m_\ell!}\sum_{p=0}^2\sum_j X^{(p)}_{jJ}\,I^{(p)}_j,
+\end{equation}
+matching all 44/44 individual spin entries $K_J$ across all ten tested ordered sectors ($22|22$ through $33|33$, plus the four-distinct-rank control $23|45$ in Table~\ref{tab:complex}).
+
+For two background quadrupoles ($A_2=-2xD$), the crossed source multiplies $DP_\ell'$ by $x$, populating only the finite band $\ell\pm 1$. Recoupling into the crossed axial invariant basis $K_J/N_{\ell+\delta}=2\sum_n X^{(1)}_{nJ}c_n$ yields closed-form balanced infinite families directly:
+\begin{align}\label{eq:introfam_body}
+(2,2;\ell,\ell)\;(\ell\ge 3):&\quad K_0=0, \qquad \frac{K_2}{N_\ell}=\frac{945(L-2)}{2(4L-15)(4L-3)}, \qquad \frac{K_4}{N_\ell}=-\frac{350}{3(4L-3)}, \nonumber\\
+(2,2;\ell,\ell+2)\;(\ell\ge 2):&\quad \frac{K_2}{N_{\ell+2}}=\frac{210}{4y-7}, \qquad \frac{K_4}{N_{\ell+2}}=-\frac{70}{y},
+\end{align}
+with $L=\ell(\ell+1)$ and $y=\ell(\ell+3)$ (while $(2,2;\ell,\ell+1)\equiv 0$ by parity). In $(2,2;\ell,\ell)$ ($\ell\ge 3$), only $c_{\ell-1}=35(\ell+2)/(2d_L)$ and $c_{\ell+1}=-35(\ell-1)/(2d_L)$ survive, whose $J=0$ crossings cancel identically (explaining $K_0=0$ directly alongside Theorem~\ref{thm:lowspin}); in $(2,2;\ell,\ell+2)$, only $n=\ell+1$ survives with weight $35/[y(4y-7)]$ and crossings $(3y,-(4y-7))$, canceling one denominator factor in each channel to leave constant numerators. For the adjacent quadrupole--octupole family $(2,3|\ell,\ell+1)$ ($\ell\ge 3$, $s=\ell+1$, $U=(4s^2-25)(4s^2-9)$), finite-band reduction yields
 \begin{align}\label{eq:fam23}
 K_1 &= 0, \qquad \frac{K_2}{N_{\ell+1}} = \frac{70s}{U}, \qquad \frac{K_3}{N_{\ell+1}} = \frac{3150(s^2-5)}{U}, \nonumber\\
 \frac{K_4}{N_{\ell+1}} &= -\frac{14s(37s^2-400)}{15(s^2-4)U}, \qquad \frac{K_5}{N_{\ell+1}} = -\frac{3528(s^2-5)}{5(s^2-4)(4s^2-9)}.
 \end{align}
+Other isolated zeros are not diagramwise zero: in $22|26$ ($J=4$, covered by Corollary~\ref{thm:stretched}), the three Toda channels give $(262144,-131072,-131072)/297297=0$; in $23|34$ ($J=1$, covered by Theorem~\ref{thm:lowspin}), net polar $+2154$ cancels net axial $-2154$ (in units $512/1576575$).
 
-Second, we generalize pure-electric axisymmetric Weyl vanishing~\cite{Combaluzier-Szteinsznaider:2024sgb} to \emph{full stationary electromagnetic gravity} and connect it directly to the matched Toda Hessian:
-\begin{theorem}[Coaxial Electromagnetic Ernst Polynomiality and All-Rank Toda Vanishing]\label{thm:coaxial}
-\begin{enumerate}
-\item[(a)] \emph{All-orders axisymmetric Ernst polynomiality:} In prolate spheroidal coordinates $(x,u)$ ($D=x^2-1$, $S=1-u^2$, $f_0=(x-1)/(x+1)$), write the stationary axisymmetric Ernst potential as $\mathcal{E}=f_0(1+P+iDR)$. For arbitrary finite linear combinations of coaxial electric tides $P_j(x)P_j(u)$ in $P_1$ and coaxial magnetic tides $P_j''(x)P_j(u)$ ($j\ge 2$) in $R_1$, the exact nonlinear axisymmetric Ernst equation admits formal polynomial solutions $P_n,R_n\in\mathbb{C}[x,u]$ to all orders $n\ge 1$ with zero Fredholm obstructions at every resonance. On this branch, the conserved twist/NUT flux $\int_{-1}^1 D\Omega_x/f^2\,du=0$ and Komar angular momentum $J=0$ vanish identically, $\gamma-\gamma_{\rm Sch}$ is polynomial, and both exterior axes are free of conical defects iff the rod force-balance condition $H(1,+1)=H(1,-1)$ ($H=1+P$) holds. (As in Section~\ref{sec:eft}, even-order analytic minimal tails are not equated to finite Wilson coefficients without a common subtraction.)
-\item[(b)] \emph{Direct all-rank coaxial vanishing of the matched Toda Hessian:} Independently of conical balancing or any post-Minkowskian prescription, the balanced cubic pairing vanishes identically on arbitrary independently polarized coaxial complex profiles $\cW(\theta),\bW(\theta)$: $\cL_{2,2}(\cW(\theta),\bW(\theta))\equiv 0$, i.e., $\sum_J K_J(ab|cd)\,Q_J(P_aP_b|P_cP_d)=0$ for every ordered quadruple $(a,b|c,d)$ with $a,b,c,d\ge 2$.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-For (a), introduce the Breitenlohner--Maison spectral parameter $w=xu+\rho(t^{-1}-t)/2$ ($\rho=\sqrt{DS}$), $A^\#(t)=A(-1/t)^T$, and Schwarzschild seed $V=\operatorname{diag}(v,v^{-1})$, $v=\sqrt{f_0}\,d_+/d_-$ ($d_\pm=1-\rho t/[(x\mp 1)(1+u)]$), so $V^\#V=\operatorname{diag}((w-1)/(w+1),(w+1)/(w-1))$. Dressing by the upper-triangular loop matrix $G(w)=\bigl(\begin{smallmatrix}g(w)&(w+1)^2a(w)\\0&g(w)^{-1}\end{smallmatrix}\bigr)$ cancels all $d_\pm$ poles in $C=VGV^{-1}=\bigl(\begin{smallmatrix}g(w)&A^2a(w)\\0&g(w)^{-1}\end{smallmatrix}\bigr)$, where $A=u\sqrt{D}+\frac{\sqrt{S}}{2}[(x-1)t^{-1}-(x+1)t]$ is Laurent polynomial in $t$. Formal Birkhoff splitting $C^\#C=B^\# H_* B$ ($B(0)=I$, $H_*=H_*^T$, $\det H_*=1$) preserves the polynomial ring $\mathbb{C}[x,u]$ at even $t$-powers and forces $D\mid H_{*12}$ because $C|_{x=\pm 1}$ has off-diagonal entries proportional to $t^{\pm 2}$ only. Setting $H=1/H_{*22}$, $Q=H_{*12}/H_{*22}$, fixed-$w$ flatness of $J_i=(D_iY)Y^{-1}$ ($Y=V(0)^{-1}BV$) yields $\partial_z K_z+\rho^{-1}\partial_\rho(\rho K_\rho)=0$ (exact Ernst), while upper-axis traces $P(x,1)=2p(x)$, $Q(x,1)=Da(x)$ surject onto all linear electric and magnetic seeds. Integrating $\omega_x=-S(x+1)^2R_u/H^2$ from $x=-1$ gives $\omega=(x+1)^3S\times\text{poly}$, forcing zero conserved twist flux and zero Komar spin (the axial Komar integrand vanishes at $x=-1$); characteristic Ernst transport cancels the $x=\pm u$ poles of $\gamma-\gamma_{\rm Sch}$, leaving the rod jump $C_g(1,-1)=A_0(1,-1)-A_0(1,1)$.
-
-For (b), construct the coaxial self-dual background in Weyl coordinates $(\rho,z)$ from a harmonic polynomial $B(\rho^2,z)$ and stream $A_\rho=\rho B_z$, $A_z=-\rho B_\rho$ via $X=\xi+A$, $h=\operatorname{artanh}\eta+B$, $y=\tanh h$, $F=\rho^2/(1-y^2)$. Eliminating the algebraic Ernst conjugate leaves the linearized opposite-chirality equation $\mathsf{L}V=|\nabla X|^2f_*$ ($\mathsf{L}=\partial_\rho^2-\rho^{-1}\partial_\rho+\partial_z^2$, $\Delta_5 f_*=0$, $f_*(0,z)=P_c(z)$). Polynomial right inverses exist at all needed background orders: $V_0=D_0^2P_c''(\xi)P_c(\eta)/[L_c(L_c-2)]$ at $O(B^0)$; opposite $(\xi,\eta)$ parities prevent diagonal resonances at $O(B^1)$; and $|\nabla A|^2f_*\in\rho^2\mathbb{C}[\rho^2,z]$ inverts polynomially via $\mathsf{L}(\rho^2v)=\rho^2\Delta_5v$ at $O(B^2)$. The Weyl metric variation $s_*=\delta k-\delta\log|\nabla U|$ is polynomial and vanishes at $X=\pm 1$ (since $\int_{-1}^1P_c=0$); restoring conformal-sphere gauge $X'=X+\delta V$, $h'=h+\delta H_c$ ($H_{c,h}=s_*+V_X$) gives polynomial $H_c$, endpoint-vanishing lapse $\lambda=s_*$, regular shift, and $D_X$-divisible area variation $Z=-VF_X-H_c[(1-y^2)F_y-2yF]$. Both endpoint brackets in Eq.~\eqref{eq:IF} therefore vanish identically, proving $[\mathcal{I}_F]_{B_aB_bf_cf_d}=0$ for every ordered $(a,b|c,d)$.
-\end{proof}
-
-Theorem~\ref{thm:coaxial}(b) immediately elevates stretched vanishing to a complete electromagnetic selection rule and clarifies its precise relation to prior axisymmetric results:
-\begin{corollary}[Universal Electromagnetic Stretched Vanishing]\label{thm:stretched}
-For arbitrary integers $a,b,c\ge 2$ and $d=a+b+c$, the only admissible direct channel is polar $J=a+b=d-c$, and every individually labeled real (electric, magnetic, mixed) and balanced chiral cubic Love coupling vanishes identically: $K_{a+b}(ab|cd)=0$. (For $d>a+b+c$, no rotational invariant exists.)
-\end{corollary}
-\begin{proof}
-For $d=a+b+c$, $|d-c|=a+b$, so $Q_{a+b}(ab|cd)$ is the unique rotational invariant, and its coaxial overlap $Q_{a+b}(P_aP_b|P_cP_{a+b+c})$ is strictly nonzero by leading Legendre coefficients. Pure-electric axisymmetric vanishing~\cite{Combaluzier-Szteinsznaider:2024sgb} sets $\cW=\bW$ ($B=0$), collapsing distinct chiral pairings of four ranks onto that single pure-electric invariant and constraining only one linear combination. Theorem~\ref{thm:coaxial}(b) varies $\cW(\theta)$ and $\bW(\theta)$ independently, forcing $K_{a+b}(ab|cd)=0$ for each labeled pairing separately, and hence every magnetic and mixed component. Independently, in the Fermi--Ernst radial kernels, the exact leading-coefficient equality $[x^{a+b}]K=[x^{a+b}]H=-8ab/[(a+b)(a+b-1)]$ kills the degree-$d$ output source and leaves every exchange and contact $D$-divisible of degree $\le d-2$, orthogonal to $T_d\propto DP_d''$.
-\end{proof}
-
-\section{Real Radial Kernels, Complete Catalog Through 15PN, and Infinite Families}\label{sec:catalog}
-\subsection{Fermi--Ernst real radial kernels and crossing}
-To cross-check the Toda Hessian independently and connect directly to the electric formalism of Ref.~\cite{Parra-Martinez:2026cub}, we also derive the closed-form real radial kernels in Fermi--Ernst coordinates. For tidal profiles $t_i(n)=E_{i,L}n^L/\ell_i!$ (or magnetic/complex analogues), $Q_J(12|34)=(4\pi)^{-1}\int V_{12}P_J V_{34}\,d\Omega=\Pi_J/(4\pi)$ obeys the standard $6j$ crossing relations~\cite{Parra-Martinez:2026cub}:
+\subsection{Fermi--Ernst real radial kernels and closed-form real families}
+To cross-check the Toda Hessian independently and connect to Ref.~\cite{Parra-Martinez:2026cub}, for tidal profiles $t_i(n)=E_{i,L}n^L/\ell_i!$ (or magnetic/complex analogues), $Q_J(12|34)=(4\pi)^{-1}\int V_{12}P_JV_{34}\,\dd\Omega=\Pi_J/(4\pi)$ obeys the $6j$ crossing relations
 \begin{align}\label{eq:crossing}
 X_{J'J}(13|24) &= (-1)^{\ell_2+\ell_3}(2J+1)\begin{Bmatrix}\ell_1&\ell_2&J\\\ell_4&\ell_3&J'\end{Bmatrix}\frac{r_{\ell_1\ell_3 J'}\,r_{\ell_2\ell_4 J'}}{r_{\ell_1\ell_2 J}\,r_{\ell_3\ell_4 J}}, \nonumber\\
 X_{J'J}(23|14) &= (-1)^{\ell_2+\ell_3+J}(2J+1)\begin{Bmatrix}\ell_2&\ell_1&J\\\ell_4&\ell_3&J'\end{Bmatrix}\frac{r_{\ell_2\ell_3 J'}\,r_{\ell_1\ell_4 J'}}{r_{\ell_1\ell_2 J}\,r_{\ell_3\ell_4 J}},
 \end{align}
-with $r_{abJ}^{\rm pol}=\sqrt{(2a+1)(2b+1)(2J+1)}\binom{a\ b\ J}{0\ 0\ 0}$ and $r_{abJ}^{\rm ax}=-i\sqrt{L_a L_b(2a+1)(2b+1)(2J+1)}\binom{a\ b\ J}{-1\ 1\ 0}$. Denoting by $A_J(s_1s_2s_3s_4)$ the crossed $(12|34)$ radial bracket before symmetry factorials, the real Wilson coefficient of $M^{\sum\ell_i+1}Q_J$ is $A_J/(2m)$, and the balanced coupling $K_J$ of $Q_J(\cW_1\cW_2|\bW_3\bW_4)$ obeys
+with $r_{abJ}^{\rm pol}=\sqrt{(2a+1)(2b+1)(2J+1)}\binom{a\ b\ J}{0\ 0\ 0}$ and $r_{abJ}^{\rm ax}=-i\sqrt{L_aL_b(2a+1)(2b+1)(2J+1)}\binom{a\ b\ J}{-1\ 1\ 0}$. Denoting by $A_J(s_1s_2s_3s_4)$ the crossed $(12|34)$ radial bracket before symmetry factorials, the real Wilson coefficient of $M^{\sum\ell_i+1}Q_J$ is $A_J/(2m)$, and by Proposition~\ref{cor:so2} the balanced coupling obeys
 \begin{equation}\label{eq:KJreal}
-K_J = \frac{A_J(EEEE)-A_J(EEBB)}{8\,m_{\cW\bW}}
+K_J = \frac{A_J(EEEE)-A_J(EEBB)}{8\,m_{\cW\bW}}.
 \end{equation}
-by $SO(2)$ duality (since $B=-\frac{i}{2}(\cW-\bW)$ gives minus signs for two $B$'s in the same charge pair and plus signs across pairs). Equality $A_J(BBBB)=A_J(EEEE)$ holds only after crossing, not diagram by diagram (in $2222$ at $J=0$, electric vs.\ magnetic single exchanges are $16384/315$ vs.\ $4096/45$ and contacts are $4096/35$ vs.\ $-2048/35$).
-
-With $G_J=\mathcal{L}_J^{-1}$ on polynomials ($T_n\mapsto [n(n+1)-L_J]^{-1}$), quadratic sources for magnetic pairs $(U_B,V_B,C_B,F_B)$ are $U_B=8(T_1T_2)'$, $V_B=-(L_1-L_2-L_J)T_1'T_2-(L_2-L_1-L_J)T_1T_2'$, $C_B=-2(L_1+L_2-L_J)T_1T_2$, $F_B=-4DT_1'T_2'-16T_1T_2/D$; for electric pairs, $U_E=D(k_1'T_2'+k_2'T_1')-(k_1k_2)'+L_2k_1T_2+L_1k_2T_1$, $V_E=V_B-\frac{L_J}{2}(k_1k_2)'$, $C_E=C_B-L_Jk_1k_2$, $F_E=-4DT_1'T_2'+D[(k_1k_2)''-k_1'k_2']+2x(k_1k_2)'$. Solving for $(H,P,K)$ (using regular $K=0$ branches directly at $J=0,1$) and projecting the densitized twist equation $G_\beta$ gives ($a=K-H/2$, $W_{ij}=T_iT_j'-T_i'T_j$):
+(Equality $A_J(BBBB)=A_J(EEEE)$ holds after crossing, not diagram by diagram: in $2222$ at $J=0$, electric vs.\ magnetic exchanges are $16384/315$ vs.\ $4096/45$ and contacts are $4096/35$ vs.\ $-2048/35$.) With $G_J=\mathcal{L}_J^{-1}$ on polynomials ($T_n\mapsto[n(n+1)-L_J]^{-1}$), magnetic sources $(U_B,V_B,C_B,F_B)$ are $U_B=8(T_1T_2)'$, $V_B=-(L_1-L_2-L_J)T_1'T_2-(L_2-L_1-L_J)T_1T_2'$, $C_B=-2(L_1+L_2-L_J)T_1T_2$, $F_B=-4DT_1'T_2'-16T_1T_2/D$, and electric sources are $U_E=D(k_1'T_2'+k_2'T_1')-(k_1k_2)'+L_2k_1T_2+L_1k_2T_1$, $V_E=V_B-\frac{L_J}{2}(k_1k_2)'$, $C_E=C_B-L_Jk_1k_2$, $F_E=-4DT_1'T_2'+D[(k_1k_2)''-k_1'k_2']+2x(k_1k_2)'$. Solving for $(H,P,K)$ (with regular $K=0$ branches at $J=0,1$) gives ($a=K-H/2$, $W_{ij}=T_iT_j'-T_i'T_j$):
 \begin{align}\label{eq:kernels}
-I_J^{\rm pol}(EE|BB \text{ or } BB|BB) &= \int_{-1}^1\left\{D\,a\,T_3'T_4' + \left[\frac{4a}{D}+8P'+\frac{1}{4}(L_3+L_4-L_J)H\right]T_3T_4\right\}dx, \nonumber\\
-I_J^{\rm ax}(EE|BB \text{ or } BB|BB) &= -\frac{4}{L_J(L_J-2)}\int_{-1}^1 D\,W_{12}W_{34}\,dx \qquad (J\ge 2), \nonumber\\
-I_J^{\rm pol}(EB|EB) &= \int_{-1}^1 s_{1|2}\,G_J[s_{3|4}]\,dx, \qquad s_{i|j} = -(D k_i T_j')' + \left(\frac{4k_i}{D}+8T_i'\right)T_j, \\
-I_{\rm c}^{(EE|BB)}(J) &= 8\int_{-1}^1\left[D T_1'T_2' + \frac{L_1+L_2-L_J}{2}T_1T_2 + k_1 T_2' + k_2 T_1'\right]T_3T_4\,dx, \nonumber\\
-I_{\rm c}^{(B^4)} &= 64\int_{-1}^1\frac{T_1T_2T_3T_4}{D}\,dx, \nonumber
+I_J^{\rm pol}(EE|BB \text{ or } BB|BB) &= \int_{-1}^1\left\{D\,a\,T_3'T_4' + \left[\frac{4a}{D}+8P'+\frac{1}{4}(L_3+L_4-L_J)H\right]T_3T_4\right\}\dd x, \nonumber\\
+I_J^{\rm ax}(EE|BB \text{ or } BB|BB) &= -\frac{4}{L_J(L_J-2)}\int_{-1}^1 D\,W_{12}W_{34}\,\dd x \qquad (J\ge 2), \nonumber\\
+I_J^{\rm pol}(EB|EB) &= \int_{-1}^1 s_{1|2}\,G_J[s_{3|4}]\,\dd x, \qquad s_{i|j} = -(D k_i T_j')' + \left(\frac{4k_i}{D}+8T_i'\right)T_j, \\
+I_{\rm c}^{(EE|BB)}(J) &= 8\int_{-1}^1\left[D T_1'T_2' + \frac{L_1+L_2-L_J}{2}T_1T_2 + k_1 T_2' + k_2 T_1'\right]T_3T_4\,\dd x, \nonumber\\
+I_{\rm c}^{(B^4)} &= 64\int_{-1}^1\frac{T_1T_2T_3T_4}{D}\,\dd x, \nonumber
 \end{align}
 with $I_J^{\rm ax}(EB|EB)\equiv 0$.
 
-\subsection{Complete catalog through 15PN (pure magnetic through 17PN)}
-Nominal PN order is $(|\vec\ell|+3+n_B/2)$PN since $(\partial E)_\ell\sim m/d^{\ell+1}$ and $(\partial B)_\ell\sim v\,m/d^{\ell+1}$. Tables~\ref{tab:pure}--\ref{tab:rnat} list all 12 sorted rank multisets with $|\vec\ell|\le 12$, all six surviving mixed sectors through 15PN, all balanced complex couplings $K_J$, and normalization-independent natural scales $R_{\rm nat}/M\in[0.71,0.97]$. For mixed sectors, let $o=(a+b-J)\bmod 2$, $s=(a+b-J-o)/2$, and let $[A_a B_b]_J$ be the STF spin-$J$ contraction with $s$ index pairs (plus one $\epsilon_{ijk}$ if $o=1$); then $C_J=[E_a E_b]_J\cdot[B_c B_d]_J$ is a minimal Cartesian basis.
+For the real infinite families (with $d_L=(4L-15)(4L-3)$, $L=\ell(\ell+1)$, $y=\ell(\ell+3)$):
+\begin{itemize}
+\item \textbf{Diagonal ($\delta=0$, $\ell\ge 3$):} Pure $EEEE$ and $BBBB$ give $A_0/N_\ell=8(15L^3-62L^2+24L+360)/d_L$, $A_2/N_\ell=-2(165L^4-818L^3-3372L^2+7416L-23760)/(Ld_L)$, and $A_4/N_\ell=-8(5L^4-4L^3+6936L^2-5976L+34560)/[27L(L-2)(4L-3)]$; $EE|BB$ shares $A_0$ and replaces $-3372L^2+7416L\to +4188L^2-7704L$ in $A_2$ and $+6936L^2-5976L\to -5664L^2+19224L$ in $A_4$; $EB|EB$ gives $A_0=0$, $A_1/N_\ell=-40(L-6)(3L^2+7L+30)/(3Ld_L)$, $A_2/N_\ell=7560(L-2)/d_L$, $A_3/N_\ell=20(13L^4-44L^3+24L^2-216L+2160)/[9L(L-2)d_L]$, and $A_4/N_\ell=-5600/[3(4L-3)]$. (At $\ell=2$, pure brackets vanish while $A^{(EE|BB)}_{0,2,4}=(\frac{1024}{15},-\frac{3328}{15},\frac{4096}{135})$.)
+\item \textbf{Separated ($\delta=2$, $\ell\ge 2$):} Both pure and $EE|BB$ obey $A_2=-\frac{3y}{(2\ell-1)(2\ell+7)}A_4$ with $A_4^{\rm pure}/N_{\ell+2}=4(\ell-2)(\ell+5)(5y^2+64y+168)/[3\ell(\ell+1)(\ell+2)(\ell+3)]$ and $A_4^{(EE|BB)}/N_{\ell+2}=4(5y^2+14y+368)/[3(\ell+1)(\ell+2)]$; $EB|EB$ gives $A_2/N_{\ell+2}=1680/(4y-7)$, $A_3/N_{\ell+2}=-4(2y^3+7y^2-4y-140)/[y(y+2)(4y-7)]$, and $A_4/N_{\ell+2}=-560/y$.
+\end{itemize}
 
-\begin{table}[t]
+\subsection{Negative sign of the bare magnetic axial exchange}
+To prove the assertion in Remark~\ref{rem:notnative}, write the bare magnetic axial exchange for $\ell\ge 3$ as $N_\ell\sum_{j=\ell\pm 1}o_j a_j$ with $o_j=9z\alpha_{\max(j,\ell)}^2$ ($\alpha_n^2=(n^2-z)/(4n^2-1)$). Put $J=j(j+1)$, $v_n=(n^2-4)/(4n^2-1)$, $v=v_\ell$, and $w=v_{\ell+1}$. In the basis $(T_{\ell+1},T_{\ell-1})$, the two oriented currents have vectors $a=-2(J+\ell-4,\,v(J-\ell-5))^T$ and $b=2[\frac{L-J}{L-2}(\ell+2,\,-(\ell-1)v)^T-4(1,v)^T]$. Since $xT_n=T_{n+1}+v_nT_{n-1}$ and $N_n/N_{n-1}=v_n$, the Gram matrix of $D$ divided by $N_\ell$ is
+\[
+G_r = \begin{pmatrix} w(v_{\ell+2}+w-1) & w \\ w & (v+v_{\ell-1}-1)/v \end{pmatrix},
+\]
+and combining both magnetic placements gives $a_j=(b+a)^TG_ra/[8J(J-2)]$. With $E=(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)$,
+\begin{align*}
+a_{\ell-1} &= -\frac{(\ell-2)(\ell^5+3\ell^4+8\ell^3+12\ell^2-69\ell-135)}{\ell(\ell-1)E}, \\
+a_{\ell+1} &= -\frac{(\ell+3)(\ell^5+2\ell^4+6\ell^3+4\ell^2-76\ell+60)}{(\ell+1)(\ell+2)E}.
+\end{align*}
+Both numerators are strictly positive for all $\ell\ge 3$ (grouping $\ell^5-69\ell$ and $3\ell^4-135$ in the first, and $\ell^5-76\ell$ in the second), and $o_{\ell+1}>0$ for $m\neq 0$, making the exchange strictly negative. At $\ell=2$, the bare magnetic axial exchange evaluates to $-16m^2(9-m^2)/735$, which is strictly negative for $m=\pm 1,\pm 2$.
+
+\section{Complete Cubic Catalog Through 15PN, 14PN Binary Contacts, and 4D Verification}\label{app:catalog}
+Nominal post-Newtonian order is $(|\vec\ell|+3+n_B/2)$PN since $(\partial E)_\ell\sim m/d^{\ell+1}$ and $(\partial B)_\ell\sim v\,m/d^{\ell+1}$. For mixed sectors, let $o=(a+b-J)\bmod 2$, $s=(a+b-J-o)/2$, and let $[A_aB_b]_J$ be the STF spin-$J$ contraction with $s$ index pairs (plus one $\epsilon_{ijk}$ if $o=1$); then $C_J=[E_aE_b]_J\cdot[B_cB_d]_J$ is a minimal Cartesian basis. Tables~\ref{tab:pure}--\ref{tab:rnat} record all 12 sorted rank multisets with $|\vec\ell|\le 12$, all six surviving mixed sectors through 15PN, all balanced complex couplings $K_J$, and normalization-independent natural scales $R_{\rm nat}/M\in[0.71,0.97]$.
+
+\begin{table}[ht]
 \centering\scriptsize
-\caption{All 12 sorted rank multisets with $|\vec\ell|\le 12$ in the pure electric ($E^4$, through 15PN) and pure magnetic ($B^4$, through 17PN) sectors. By exact $SO(2)$ duality, $B^4$ has identical coefficients two PN orders higher; Cartesian bases match Ref.~\cite{Parra-Martinez:2026cub}.}
+\caption{All 12 sorted rank multisets with $|\vec\ell|\le 12$ in the pure electric ($E^4$, through 15PN) and pure magnetic ($B^4$, through 17PN) sectors. By Proposition~\ref{cor:so2}, $B^4$ has identical coefficients two PN orders higher; every pure-electric entry matches the ancillary file \texttt{coefficients.wl} of Ref.~\cite{Parra-Martinez:2026cub} in exact rational arithmetic (\texttt{verification/sec5\_reference\_ancillary.py}).}
 \label{tab:pure}
 \setlength{\tabcolsep}{4.5pt}
-\renewcommand{\arraystretch}{1.9}
+\renewcommand{\arraystretch}{1.85}
 \begin{tabular}{@{}lrrlll@{}}
 \toprule
 Ranks & $E^4$ & $B^4$ & Pure brackets $J:A_J$ & Cartesian coefficients & Sign \\
@@ -357,12 +651,12 @@ $3333$ & 15 & 17 & $0:\frac{7168}{10725},\; 2:-\frac{1344}{143},\; 4:\frac{41216
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[ht]
 \centering\scriptsize
-\caption{Complete catalog of all six nonzero mixed ($E^2B^2$) cubic Love sectors through 15PN. Listed values are real Wilson coefficients of $M^{\sum\ell_i+1}Q_J$ and $M^{\sum\ell_i+1}C_J$ ($C_J=[E_aE_b]_J\cdot[B_cB_d]_J$). No 13PN or 15PN mixed sectors exist.}
+\caption{Complete catalog of all six nonzero mixed ($E^2B^2$) cubic Love sectors through 15PN. Listed values are real Wilson coefficients of $M^{\sum\ell_i+1}Q_J$ and $M^{\sum\ell_i+1}C_J$ ($C_J=[E_aE_b]_J\cdot[B_cB_d]_J$). No 13PN or 15PN mixed sectors exist by Eq.~\eqref{eq:parityrule}.}
 \label{tab:mixed}
 \setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.9}
+\renewcommand{\arraystretch}{1.85}
 \begin{tabular}{@{}rllll@{}}
 \toprule
 PN & $(E_aE_b|B_cB_d)$ & $J$ & Real $Q_J$ coefficients & Minimal Cartesian $C_J$ coefficients \\
@@ -375,12 +669,12 @@ PN & $(E_aE_b|B_cB_d)$ & $J$ & Real $Q_J$ coefficients & Minimal Cartesian $C_J$
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[ht]
 \centering\footnotesize
 \caption{Balanced complex $SO(2)$-invariant couplings $K_J$ of $M^{\sum\ell_i+1}Q_J(\cW_a\cW_b|\bW_c\bW_d)$ through $|\vec\ell|\le 12$ (include conjugate once for unequal pairs), plus the $23|45$ control.}
 \label{tab:complex}
 \setlength{\tabcolsep}{7pt}
-\renewcommand{\arraystretch}{1.85}
+\renewcommand{\arraystretch}{1.8}
 \begin{tabular}{@{}lll@{}}
 \toprule
 $(\cW_a\cW_b|\bW_c\bW_d)$ & Admissible $J$ & Balanced couplings $K_J$ \\
@@ -402,12 +696,13 @@ $23|45$ & $(1,2,3,4,5)$ & $\big(0,\; \frac{128}{405405},\; \frac{512}{9009},\; -
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[ht]
 \centering\footnotesize
 \caption{Normalization-independent natural scales $R_{\rm nat}/M=|\hat k|^{1/(|\vec\ell|+1)}$ across all nonzero pure (13--15PN) and mixed (12--14PN) cubic sectors.}
 \label{tab:rnat}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lcrrr@{}}
+\toprule
 Sector & $(m_1,m_2,m_3,-m_{\rm out})$ & $\nu_{\rm sym}$ & Exact $\hat k$ & $R_{\rm nat}/M$ \\
 \midrule
 Mixed $22|22$ (12PN) & $(1,0,0,-1)$ & 1 & $-128/225$ & 0.939 \\
@@ -423,143 +718,33 @@ Pure $3333$ (15PN/17PN) & $(1,1,1,-3)$ & 6 & $-32/45$ & 0.974 \\
 \end{tabular}
 \end{table}
 
-\subsection{Closed-form infinite families \texorpdfstring{$(2,2;\ell,\ell)$}{(2,2;l,l)} and \texorpdfstring{$(2,2;\ell,\ell+2)$}{(2,2;l,l+2)}}
-Proved both by finite-width Gegenbauer/Racah reduction of the real kernels and directly from the Toda Hessian~\eqref{eq:KJfromToda} (with $N_\ell=\int_{-1}^1 T_\ell^2\,dx$), the balanced complex couplings collapse to
-\begin{align}\label{eq:introfam_body}
-(2,2;\ell,\ell)\;(\ell\ge 3):&\quad K_0=0, \qquad \frac{K_2}{N_\ell}=\frac{945(L-2)}{2(4L-15)(4L-3)}, \qquad \frac{K_4}{N_\ell}=-\frac{350}{3(4L-3)}, \nonumber\\
-(2,2;\ell,\ell+2)\;(\ell\ge 2):&\quad \frac{K_2}{N_{\ell+2}}=\frac{210}{4y-7}, \qquad \frac{K_4}{N_{\ell+2}}=-\frac{70}{y},
-\end{align}
-with $L=\ell(\ell+1)$ and $y=\ell(\ell+3)$ (while $(2,2;\ell,\ell+1)\equiv 0$ by parity). For the individual real sectors, with $D_L=(4L-15)(4L-3)$:
-\begin{itemize}
-\item \textbf{Diagonal ($\delta=0$, $\ell\ge 3$):} Pure $EEEE$ and $BBBB$ give $A_0/N_\ell=8(15L^3-62L^2+24L+360)/D_L$, $A_2/N_\ell=-2(165L^4-818L^3-3372L^2+7416L-23760)/(LD_L)$, and $A_4/N_\ell=-8(5L^4-4L^3+6936L^2-5976L+34560)/[27L(L-2)(4L-3)]$; $EE|BB$ shares $A_0$ and replaces $-3372L^2+7416L\to +4188L^2-7704L$ in $A_2$ and $+6936L^2-5976L\to -5664L^2+19224L$ in $A_4$; $EB|EB$ has $A_0=0$, $A_1/N_\ell=-40(L-6)(3L^2+7L+30)/(3LD_L)$, $A_2/N_\ell=7560(L-2)/D_L$, $A_3/N_\ell=20(13L^4-44L^3+24L^2-216L+2160)/[9L(L-2)D_L]$, $A_4/N_\ell=-5600/[3(4L-3)]$. (At $\ell=2$, pure brackets vanish while $A_{0,2,4}^{(EE|BB)}=(\frac{1024}{15},-\frac{3328}{15},\frac{4096}{135})$.)
-\item \textbf{Separated ($\delta=2$, $\ell\ge 2$):} Both pure and $EE|BB$ obey $A_2=-\frac{3y}{(2\ell-1)(2\ell+7)}A_4$ with $A_4^{\rm pure}/N_{\ell+2}=4(\ell-2)(\ell+5)(5y^2+64y+168)/[3\ell(\ell+1)(\ell+2)(\ell+3)]$ and $A_4^{(EE|BB)}/N_{\ell+2}=4(5y^2+14y+368)/[3(\ell+1)(\ell+2)]$; $EB|EB$ gives $A_2/N_{\ell+2}=1680/(4y-7)$, $A_3/N_{\ell+2}=-4(2y^3+7y^2-4y-140)/[y(y+2)(4y-7)]$, $A_4/N_{\ell+2}=-560/y$.
-\end{itemize}
+\paragraph{12PN conservative phase shift, 14PN circular-orbit contacts, and triaxial sign witnesses.} Holding the gravitational-wave luminosity at its Newtonian value $F_N=\frac{32}{5}\nu^2x^5$ and integrating $\dd^2\Psi/\dd\Omega^2=-2(\dd E/\dd\Omega)/F_N$ on Eq.~\eqref{eq:E12pn} gives the conservative-energy-only TaylorF2 phase shift $\delta\Psi_{F_N}(x)=-\frac{299}{3990}\nu^2(1-5\nu+5\nu^2)x^{19/2}=\Psi_N[-\frac{19136}{5985}\nu^3(1-5\nu+5\nu^2)x^{12}]$ ($\Psi_N=\frac{3}{128\nu}x^{-5/2}$; a complete 12PN waveform phase additionally requires the tidal radiative-flux correction). On quasicircular orbits, all five 14PN mixed contacts contribute per body $L_A/(m_A^{11}m_B^4v_\perp^2/r^{14})\allowbreak=-\frac{512}{24255}$ ($22|24$), $-\frac{1024}{24255}$ ($24|22$), $+\frac{256}{10395}$ ($22|33$), $+\frac{64}{1155}$ ($33|22$), and $+\frac{256}{17325}$ ($23|23$), with positive total $+\frac{11456}{363825}$. On triaxial quadrupoles, $\sgn\cL_{22|22}=\sgn(30\|\cM^{(3)}\|^2-7\|V\|^2)$, hitting $-\frac{1024}{42525}m_A^9$ at $E=\operatorname{diag}(1,-1,0)$, $B_{12}=B_{21}=1$, and $\sgn\cL_{22|33}=\sgn(161\|[E_2B_3]_4\|^2-50\|[E_2B_3]_2\|^2)$.
 
-\section{Leading 12PN Mixed Coupling in Binary Dynamics and Sign Cones}\label{sec:binary}
-\subsection{First-principles Weyl normalization and circular-orbit dynamics}
-On the stationary Minkowski matching background $h_{00}=-2\phi$, $h_{ij}=-2\phi\delta_{ij}$, $h_{0i}=A_i$ with $\nabla\times\mathbf{A}=\nabla a$ and $a=-2\beta$ (from Eq.~\eqref{eq:fermi}), direct computation of the linearized 4D Riemann/Weyl tensor with $\epsilon_{0123}=+1$ gives
-\begin{equation}\label{eq:weylmatch}
-E_{ij} = C_{0i0j} = \phi_{,ij}, \qquad B^W_{ij} = (*C)_{0i0j} = \tfrac{1}{2}a_{,ij} = -\beta_{,ij} = -B^\beta_{ij},
-\end{equation}
-with \emph{no factor of two} between the Weyl magnetic tensor $B^W_{ij}$ and the Fermi--Ernst Hessian $B^\beta_{ij}$ used in matching (the overall sign drops out of all $n_B$-even contacts). For a companion of mass $m_2$ at separation $\mathbf{r}=r\mathbf{n}$ ($\mathbf{n}=(\mathbf{z}_1-\mathbf{z}_2)/r$) moving with relative velocity $\mathbf{v}=\mathbf{v}_2-\mathbf{v}_1$ in body~1's instantaneous rest frame, Lorentz-pulling back the linearized Schwarzschild metric and boosting all four Weyl indices into the recipient's rest tetrad yields ($q=m_2/r^3$, $\mathbf{h}=\mathbf{n}\times\mathbf{v}$)
-\begin{equation}\label{eq:binaryfields}
-E_{ij} = q(\delta_{ij}-3n_in_j), \qquad B^W_{ij} = -6q\,n_{(i}h_{j)}, \qquad B^\beta_{ij} = \mathcal{B}^{\rm TP}_{ij} = +6q\,n_{(i}h_{j)},
-\end{equation}
-matching Taylor and Poisson~\cite{Taylor:2008xy} Eqs.~(3.9) and (7.9)--(7.11) in both magnitude and sign.
+\paragraph{Full 4D vacuum Einstein verification.} As an independent four-dimensional check of the 12PN sector, we reconstructed the full 4D stationary metric $g_{\mu\nu}$ and graviphoton $(A_u,A_\varphi)$ for $E_{2,1}^2B_{2,0}$ through cubic order (with $\beta^{(3)}_{\ell,2}$ obstructions $I_2=4864/315$, $\alpha_2=304/105$, $I_4=-1024/40425$, $\alpha_4=-16/165$, $I_6=0$, and exact zero quadratic NUT flux). Both $A_u,A_\varphi$ are completely analytic at $x=1$, and all ten components of $R^{(4D)}_{\mu\nu}[g]$ vanish identically through cubic order including all $\log(x+1)$ terms.
 
-Substituting Eq.~\eqref{eq:binaryfields} into the exact 12PN coupling
-\begin{align}\label{eq:12pnlag}
-\cL^{(2,2;2,2)}_{\rm tidal} &= m_A^9\left(-\frac{64}{6075}\,V_a V_a + \frac{128}{2835}\,\cM^{(3)}_{abc}\cM^{(3)}_{abc}\right) \nonumber\\
-&= \frac{32}{42525}\,m_A^9\Big[49(E\cdot E)(B\cdot B)+8(E\cdot B)^2-114\Tr(E^2B^2)\Big]
-\end{align}
-gives $(E\cdot E)(B\cdot B)=108q^4v_\perp^2$, $E\cdot B=0$, and $\Tr(E^2B^2)=45q^4v_\perp^2$, whence $(49\cdot 108 - 114\cdot 45)=162$ and $(32/42525)\cdot 162=64/525$ (with $v_\perp^2=v^2-(\mathbf{n}\cdot\mathbf{v})^2$). Summing over both black holes of masses $m_1,m_2$ ($M=m_1+m_2$, $\mu=M\nu$, $\nu=m_1m_2/M^2$, $X_A=m_A/M$, $S=m_1^9m_2^4+m_2^9m_1^4=M^{13}S_X$ with $S_X=\nu^4(1-5\nu+5\nu^2)$) gives the 12PN interaction Lagrangian and canonical Hamiltonian ($K=\frac{64}{525}S$):
-\begin{equation}\label{eq:LH12pn}
-\delta L_{12\rm PN} = \frac{64}{525}\,\frac{S}{r^{12}}\,v_\perp^2, \qquad \delta H_{12\rm PN} = -\frac{64}{525}\,\frac{S}{\mu^2 r^{12}}\,p_\perp^2.
-\end{equation}
-While $\delta H_{12\rm PN}<0$ at fixed canonical momentum (attractive at fixed angular momentum $J$), eliminating the shifted circular radius $r(\Omega)=r_0(1+\frac{10}{3}e_{r_0})$ from $\Omega^2=(M/r^3)(1+10e_r)$ ($e_r=K/(\mu r^{12})$) flips the sign of the gauge-invariant signed orbital energy $E(x)$ at fixed orbital frequency $x=(M\Omega)^{2/3}$: since $\delta L_{\rm circ}(\Omega)=KM/r_0^{13}\propto\Omega^{26/3}$, the Legendre relation $\delta E(\Omega)=(\Omega\partial_\Omega-1)\delta L_{\rm circ}=\frac{23}{3}\delta L_{\rm circ}$ yields
-\begin{equation}\label{eq:E12pn}
-E(x) = -\frac{M\nu x}{2} + \frac{1472}{1575}\,M\,\nu^4(1-5\nu+5\nu^2)\,x^{13}.
-\end{equation}
-Holding the gravitational-wave luminosity at its Newtonian value $F_N=\frac{32}{5}\nu^2 x^5$ and integrating $d^2\Psi/d\Omega^2 = -2(dE/d\Omega)/F_N$ gives the conservative-energy-only TaylorF2 phase shift
-\begin{equation}\label{eq:Psi12pn}
-\delta\Psi_{F_N}(x) = -\frac{299}{3990}\,\nu^2(1-5\nu+5\nu^2)\,x^{19/2} = \Psi_N\!\left[-\frac{19136}{5985}\,\nu^3(1-5\nu+5\nu^2)\,x^{12}\right],
-\end{equation}
-where $\Psi_N=\frac{3}{128\nu}x^{-5/2}$ (a complete 12PN waveform phase additionally requires the tidal radiative-flux correction). Thus, unlike all pure-electric cubic Love numbers (which vanish for coaxial Newtonian tides), the 12PN mixed quadrupolar coupling enters directly at its nominal PN order in ordinary quasicircular binary black-hole inspirals! All five 14PN mixed contacts are likewise activated on circular orbits, contributing per body $L_A/(m_A^{11}m_B^4 v_\perp^2/r^{14}) = -\frac{512}{24255}$ ($22|24$), $-\frac{1024}{24255}$ ($24|22$), $+\frac{256}{10395}$ ($22|33$), $+\frac{64}{1155}$ ($33|22$), and $+\frac{256}{17325}$ ($23|23$), with positive sum $+\frac{11456}{363825}$.
-
-\subsection{All-\texorpdfstring{$\ell$}{l} axisymmetric spectral positivity theorem and full 4D verification}
-While indefiniteness of couplings linear in a single multipole (such as $E_2^2B_2B_4$) is automatic under flipping that multipole, the biquadratic sectors $E_2^2B_\ell^2$ and $E_2^2E_\ell^2$ exhibit a striking universal positivity theorem on axisymmetric quadrupolar backgrounds.
-
-Rotate the unique axis of an axisymmetric quadrupole $E_2=q\operatorname{diag}(1,1,-2)$ to $z$, and expand the rank-$\ell$ profile $t_\ell=T_L n^L/\ell!=\sum_{m=-\ell}^\ell t_{\ell m}\sqrt{4\pi}Y_{\ell m}$ (so $\sum_m|t_{\ell m}|^2=\|T_L\|^2/[\ell!(2\ell+1)!!]$). Writing the fixed-rank action as $L_S=q^2M^{2\ell+5}\sum_{m=-\ell}^\ell w^S_{\ell m}|t_{\ell m}|^2$ for $S\in\{EE,EB\}$ (with $B_2^2E_\ell^2$ sharing $w^{EB}_{\ell m}$ by $SO(2)$ complement), using $P_2^2=\frac{1}{5}+\frac{2}{7}P_2+\frac{18}{35}P_4$ together with the diagonal moments $\langle P_2\rangle_{\ell m}=(L-3z)/(4L-3)$ and $\langle P_4\rangle_{\ell m}=3[35z^2-5(6L-5)z+3L(L-2)]/[4(4L-15)(4L-3)]$ ($L=\ell(\ell+1)$, $z=m^2$) yields the exact closed-form modal spectrum:
-\begin{theorem}[Axisymmetric Quadrupole Spectral Positivity]\label{thm:spectrum}
-At $\ell=2$, $w^{EE}_{2m}=0$ and $w^{EB}_{2m}=\frac{64}{945}z(4z-1)$. For all $\ell\ge 3$,
-\begin{equation}\label{eq:spectrum}
-w^S_{\ell m} = \frac{N_\ell\,z\,[P_S(L)-zR_S(L)]}{2L(L-2)(4L-15)(4L-3)^2},
-\end{equation}
-where
-\begin{align*}
-P_{EE}(L)&=75L^5-499L^4+5204L^3-4008L^2+17352L-4320,\\
-R_{EE}(L)&=5L^4-4L^3+6936L^2-5976L+34560,\\
-P_{EB}(L)&=75L^5-499L^4-2356L^3+13632L^2+12312L-4320,\\
-R_{EB}(L)&=5L^4-4L^3-5664L^2+19224L+34560.
-\end{align*}
-In terms of $u=L-12\ge 0$, both affine endpoints $P_S(12+u)$ and $(P_S-LR_S)(12+u)$ have strictly positive coefficients for $S\in\{EE,EB\}$. Consequently, on any axisymmetric quadrupolar background, $w^{EB}_{\ell m}>0$ iff $m\neq 0$ for \textbf{all $\ell\ge 2$}, and $w^{EE}_{\ell m}>0$ iff $m\neq 0$ for \textbf{all $\ell\ge 3$}, with $m=0$ the unique zero mode. Uniformly in $|m|\le\ell$, $w^S_{\ell m}/N_\ell=(z/128)[75-5z/L+O(L^{-1})]$ (hence $\sim 75\pi m^2 4^{-\ell}/128$ at fixed $m\neq 0$).
-\end{theorem}
-For $\ell=2$, Eq.~\eqref{eq:spectrum} reduces in Cartesian components to the explicit sum of squares $49(E\cdot E)(B\cdot B)+8(E\cdot B)^2-114\Tr(E^2B^2)=q^2[18(B_{12}^2+B_{13}^2)+90(B_{22}-B_{33})^2+360B_{23}^2]\ge 0$, confirming immediately why every single-companion Newtonian binary lies in the positive-$\cL$ cone. Negative $\cL$ in both mixed $E_2^2B_\ell^2$ and globally indefinite pure-electric sectors such as $2244$ strictly requires a \emph{triaxial} quadrupole $E_2$ (for 12PN, $\sgn\cL_{22|22}=\sgn(30\|\cM^{(3)}\|^2-7\|V\|^2)$, hitting $-\frac{1024}{42525}m_A^9$ at $E=\operatorname{diag}(1,-1,0)$, $B_{12}=B_{21}=1$; for 14PN $E_2^2B_3^2$, $\sgn\cL_{22|33}=\sgn(161\|[E_2B_3]_4\|^2-50\|[E_2B_3]_2\|^2)$).
-
-\paragraph{Mechanism: coaxial null space, chiral-block indefiniteness, and post-radial two-square norm.} Theorem~\ref{thm:spectrum} connects directly to our structural results while sharply bounding what can be read off prior to radial integration:
-\begin{itemize}
-\item \emph{Geometric origin of the $m=0$ null space:} By Theorem~\ref{thm:coaxial}(b), every coaxial balanced contraction vanishes identically, explaining directly why $m=0$ is a null eigenvector of \emph{both} $E_2^2E_\ell^2$ and $E_2^2B_\ell^2$ (so coaxial Newtonian electric tides sit in the null space, while transverse gravitomagnetic tides from companion motion activate $m\neq 0$ modes).
-\item \emph{Indefiniteness of the isolated chiral block and native diagrams:} Positivity is \emph{not} inherited from a native positive-norm factorization of the off-shell Toda Hessian $Q_F$. Even after radial integration, the isolated opposite-chirality block $(22|\ell\ell)$ is \emph{indefinite} for every $\ell\ge 3$:
-\begin{equation}\label{eq:chiralindef}
-\frac{w_{22|\ell\ell}}{N_\ell} = \frac{315z(3L-1-5z)}{(4L-15)(4L-3)^2},
-\end{equation}
-which is positive at $|m|=1$ and negative at $|m|=\ell$ (e.g., $(0,\frac{14}{99},\frac{28}{99},-\frac{14}{33})$ at $\ell=3$). Likewise, decomposing the physical real blocks into native (direct, polar, axial) Toda diagrams shows competing signs---e.g., at $(2,1)$ in $EB$, $(-\frac{256}{147},\frac{4672}{2205},-\frac{128}{735})$, and at $(3,0)$, direct and polar cancel identically ($\pm\frac{50816}{4764375}$ for $EE$, $\mp\frac{306304}{4764375}$ for $EB$); for all $\ell\ge 3$ and $m\neq 0$, the bare axial exchange is strictly positive in $EE$ and strictly \emph{negative} in $EB$.
-\item \emph{Exact post-radial two-square angular norm:} Once the signed radial integrals and all chirality placements of the physical $EE$ or $EB$ block are combined (using Theorem~\ref{thm:coaxial}(b) to eliminate $J=0$), the fixed-rank action for any real rank-$\ell$ profile $V$ ($\ell\ge 3$) factorizes identically as a positive-coefficient sum of two squared angular operators:
-\begin{equation}\label{eq:twosquare}
-w_S[V] = N_\ell\Big(c_+^S\|\Pi_{\ell+1}\{P_2,V\}\|^2 + c_{\rm rot}^S\|\partial_\varphi^2 V\|^2\Big),
-\end{equation}
-where $\{P_2,V\}=\pm 3\cos\theta\,\partial_\varphi V$, $\Pi_{\ell+1}$ projects onto spin $\ell+1$, and both rational weights $c_+^S(\ell),c_{\rm rot}^S(\ell)$ have strictly positive numerator and denominator coefficients in $\ell-3$ (except $c_{\rm rot}^{EE}(3)=0$, reducing pure-electric $2233$ to a single projected Poisson-bracket square). Thus $\Pi_{\ell+1}\{P_2,V\}$ controls every $m\neq 0$ mode while both terms annihilate $m=0$.
-\end{itemize}
-
-As an independent 4D check of the 12PN sector, we reconstructed the full 4D stationary metric $g_{\mu\nu}$ and graviphoton $(A_u,A_\varphi)$ for $E_{2,1}^2B_{2,0}$ through cubic order (including $\beta^{(3)}_{\ell,2}$ with $I_2=4864/315$, $\alpha_2=304/105$, $I_4=-1024/40425$, $\alpha_4=-16/165$, $I_6=0$, and exact zero quadratic NUT flux). Both $A_u,A_\varphi$ are completely analytic at $x=1$, and all ten components of $R^{(4D)}_{\mu\nu}[g]$ vanish identically through cubic order including all $\log(x+1)$ terms.
-
-\section{Degree-Five (\texorpdfstring{$d=5$}{d=5}) Quartic Tides: All-Multipole Zero Running, Toda Feedback, and Matching Audit}\label{sec:quartic}
-By Corollary~\ref{cor:so2}, the lowest chiral bidegree capable of breaking $SO(2)$ is $d=5$ ($n=4$): $(3,2)+(2,3)$, i.e., $\cW^3\bW^2+\text{c.c.}$, whose real $T$-even components are $E^5$, $E^3B^2$, and $EB^4$. Analyzing $n=4$ resolves both whether quartic Love numbers run logarithmically~\cite{Bucciotti:2026ydb} and how the vanishing auxiliary Toda pairing $[\mathcal{I}_F]_3=0$ relates to physical matching.
-
-\subsection{All-multipole theorem: zero fourth-order decaying logarithm (Mechanism 1)}
-Write $p=x^2-1$, $Z=\log(x+1)$, and decompose any fourth-order scalar master source (electric $\phi^{(4)}_\ell$ or magnetic $\beta^{(4)}_\ell$, $\ell\ge 2$) as $S=S_1 Z+S_0$. Solving $\mathcal{L}_\ell P=S_1$ for the polynomial forced-log profile $P$ multiplying the renormalized cubic tide and setting $R=S_0-2(x-1)P'-P$ gives the exact decaying-logarithm diagnostic
-\begin{equation}\label{eq:dlog}
-\big(p\,\Wr[T_\ell, y-PZ]\big)' = T_\ell R \qquad\Longrightarrow\qquad [D_\ell\log x]\,y = -[x^{-1}]\,T_\ell R,
-\end{equation}
-invariant under adding homogeneous polynomials to $P$.
-
-\begin{theorem}[All-Multipole Zero Fourth-Order Running]\label{thm:d5norun}
-Start from any finite collection of stationary linear tides of ranks $\ell_i\ge 2$ on Schwarzschild, their canonical polynomial quadratic solutions, and the fixed-charge nonrotating cubic solution analytic at the physical horizon $x=1$ (with no analyticity assumed at $x=-1$, allowing arbitrary nonzero cubic Love obstructions $I_k^{(3)}$). Then for every physical scalar output $\ell\ge 2$ (electric or magnetic), there exists a polynomial $P$ solving $\mathcal{L}_\ell P=S_1$ such that
-\begin{equation}\label{eq:TlRpoly}
-T_\ell R \in \mathbb{C}[x], \qquad\text{and hence}\qquad [D_\ell\log x]\,y = -[x^{-1}]\,T_\ell R = 0.
-\end{equation}
-Moreover, the absence of running holds term-by-term for arbitrary independent cubic decaying amplitudes $c_k D_k(x)$ (Mechanism~1), not via a special cancellation among Schwarzschild's cubic coefficients.
-\end{theorem}
-
-\begin{proof}
-\emph{Free-decayer parity (Mechanism 1):} For any homogeneous radial solutions $f,g$ of ranks $k,a$ (with electric metric $q_f=-4(f'+2xf/p)/(L_k-2)$, $pq_f'=-4f$, and $H_2=h_1=0$), the Gaunt-stripped quadratic master kernels are $S_{EE\to\phi}=A+4(fg)'-L_aq_fg-L_kq_gf$, $S_{BB\to\phi}=A-8(fg)'$, and $S_{EB\to\beta}=-(pq_eb')'+(4q_e/p+8e')b$ (where $A=H'/2-xH/p+2V/L$). Every kernel reverses the radial parity of the product of its inputs. Since $D_k(x)$ has parity $(-1)^{k+1}$ at infinity while $T_a$ has parity $(-1)^a$ and scalar Gaunt factors require $k+a+\ell$ even, $T_\ell S[D_k,T_a]$ is an \emph{even} Laurent series at infinity, so its $x^{-1}$ residue vanishes identically for every $(k,a,\ell)$.
-
-\emph{Full horizon-regular cubic branch (endpoint polynomiality):} Because canonical orders $1,2$ are reflection-covariant polynomials, reflecting the $x=+1$ horizon-regular cubic branch across $x\mapsto -x$ yields a second local cubic solution smooth at $x=-1$. Interpolating the regular values at $x=\pm 1$ by an affine polynomial $u$ leaves a $p$-divisible cubic residual whose only resonance is $T_k$; since $p\partial_x^2$ intertwines the ordinary and order-2 associated Legendre operators, the full horizon-regular cubic profile takes the exact form $y_k^{(3)}=\alpha_k T_k Z + B_k(x) + b_k/(x+1)$ ($B_k\in\mathbb{C}[x]$, with rational low magnetic modes for $k=0,1$ and polynomial polar $k=0,1$ in $K=0$ gauge). Consequently, $S_1$ is the quadratic interaction of $\alpha_k T_k$ with linear tides, giving polynomial $P$. At $x=+1$, radial ADM endpoint counting bounds $S_0=O((x-1)^{-1})$. At $x=-1$, replacing the cubic fields temporarily by the reflected smooth branch gives the same $O((x+1)^{-1})$ bound; the difference is a sum of the bilinear kernels above evaluated on one regular tide $g=O(h)$ ($h=x+1$) and one homogeneous singular difference $f=O(h^{-1})+O(h\log|h|)$, $q_f=O(h^{-1})+O(\log|h|)$ (whose would-be double poles in $f'+2xf/p$ cancel). Inspecting $S_{EE},S_{BB},S_{EB}$ shows the rational part of the difference is at worst $O(h^{-1})$ at $x=-1$ as well. Multiplying $R=S_0-2(x-1)P'-P$ by $T_\ell=O(p)$ cancels all possible simple poles at $x=\pm 1$, proving $T_\ell R\in\mathbb{C}[x]$ and hence $[D_\ell\log x]\,y=0$.
-\end{proof}
-
-Theorem~\ref{thm:d5norun} elevates the non-renormalization of fourth-order Love numbers from a case-by-case check to a general EFT operator-mixing constraint, directly resolving the open running question raised in Ref.~\cite{Bucciotti:2026ydb} in the presence of nonzero cubic Love couplings (extending the minimal-coupling non-renormalization analysis of Ref.~\cite{Parra-Martinez:2025bcu}):
-\begin{corollary}[Vanishing Fourth-Order EFT RG Mixing]\label{cor:rgmix}
-Let $C_B^{(4)}$ denote the finite Wilson coefficients of arbitrary stationary cubic ($d=4$) electric and magnetic tidal operators (ranks $\ell_i\ge 2$) inserted alongside the canonical polynomial orders $1,2$ and fixed-charge, zero-NUT, nonrotating horizon-regular cubic fields. Then the cubic-induced contribution to the fourth-order ($d=5$) beta functions vanishes identically for every physical electric and magnetic output multipole $\ell\ge 2$,
-\begin{equation}\label{eq:rgmix}
-\beta_A^{(5)}\big|_{C^{(4)}} = \sum_B \gamma^{(5\leftarrow 4)}_{AB}\,C_B^{(4)} = 0 \qquad \forall\, C_B^{(4)} \quad\Longrightarrow\quad \gamma^{(5\leftarrow 4)}_{AB} = 0.
-\end{equation}
-Because the cancellation holds term-by-term for arbitrary independent cubic decaying amplitudes $c_k D_k(x)$, it is a universal property of the fourth-order propagation and mixing map, completely independent of the specific numerical values of Schwarzschild's cubic Love numbers.
-\end{corollary}
-
+\section{Degree-Five (\texorpdfstring{$d=5$}{d=5}) Boundary Feedback and Matching Audit}\label{app:d5audit}
 Theorem~\ref{thm:d5norun} has been verified directly on full-rank angular bases of 16PN $E_2^3E_3^2$ and every time-even all-quadrupolar sector ($E_2^5,E_2^3B_2^2,E_2B_2^4$), as well as higher-rank controls $E_{21}^2E_{31}^2\to\phi_{44}$, $E_{20}E_{31}^3\to\phi_{33}$, and the magnetic-dipole control $E_{21}^2E_{3,-2}B_{20}\to\beta_{30}$ (enforcing the geometric zero-NUT horizon period $\langle(1+K_h)e^{-2\phi_h}\beta_x(1)/\sqrt{1+H_{2h}}\rangle_{S^2}=0$ on every $m=0$ odd-magnetic subkey): in every case $T_\ell R$ is explicitly polynomial with denominator $1$ despite large nonzero cubic obstructions.
 
-\subsection{Toda boundary feedback, cubic-free real tides, and finite matching audit}
-Theorem~\ref{thm:d5norun} establishes zero logarithmic running, but does \emph{not} fix finite $d=5$ Wilson coefficients. Three exact calculations sharpen the matching boundary:
+While Theorem~\ref{thm:d5norun} proves zero logarithmic running, three exact calculations delimit finite $d=5$ matching:
 \begin{enumerate}
-\item \textbf{Exact $p=3$ Toda boundary feedback identity:} Expanding the exact Lagrange identity~\eqref{eq:IF} to order $p=3$ in the self-dual background (where $[\mathcal{I}_F]_3=0$ by radial--angular parity, while $Z_0,Z_1$ and the boundary vertices vanish at $x=\pm 1$ for polynomial Toda data) yields the exact feedback identity
+\item \textbf{Exact $p=3$ Toda boundary feedback identity:} Expanding~\eqref{eq:IF} to order $p=3$ in the self-dual background (where $[\mathcal{I}_F]_3=0$ by radial--angular parity, while $Z_0,Z_1$ and lower boundary vertices vanish at $x=\pm 1$) yields
 \begin{equation}\label{eq:todafeedback}
-[W(b_0,Z_3)]_{-1}^{+1} = -[W(b_1,Z_2)]_{-1}^{+1}, \qquad W(b,Z):=\langle b Z_x - b_x Z\rangle_{S^2}.
+[W(\beta_0,Z_3)]_{-1}^{+1} = -[W(\beta_1,Z_2)]_{-1}^{+1}, \qquad W(\beta,Z):=\langle\beta Z_x-\beta_x Z\rangle_{S^2}.
 \end{equation}
-Thus zero auxiliary pairing does \emph{not} imply zero bare fourth-order Wronskian once $Z_2$ carries a cubic Love response! Evaluating Eq.~\eqref{eq:todafeedback} explicitly on all-quadrupole tides ($W_{21}=t$, $\bar W_{2,-1}$, test $\bar W_{2,-2}$) gives $j=2,4$ lower pairings $(-\frac{41984}{525},\frac{16384}{8085})$ weighted by endpoint slope ratios $(-\frac{12}{7},-\frac{4}{5})$, yielding $[W(b_1,Z_2)]_{-1}^{+1}=+\frac{782336}{5775}$ and $[W(b_0,Z_3)]_{-1}^{+1}=-\frac{782336}{5775}\neq 0$.
-\item \textbf{Exact exhaustion of $x^{-\ell-1}$ three-metric tails and scalar reciprocity failure:} At $n=4$, the $\mathbb{Z}_2^S$ parity forbids the analytic minimal point-mass EFT from generating $x^{-\ell-1}$ in $(H_2^{(4)},K^{(4)})$, while permitting dressed cubic-Love insertions with $J-J_v\in\{0,2\}$ extra powers of $M$. Direct propagation of the parity-breaking cubic Love mode $(I_k/2)D_k(x)$ (including the induced $\phi$ in $K'$) accounts for \textbf{100\% of the full GR $(H_2^{(4)},K^{(4)})$ tails at $x^{-\ell-1}$} across all three audited channels (Table~\ref{tab:d5}). Crucially, a new homogeneous quartic scalar $cD_\ell$ produces $H_2=0$ and $\delta K=\frac{4c}{(2\ell+1)(\ell+2)}x^{-\ell-2}+O(x^{-\ell-4})$---one power later, where the analytic minimal metric \emph{is} allowed by $\mathbb{Z}_2^S$! Meanwhile, exchanging rank-$L$ input and output harmonics at fixed $E_{21}^3$ falsifies reading raw scalar $x^{-\ell-1}$ tails as local quintic Love numbers:
+On all-quadrupole tides ($\cW_{21}=t$, $\bW_{2,-1}$, test $\bW_{2,-2}$), $j=2,4$ lower pairings $(-\frac{41984}{525},\frac{16384}{8085})$ weighted by endpoint slope ratios $(-\frac{12}{7},-\frac{4}{5})$ give $[W(\beta_1,Z_2)]_{-1}^{+1}=+\frac{782336}{5775}$ and $[W(\beta_0,Z_3)]_{-1}^{+1}=-\frac{782336}{5775}\neq 0$.
+\item \textbf{Exhaustion of $x^{-\ell-1}$ three-metric tails and scalar reciprocity failure:} At $n=4$, $\mathbb{Z}_2^S$ parity forbids the analytic minimal point-mass EFT from generating $x^{-\ell-1}$ in $(H_2^{(4)},K^{(4)})$, while permitting dressed cubic-Love insertions with $J-J_v\in\{0,2\}$ extra powers of $M$. Direct propagation of the cubic Love mode $(I_k/2)D_k(x)$ accounts for 100\% of the full GR $(H_2^{(4)},K^{(4)})$ tails at $x^{-\ell-1}$ across all three audited channels (Table~\ref{tab:d5}). By contrast, a new homogeneous quartic scalar $cD_\ell$ enters at $H_2=0$, $\delta K=\frac{4c}{(2\ell+1)(\ell+2)}x^{-\ell-2}+O(x^{-\ell-4})$, where the analytic minimal metric is allowed by $\mathbb{Z}_2^S$. Exchanging rank-$L$ input and output harmonics at fixed $E_{21}^3$ falsifies reading raw scalar $x^{-\ell-1}$ tails as local quintic couplings:
 \begin{equation}\label{eq:recip}
 10A_E - B_E = -\frac{551264}{32175} \neq 0 \quad (E_3,E_3), \qquad 4A_B - B_B = -\frac{23872}{231} \neq 0 \quad (B_2,B_2).
 \end{equation}
-\item \textbf{Exact ranks of cubic-free real tides:} On any cubic-free configuration ($I^{(3)}\equiv 0$), all fields through $n=4$ are purely polynomial. Using the binary-form correspondence (where $[E_2E_3]_4$ is the first transvectant $(f,g)^{(1)}\propto (f^3/g^2)'$, independently confirmed by the exact cubic obstruction determinant $\frac{2^{65}7^{10}}{3^{18}5^{11}11^7}b^4(a^2-16b^2)^4(a^2+48b^2)$), we prove that \emph{real} cubic-free electric pairs $(E_2,E_3)$ are strictly coaxial only (no real pair has $[E_2E_3]_4=0$ with $[E_2E_3]_2\neq 0$), probing rank $1/4$ of $E_2^3E_3^2$. For mixed $E_2^3B_2^2$, the simultaneous $V_2\oplus V_4$ cubic kernel is precisely $B_2=cE_2$ (including triaxial $E_2$ with $\Tr E_2^3\neq 0$), whose test-leg derivatives have rank $2/3$ with unique blind invariant $-9F_0-3F_2+11F_4$. Note that ``rank $2/3$'' quantifies the information span of cubic-free probes (and pinpoints the $B_2\not\propto E_2$ direction needed to close the minimal mixed sector), not a determination of two finite Wilson coefficients without a common regulated subtraction.
+\item \textbf{Ranks of cubic-free real tides:} On any cubic-free configuration ($I^{(3)}\equiv 0$), all fields through $n=4$ are purely polynomial. By the binary-form correspondence (where $[E_2E_3]_4$ is the first transvectant $(f,g)^{(1)}\propto(f^3/g^2)'$, confirmed by the cubic obstruction determinant $\frac{2^{65}7^{10}}{3^{18}5^{11}11^7}b^4(a^2-16b^2)^4(a^2+48b^2)$), real cubic-free electric pairs $(E_2,E_3)$ are strictly coaxial only, probing rank $1/4$ of $E_2^3E_3^2$. For mixed $E_2^3B_2^2$, the simultaneous $V_2\oplus V_4$ cubic kernel is $B_2=cE_2$ (including triaxial $E_2$), whose test-leg derivatives have rank $2/3$ with unique blind invariant $-9F_0-3F_2+11F_4$.
 \end{enumerate}
-Determining whether the finite $d=5$ Wilson coefficients vanish or break $SO(2)$ therefore requires a common regulated $D$-dimensional subtraction of the analytic minimal plus dressed cubic worldline fields (including $(D-3)$-form gravitomagnetic extensions and evanescent $O(D-4)$ numerator terms over resonance poles), which constitutes a well-defined separate program beyond our 4D framework.
 
-\begin{table}[t]
+\begin{table}[ht]
 \centering\footnotesize
-\caption{Exact fourth-order ($d=5$) non-axisymmetric probes (unnormalized harmonics). Every decaying logarithm vanishes ($T_\ell R\in\mathbb{C}[x]$); scalar reciprocity fails (Eq.~\eqref{eq:recip}); and all three audited $x^{-\ell-1}$ three-metric tails $(H_2^{(4)},K^{(4)})$ are 100\% exhausted by $J-J_v=0$ plus $J-J_v=2$ propagation of the matched cubic decayers $(I_k/2)D_k$.}
+\caption{Exact fourth-order ($d=5$) non-axisymmetric probes (unnormalized harmonics). Every decaying logarithm vanishes ($T_\ell R\in\mathbb{C}[x]$); scalar reciprocity fails (Eq.~\eqref{eq:recip}); and all three audited $x^{-\ell-1}$ three-metric tails $(H_2^{(4)},K^{(4)})$ are 100\% exhausted by $J-J_v=0$ plus $J-J_v=2$ propagation of matched cubic decayers $(I_k/2)D_k$.}
 \label{tab:d5}
 \setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.9}
+\renewcommand{\arraystretch}{1.85}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
 Probe & Output & Raw scalar $x^{-\ell-1}$ & Full GR $(H_2,K)$ at $x^{-\ell-1}$ ($=\text{cubic }D_k\text{ prop.}$) & $[D_\ell\log x]$ \\
@@ -573,11 +758,6 @@ $B_{21}^2 B_{2,-1}^2$, $E_{21}^2 E_{2,-1}^2$ & $\phi_{2,0}$ & $0$ & $(0,0)$ & $0
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{Code Availability and Outlook}\label{sec:verify}
-All symbolic derivations, exact rational radial kernels, catalog tables, 4D vacuum Einstein checks, binary dynamics calculations, and degree-five ($d=5$) no-running and matching audits reported in this paper are publicly available in the companion repository \url{https://github.com/juliandzzz/bh-cubic-love}, built on the open-source \texttt{SymRS} computer algebra system (\url{https://github.com/juliandzzz/symrs}). Every theorem and numerical coefficient in Sections~\ref{sec:toda}--\ref{sec:quartic} can be independently reproduced in exact rational arithmetic via the repository's self-contained verification runner \path{verification/verify_all.py}.
-
-Our framework unifies self-dual gravitational integrability with nonlinear black-hole tidal response around three core pillars: the Toda equation eliminates all $(d,0)$ and $(d-1,1)$ Love vertices to all orders and enforces exact cubic $SO(2)$ duality; its affine transverse Hessian generates all balanced cubic couplings and underlies all-rank monopole/dipole orthogonality, coaxial electromagnetic Ernst/Toda vanishing, and universal electromagnetic stretched vanishing; and fourth-order ($d=5$) tides exhibit zero logarithmic running and vanishing cubic-to-quartic RG mixing for arbitrary multipoles and arbitrary independent cubic Love coefficients. Physically, the leading 12PN mixed coupling enters directly into quasicircular binary black-hole dynamics inside a strictly positive axisymmetric spectral cone. Executing the regulated $D$-dimensional fourth-order EFT subtraction to settle finite $d=5$ $SO(2)$ breaking, computing the 12PN tidal radiative flux for the full waveform phase, and extending the Toda truncation to spinning Kerr and charged Reissner--Nordstr\"om black holes are prime directions for future work.
 
 \begin{thebibliography}{99}
 \bibitem{Fang:2005qq} H.~Fang and G.~Lovelace, ``Tidal coupling of a Schwarzschild black hole and circularly orbiting moon,'' \emph{Phys.\ Rev.\ D} \textbf{72} (2005) 124016 [\texttt{gr-qc/0505156}].

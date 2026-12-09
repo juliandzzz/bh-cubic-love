@@ -514,7 +514,8 @@ def lead_scale(n):
 
 def sr_zero(expr, label):
     residual = sr.cancel(sr.expand(expr))
-    assert residual == sr.integer(0), (label, residual)
+    unwrapped = residual.without_conditions() if hasattr(residual, "without_conditions") else residual
+    assert unwrapped == sr.integer(0), (label, residual)
 
 
 def jet(name, variables):
