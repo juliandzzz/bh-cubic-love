@@ -486,7 +486,7 @@ def make_fig1_chiral_bidegree(out_pdf, preview_png=None):
         arrowprops={'arrowstyle': '->', 'color': '#D55E00', 'lw': 1.05, 'connectionstyle': 'arc3,rad=-0.22'},
     )
     ax.annotate(
-        'First charged pair\n' + r'$Q=\pm 1$ ($d=5$)' + '\nZero log running\n(Thm. 4.8)',
+        'Permitted charged pair\n' + r'$Q=\pm 1$ ($d=5$)' + '\nZero log running\n(Thm. 4.8)',
         xy=(-1.24, 4.92), xytext=(-8.45, 3.85),
         ha='left', va='center', fontsize=7.5, color='#005A42', linespacing=1.25,
         bbox={'boxstyle': 'round,pad=0.30', 'fc': '#F1FBF7', 'ec': '#009E73', 'lw': 0.9},
