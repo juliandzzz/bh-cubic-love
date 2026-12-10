@@ -19,6 +19,7 @@ def main():
     verify_product_algebra()
     verify_residue_algebra()
     verify_local_identities()
+    verify_factored_dipole_proof()
     print(
         "PASS SymRS all-rank pole identities, direct inverse transfer, zero singlet bulk, "
         "dipole boundary primitive and diagonal normalizations",
@@ -203,6 +204,151 @@ def verify_local_identities():
         delta(primitive) - D * sum(jets.dipole_parts()),
         "dipole smooth integrand is an exact derivative",
     )
+
+
+def verify_factored_dipole_proof():
+    """Certify every intermediate step of the factored Lemma 4.4 proof in SymRS."""
+    r, k = sr.symbols("r k")
+    jets = Jets(r, k)
+    x, D, p, q, u, v = jets.x, jets.D, jets.p, jets.q, jets.u, jets.v
+    delta = jets.delta
+    G = k * k - 1
+
+    # 1. Compact Wronskian & bilinear definitions match original polynomials.
+    B_r = poly(-(p * delta(q) - delta(p) * q))
+    rp, ku = q - x * p, v - x * u
+    B_orig = (r - 1) * rp**2 - 2 * x * rp * p - (r + 1) * D * p * p
+    zero(B_r - B_orig, "B_r Wronskian identity")
+    zero(delta(D * B_r) + 2 * r * D * D * p * q, "Legendre Green (D B_r)' = -2r D f_a f_{a+1}")
+
+    X = u * v
+    Y = (k + 1) * u * u + (k - 1) * v * v
+    T = (k + 1) * u * u - (k - 1) * v * v
+    V = poly(-3 * x * T + (2 - (k * k + 5) * D) * X)
+    Z = poly(G * (x * (k * Y + T) + ((k * k - 7) * D - 2 * (k * k + 1)) * X))
+    V_orig = (
+        3 * (k - 1) * x * ku**2
+        + (k * k + 7 - (k * k - 6 * k + 11) * x * x) * ku * u
+        + x * (k * k - 3 * k + 4 - (k * k - 3 * k + 8) * x * x) * u * u
+    )
+    zero(V - V_orig, "compact bilinear V")
+    zero(Z - jets.direct_primitive(), "compact bilinear Z")
+
+    # 2. Closed 3D differential module for (X, Y, T) and direct source S_0 = L Z.
+    zero(delta(X) - (-T - 2 * x * X), "delta(X)")
+    zero(delta(Y) - (-2 * x * Y - 2 * k * x * T), "delta(Y)")
+    zero(delta(T) - (4 * G * X - 2 * x * T - 2 * k * x * Y), "delta(T)")
+    dZ_over_G = 8 * k * k * x * X - k * (3 * D + 4) * Y - 3 * (k * k - 2) * D * T
+    zero(delta(Z) - G * dZ_over_G, "delta(Z)/G")
+    S0_over_G = 6 * x * (k * (k * k - 3) * Y + 2 * T) - 4 * (k * k - 3) * (3 * k * k - 2) * X
+    zero(delta(delta(Z)) + 2 * x * delta(Z) - D * G * S0_over_G, "S_0 = (D d_x^2 + 4x d_x) Z")
+
+    # 3. Universal antisymmetrized 5-term Phi^- table on independent Casimirs & jets.
+    A, Bs, C, Es, f, df, h, dh, g, dg, j, dj = sr.symbols("A Bs C Es f df h dh g dg j dj")
+    al, be = C - 2, Es - 2
+    Xc, Xs = C * al, Es * be
+    # On Legendre derivatives, delta(y) = D y', delta(dy) = (L_y y - 2x dy).
+    d_vars = (x, f, df, h, dh, g, dg, j, dj)
+    # On Legendre derivatives, (D f)'' = L f => D(D f')' = (L - 2) D f - 2 x (D f').
+    d_rhs = (
+        D,
+        df,
+        (A - 2) * D * f - 2 * x * df,
+        dh,
+        (Bs - 2) * D * h - 2 * x * dh,
+        dg,
+        (C - 2) * D * g - 2 * x * dg,
+        dj,
+        (Es - 2) * D * j - 2 * x * dj,
+    )
+
+    def d_ind(expr):
+        return poly(sum(rhs * sr.diff(expr, var) for var, rhs in zip(d_vars, d_rhs, strict=True)))
+
+    def phi_five(Av, Bv, Cv, Ev, fv, dfv, hv, dhv, gv, dgv, jv, djv):
+        """Five individual terms of Phi(f,h;g,j) in (W, dg, dj) = (D W_x, D g', D j') variables."""
+        # U_i = -2 D f, l_i = -(C-2) D g, b_i = -D g' = -dg, t_i = -2 g - 2 x dg.
+        a_i, a_l = -2 * fv, -2 * hv
+        ap_i = 2 * x * a_i + d_ind(a_i)
+        up_i = 2 * x * (-(Cv - 2) * gv) + d_ind(-(Cv - 2) * gv)
+        b_i, b_l = -dgv, -djv
+        t_i = -2 * gv - 2 * x * dgv
+        B_i, B_l = a_i * b_i, a_l * b_l
+        w_i = a_i * up_i - ap_i * (-(Cv - 2) * gv)
+        X_l = Ev * (Ev - 2)
+        fg_l = hv * jv
+        v1_l = 2 * X_l * D * fg_l
+        v1p_l = 2 * X_l * (2 * x * fg_l + d_ind(fg_l))
+        v2_l = 2 * X_l * ((Bv + Ev - 2) * D * fg_l + 2 * dhv * djv)
+        M1_l = 2 * X_l * ((Ev + 2 * Bv - 6) * D * hv * djv + 3 * (Ev - 2) * D * dhv * jv - 12 * x * dhv * djv)
+        # Check M1_l matches Bv*Ev*W(U_l, l_l) - 2*Bv*X_l*(U_l*b_l) + W(D, v2_l).
+        ap_l = 2 * x * a_l + d_ind(a_l)
+        up_l = 2 * x * (-(Ev - 2) * jv) + d_ind(-(Ev - 2) * jv)
+        w_l = a_l * up_l - ap_l * (-(Ev - 2) * jv)
+        zero(D * (Bv * Ev * w_l - 2 * Bv * X_l * B_l) + (d_ind(v2_l) - 2 * x * v2_l) - M1_l, "M1_l formula")
+        # Five exact unscaled terms of Phi(f, h; g, j).
+        t1 = (X_l * (w_i + 2 * Av * B_i) * D * B_l - B_i * M1_l) / 2
+        z_comb = v2_l + (Cv - Av) * v1_l
+        t2 = b_i * (a_i * d_ind(z_comb) - ap_i * z_comb) / 2
+        t3 = 2 * d_ind(ap_i) * (-(Cv - 2) * gv) * v1_l
+        t4 = -D * a_i * up_i * v1p_l
+        t5 = -t_i * a_i * d_ind(v1p_l)
+        return (poly(t1), poly(t2), poly(t3), poly(t4), poly(t5))
+
+    fwd = phi_five(A, Bs, C, Es, f, df, h, dh, g, dg, j, dj)
+    swp = phi_five(Bs, A, C, Es, h, dh, f, df, g, dg, j, dj)
+    Q, W = f * h, f * dh - df * h  # W = D * W_x(f, h), dg = D g', dj = D j'
+    Del = A - Bs
+    t_i_expr = -2 * g - 2 * x * dg
+    # Paper 5-row table multiplied by 2 X_s D^2, expressed in (W, dg, dj).
+    table_rows = (
+        2 * Xs * (4 * D * Del * Q * dg * dj + W * (al * D * g * dj - 3 * be * D * dg * j + 12 * x * dg * dj)),
+        2 * Xs * (-4 * D * Del * Q * dg * dj + W * (2 * dg * ((C + 2 * Es - 4) * D * j - 6 * x * dj))),
+        2 * Xs * (4 * al * D * D * Del * Q * g * j),
+        2 * Xs * (W * (-2 * al * D * (2 * x * g + dg) * j)),
+        2 * Xs * (-2 * D * t_i_expr * Del * Q * j + 4 * W * t_i_expr * dj),
+    )
+    for idx, (f_t, s_t, expected) in enumerate(zip(fwd, swp, table_rows, strict=True), start=1):
+        zero((f_t - s_t) - expected, f"Phi^- table row {idx}")
+
+    def phi_minus(Cv, Ev, gv, dgv, jv, djv):
+        alv, bev = Cv - 2, Ev - 2
+        Xsv = Ev * bev
+        return (
+            8 * Xsv * D * Del * Q * ((1 + alv * D) * gv * jv + x * dgv * jv)
+            + 2
+            * Xsv
+            * W
+            * (
+                -4 * x * alv * D * gv * jv
+                + (D * alv - 8) * gv * djv
+                + D * (bev + 4) * dgv * jv
+                - 8 * x * dgv * djv
+            )
+        )
+
+    phi_minus_fwd = phi_minus(C, Es, g, dg, j, dj)
+    phi_minus_swp = phi_minus(Es, C, j, dj, g, dg)
+    zero(sum(f_t - s_t for f_t, s_t in zip(fwd, swp, strict=True)) - phi_minus_fwd, "Phi^- summed formula")
+
+    # 4. Opposite swap -> R_sum = 8 D Del Q J_cal + 2 D^2 W_x K_cal and adjacent reduction.
+    J_cal = (C - Es) * (al * be * D + C + Es - 2) * g * j + x * (Xc * g * dj - Xs * dg * j)
+    K_cal = (
+        -4 * x * (be * Xc - al * Xs) * D * g * j
+        + (Xc - Xs) * (al * D * g * dj + be * D * dg * j - 8 * x * dg * dj)
+        + 8 * (Xs * g * dj - Xc * dg * j)
+        + 4 * D * (Xc * g * dj - Xs * dg * j)
+    )
+    zero((phi_minus_swp - phi_minus_fwd) - (8 * D * Del * Q * J_cal + 2 * W * K_cal), "R_sum = 8 D Del Q J + 2 W (D K)")
+    adj_subs = {C: k * (k - 1), Es: k * (k + 1), g: u, j: v, dg: delta(u), dj: delta(v)}
+    zero(J_cal.subs(adj_subs) + k * (Z + G * V), "adjacent J_cal = -k(Z + G V)")
+    zero(K_cal.subs(adj_subs) - 4 * k * G * delta(V), "adjacent D K_cal = 4 k G delta(V)")
+
+    # 5. Crossed sum identity R_1 + R_2 = -8 k (D B_r)' Z - 8 k G (D B_r V)'.
+    direct_part, c1, c2 = jets.dipole_parts()
+    zero(D * (c1 + c2) + 8 * k * delta(D * B_r) * Z + 8 * k * G * delta(D * B_r * V), "factored R_1 + R_2")
+    zero(direct_part - 8 * k * (-2 * r * D * p * q) * Z, "2rk I_D matches 8k (D B_r)' Z")
+    print("PASS SymRS factored dipole Wronskian, 5-row Phi^- table, and (X,Y,T) proof", flush=True)
 
 
 def rational_zero(expr, label):

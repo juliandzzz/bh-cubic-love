@@ -41,6 +41,7 @@ D = X**2 - 1
 
 def main():
     verify_spectral_identities()
+    verify_two_square_and_axial_symrs()
     verify_cartesian_spectra()
     verify_scan()
     verify_stretched_symbols()
@@ -93,6 +94,78 @@ def verify_spectral_identities():
         for endpoint in (p, p-lam*r):
             assert all(c > 0 for c in sp.Poly(endpoint.subs(lam, 12+u), u).all_coeffs())
     print('PASS spectral polynomial identities, endpoint certificates and normalization')
+
+def verify_two_square_and_axial_symrs():
+    """Certify compact two-square weights (p_L, g_ell), chiral dominance, and bare magnetic axial exchange in SymRS."""
+    ell, z, u = sr.symbols("ell z u")
+    L = ell * (ell + 1)
+    t = ell + 1
+    dL = (4 * L - 15) * (4 * L - 3)
+    H = 2 * L * (L - 2) * dL * (4 * L - 3)
+    C = (ell + 2) * (2 * ell + 3)
+    pL = L**3 * ((L - 12) * (75 * L + 401) + 2456) + 24 * (L * (568 * L + 513) - 180)
+    g_ell = L**2 * (5 * ell * (7 * ell - 4) + 130) + 2 * L * (31 * ell - 86) + 180 * (ell + 4)
+
+    def sr_rat_zero(expr, label):
+        assert sr.cancel(expr, conditions=False).is_zero(), (label, expr)
+
+    # Check positivity of p_L and g_ell for all ell >= 3 via u = ell - 3 >= 0.
+    for name, expr in (("p_L", pL), ("g_ell", g_ell)):
+        shifted = expr.subs({ell: u + 3}).to_polynomial()
+        coeffs = [sr.diff(shifted.to_expr(), u, n).subs({u: 0}) for n in range(12)]
+        rats = [Fraction(*c.as_rational()) for c in coeffs]
+        assert all(c >= 0 for c in rats) and rats[0] > 0, (name, rats)
+
+    # Verify two-square norm reproduces exact modal eigenvalues for EE and EB.
+    sq_plus = 9 * z * (t * t - z) / (4 * t * t - 1)
+    sq_rot = z * z
+    w_modes = {}
+    for is_ee in (1, 0):
+        c_plus = (4 * t * t - 1) * (pL + is_ee * 2520 * L * (L - 2) * (3 * L - 1)) / (9 * t * t * H)
+        c_rot = C * ((ell * ell - 9) * g_ell + (1 - is_ee) * 2520 * L * (L - 2)) / (t * t * H)
+        w_two_sq = c_plus * sq_plus + c_rot * sq_rot
+        c, d, e, f, g = (-2356, 13632, 12312, -5664, 19224) if not is_ee else (5204, -4008, 17352, 6936, -5976)
+        P_S = ((((75 * L - 499) * L + c) * L + d) * L + e) * L - 4320
+        R_S = (((5 * L - 4) * L + f) * L + g) * L + 34560
+        w_exact = z * (P_S - z * R_S) / H
+        sr_rat_zero(w_two_sq - w_exact, f"two-square spectral identity is_ee={is_ee}")
+        w_modes[is_ee] = w_two_sq
+
+    # Verify exact chiral-block bridge w_EE - w_EB = 4 w_(22|ll).
+    w_chiral = 315 * z * (3 * L - 1 - 5 * z) / (dL * (4 * L - 3))
+    sr_rat_zero((w_modes[1] - w_modes[0]) - 4 * w_chiral, "w_EE - w_EB = 4 w_(22|ll)")
+
+    # Verify bare magnetic axial exchange Gram matrix & closed formulas a_{ell-1}, a_{ell+1}.
+    def vn(n):
+        return (n * n - 4) / (4 * n * n - 1)
+
+    v, w = vn(ell), vn(ell + 1)
+    G00 = w * (vn(ell + 2) + w - 1)
+    G01 = w
+    G11 = (v + vn(ell - 1) - 1) / v
+    E_den = (2 * ell - 3) * (2 * ell - 1) * (2 * ell + 3) * (2 * ell + 5)
+    expected_a = {
+        ell - 1: -(ell - 2) * (ell**5 + 3 * ell**4 + 8 * ell**3 + 12 * ell**2 - 69 * ell - 135) / (ell * (ell - 1) * E_den),
+        ell + 1: -(ell + 3) * (ell**5 + 2 * ell**4 + 6 * ell**3 + 4 * ell**2 - 76 * ell + 60) / ((ell + 1) * (ell + 2) * E_den),
+    }
+    for j, exp_val in expected_a.items():
+        J = j * (j + 1)
+        a0, a1 = -2 * (J + ell - 4), -2 * v * (J - ell - 5)
+        b0 = 2 * ((L - J) * (ell + 2) / (L - 2) - 4)
+        b1 = 2 * (-(L - J) * (ell - 1) * v / (L - 2) - 4 * v)
+        s0, s1 = a0 + b0, a1 + b1
+        quad = s0 * (G00 * a0 + G01 * a1) + s1 * (G01 * a0 + G11 * a1)
+        a_j = quad / (8 * J * (J - 2))
+        sr_rat_zero(a_j - exp_val, f"bare magnetic axial exchange a_{j}")
+    for name, num in (
+        ("a_{ell-1} num", ell**5 + 3 * ell**4 + 8 * ell**3 + 12 * ell**2 - 69 * ell - 135),
+        ("a_{ell+1} num", ell**5 + 2 * ell**4 + 6 * ell**3 + 4 * ell**2 - 76 * ell + 60),
+    ):
+        shifted = num.subs({ell: u + 3}).to_polynomial().to_expr()
+        coeffs = [sr.diff(shifted, u, n).subs({u: 0}) for n in range(6)]
+        rats = [Fraction(*c.as_rational()) for c in coeffs]
+        assert all(c > 0 for c in rats), (name, rats)
+    print("PASS SymRS compact two-square weights, chiral bridge, and negative bare magnetic axial exchange", flush=True)
 
 
 def verify_cartesian_spectra():
