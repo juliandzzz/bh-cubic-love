@@ -25,6 +25,7 @@ FAST_SUITE: list[tuple[str, list[str]]] = [
     ("Catalog graph bases, complex K_J reconstruction & squares", ["verification/sec5_catalog_summary.py"]),
     ("Odd-total-rank parity selection rule & direct 3D zeros", ["verification/sec5_odd_parity.py"]),
     ("Degree-5 quartic positive & diagnostic controls", ["verification/sec7_quartic_d5_audit.py", "response-controls"]),
+    ("Nonperturbative 3D finite-slab Toda PDE solver & paper figures", ["verification/sec5_toda_slab_experiment.py"]),
 ]
 
 FULL_EXTRA: list[tuple[str, list[str]]] = [
