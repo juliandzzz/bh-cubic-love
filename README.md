@@ -67,3 +67,7 @@ To include the external Wolfram ancillary comparison against `arXiv:2612.04246` 
 ```bash
 cd paper && pdflatex main.tex && pdflatex main.tex
 ```
+
+## License
+
+MIT + NO CLAUDE License (`MITNC-1.0`). See [LICENSE](LICENSE).

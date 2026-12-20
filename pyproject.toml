@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Exact symbolic derivations and verification suite for Schwarzschild nonlinear electric-magnetic tidal Love numbers"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 dependencies = [
     "symrs",
     "sympy>=1.12",
